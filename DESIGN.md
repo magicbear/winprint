@@ -287,7 +287,9 @@ winprint-web/
 - 网页编辑器的画布显示的是**服务端渲染的预览 PNG**（所见即所得），编辑交互（拖动/缩放/选中框）在前端叠加层完成。
 
 ### 8.2 打印方式
-标签渲染成单页位图后进入现有打印管线：`settings` 中纸张取与标签尺寸匹配（±0.5 mm）的打印机纸张（含驱动自定义尺寸），否则用自定义尺寸；`fit=actual`、`margin_mm=0`、`align=top-left`，其它字段（份数、预设 `preset_id`、高级项 `advanced`、彩色/黑白）照常可传。Windows 自定义纸张按进纸宽度、长度设置 DEVMODE，以实际 DC 校验尺寸；注册纸张优先走表单 ID。LW-1000P 用色带表单 ID 选择离散宽度，仅进纸长度可自由指定。批量：`records` 数组中每个对象生成一张（`copies` 作用于每张）。
+标签按页渲染为位图并进入现有打印管线：`settings` 中纸张取与标签尺寸匹配（±0.5 mm）的打印机纸张（含驱动自定义尺寸），否则用自定义尺寸；`fit=actual`、`margin_mm=0`、`align=top-left`，其它字段（份数、预设 `preset_id`、高级项 `advanced`、彩色/黑白）照常可传。Windows 自定义纸张按进纸宽度、长度设置 DEVMODE，以实际 DC 校验尺寸；注册纸张优先走表单 ID。LW-1000P 用色带表单 ID 选择离散宽度，仅进纸长度可自由指定。每批为一个多页作业。每轮按 `records` 顺序输出整批，再重复到指定的 `copies` 轮（例如 `A B C A B C`）。文档内展开份数，驱动份数设为 1。Windows 使用同一纸张设置，每页分别调用 `StartPage` / `EndPage`。
+
+批次展开后的总页数最多 10000 页，超出时在分配页面列表和提交作业之前拒绝；实际渲染资源仍受像素及图片预算限制。
 
 标签坐标相对于纸张物理左上角，不可打印区域会裁切；元素越界时返回警告，条码/二维码越界则拒绝打印。预检使用 Windows DC 或 IPP 所选 PWG 分辨率，打印使用设备实际横纵 DPI 生成点阵并直接裁切，不做插值；Windows 在最终 DC 上于 StartDoc 前复检，注册自定义表单 ID 被拒时统一回退显式宽高。原生 IPP 仅有 PDF 而无 PWG Raster 时拒绝标签打印；支持时请求相同的 printer-resolution 和 print-scaling=none，否则警告设备可能缩放。网关不插值不代表物理设备一定不缩放，须在目标打印机及扫描器上实际验证。
 
@@ -307,7 +309,7 @@ winprint-web/
 - `POST /api/v1/labels/print`（JSON）：`{printer, template_id? | label?, variables? | records?, copies?, settings?}` → `{batch_id, job_ids:[...], records, sheets, warnings, adjustments, job_availability}`；`adjustments` 为驱动实际调整项，`job_availability` 将每个作业 ID 映射为是否仍可通过作业查询接口获取，不能代表物理出纸状态。
 - `template_id` 与 `label`、`variables` 与 `records` 分别互斥；响应中的 `records` 为记录数，`sheets` 是实际标签总张数，即记录数乘以每条的 `copies`。
 - 标签 JSON 请求上限 8 MiB，单张嵌入图片或文件 ID 图片上限 4 MiB；单次渲染图片总计上限 8 MiB、3200 万像素，批量累计上限 64 MiB、1.28 亿图片像素及 1.28 亿输出像素。变量展开后每个元素最多 1 万字符、每张 20 万字符、每批 100 万字符；图层面积每张最多 6400 万像素、每批 1.28 亿像素。
-- 可提供唯一的 `Idempotency-Key` 请求头（1–128 位可见 ASCII）；保留期内同一键和请求成功重放返回原结果，不重复打印；不同请求复用同一键返回 400。部分失败返回 502，包含 `batch_id`、已提交 `job_ids`、`failed_index`、`attempted_job_id`、`job_availability` 和逐条 `items`（`submitted`/`uncertain`/`pending`）；同键重试未完成或中断批次返回 409，不自动重复提交。预留作业失败且未开始提交可安全重试。
+- 可提供唯一的 `Idempotency-Key` 请求头（1–128 位可见 ASCII）；保留期内同一键和请求成功重放返回原结果，不重复打印；不同请求复用同一键返回 400。提交中断返回 502，保留 `batch_id`、`job_ids`、`failed_index`、`attempted_job_id`、`job_availability` 和 `items`。新批次的 `items` 仅含一个作业，尝试提交后其索引为 0；同键重试未完成或中断批次返回 409，不自动重复提交。预留作业失败且未开始提交可安全重试。
 - 服务在数据目录 `label-batches/` 原子保存批次状态：成功的有键记录保留最多 7 天、无键记录最多 24 小时；达到 5000 条时提前回收最旧记录至约 4500 条，故高负载时保留期可能更短。**记录回收后同一键会被视为新请求，可能重复打印；超过保留期或高负载后不要盲目重试。**有提交结果不确定的批次转存 `label-batches/uncertain/` 供人工核查，同键仍拒绝自动重打；确认后由管理员清理。作业只在进程内保存，最多约 5000 条，重启或容量回收后 `job_availability` 为 false；没有幂等键时网络中断后不能安全重试。
 - `POST /api/v1/labels/render`（JSON，同上参数）→ `image/png`（多条记录时返回第一张，或 `?index=n`）。
 - `GET /api/v1/jobs/{job_id}`、`DELETE /api/v1/jobs/{job_id}`。

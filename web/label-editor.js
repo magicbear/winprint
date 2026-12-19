@@ -4661,14 +4661,6 @@ function formatAdjustmentLine(adj) {
   return `${name}${change ? `：${change}` : ""}${reason}`;
 }
 
-function summarizeRecord(rec) {
-  if (!rec || typeof rec !== "object") return "";
-  const vals = Object.values(rec)
-    .map((v) => String(v ?? "").trim())
-    .filter(Boolean);
-  return vals.slice(0, 2).join(" · ").slice(0, 36);
-}
-
 function appendResultSection(container, titleText, itemsList) {
   if (!itemsList || itemsList.length === 0) return;
   const sec = document.createElement("div");
@@ -4715,7 +4707,7 @@ function renderPrintSuccessCard(res, fallbackRecords) {
 
   const title = document.createElement("div");
   title.className = "print-result-title";
-  title.textContent = `已提交打印：${recordCount} 条记录，共 ${sheets} 张`;
+  title.textContent = `已提交打印作业，包含 ${recordCount} 条记录，共 ${sheets} 张`;
   dom.printResultCard.appendChild(title);
 
   const metaParts = [];
@@ -4769,7 +4761,6 @@ async function renderPrintErrorCard(err, payload, idempotencyKey) {
   const isPwgBlocked = isIppPwgRejection(detail) || isIppPwgRejection(attemptedErr);
   const submittedIds = Array.isArray(data?.job_ids) ? data.job_ids : [];
   const items = Array.isArray(data?.items) ? data.items : [];
-  const recordsList = Array.isArray(payload.records) ? payload.records : [payload.variables || {}];
 
   dom.printResultCard.className = "print-result-card is-error";
   dom.printResultCard.innerHTML = "";
@@ -4781,10 +4772,7 @@ async function renderPrintErrorCard(err, payload, idempotencyKey) {
   } else if (status === 409 && hasBatchData) {
     title.textContent = "批次已提交或中断，不能自动重试";
   } else if (hasBatchData && items.length > 0) {
-    title.textContent =
-      submittedIds.length > 0
-        ? `批量打印部分失败（已成功 ${submittedIds.length} / 共 ${items.length} 条）`
-        : `打印提交中断（共 ${items.length} 条均未完成）`;
+    title.textContent = submittedIds.length > 0 ? "作业已提交，批次状态保存失败" : "标签作业提交中断";
   } else {
     title.textContent = "打印失败";
   }
@@ -4814,17 +4802,10 @@ async function renderPrintErrorCard(err, payload, idempotencyKey) {
     sec.className = "print-result-section";
     const heading = document.createElement("div");
     heading.className = "print-result-section-title";
-    heading.textContent = `逐条提交状态（成功 ${submittedIds.length} 条，失败/未提交 ${items.length - submittedIds.length} 条）`;
+    heading.textContent = "作业提交状态";
     const list = document.createElement("ul");
     list.className = "batch-item-list";
-    const failedIdx = typeof data?.failed_index === "number"
-      ? data.failed_index
-      : typeof data?.attempted_index === "number"
-        ? data.attempted_index
-        : -1;
-
-    for (let i = 0; i < items.length; i += 1) {
-      const item = items[i];
+    for (const item of items) {
       const st = BATCH_ITEM_STATE_MAP[item.state] || { label: item.state || "未知", cls: "badge-neutral" };
       const row = document.createElement("li");
       row.className = "batch-item-row";
@@ -4832,8 +4813,7 @@ async function renderPrintErrorCard(err, payload, idempotencyKey) {
       const head = document.createElement("div");
       head.className = "batch-item-head";
       const label = document.createElement("span");
-      const recSummary = summarizeRecord(recordsList[i]);
-      label.textContent = `第 ${i + 1} 条${recSummary ? ` · ${recSummary}` : ""}`;
+      label.textContent = "打印作业";
       const badge = document.createElement("span");
       badge.className = `badge ${st.cls}`;
       badge.textContent = st.label;
@@ -4844,7 +4824,7 @@ async function renderPrintErrorCard(err, payload, idempotencyKey) {
       jid.textContent = item.job_id || "";
       row.append(head, jid);
 
-      const itemErr = jobErrorMap.get(item.job_id) || (i === failedIdx ? attemptedErr : "");
+      const itemErr = jobErrorMap.get(item.job_id) || (item.job_id === data?.attempted_job_id ? attemptedErr : "");
       if (itemErr && item.state !== "submitted") {
         const errLine = document.createElement("div");
         errLine.className = "batch-item-reason";
@@ -4885,7 +4865,7 @@ async function renderPrintErrorCard(err, payload, idempotencyKey) {
   if (isPwgBlocked) {
     showToast("该原生 IPP 队列不支持 PWG Raster，无法打印标签，请改选标签机或 Windows 队列", "error", 5500);
   } else if (hasBatchData && submittedIds.length > 0) {
-    showToast(`批量打印部分失败：已提交 ${submittedIds.length}/${items.length} 条，请核对下方详情`, "error", 5500);
+    showToast(detail, "error", 5500);
   } else {
     showToast(`打印失败：${attemptedErr || detail}`, "error", 4800);
   }

@@ -38,7 +38,7 @@ from .labels.models import (CancelResult, ErrorResponse, JobInfo, Label, LabelPr
                             PrintResult, RenderRequest, TemplateInfo)
 from .labels.batches import BatchStore
 from .labels.paper import label_sizes, label_stock, printable_warnings, printer_kind
-from .labels.render import MAX_IMAGE_BYTES, LabelDocument, render_label, validate_label_images
+from .labels.render import MAX_IMAGE_BYTES, LabelBatchDocument, LabelDocument, render_label, validate_label_images
 from .labels.store import TemplateStore
 from .printer_filter import filter_printers, is_virtual_printer, recommended_queue_names
 
@@ -491,7 +491,7 @@ def create_app(config=None):
         warnings = []
         if body.printer:
             print_body = LabelPrintRequest(printer=body.printer, label=label, settings=body.settings)
-            _, _, _, resolved, sheets, stock, _ = label_plan(label, print_body)
+            _, resolved, sheets, stock, _ = label_plan(label, print_body)
             sheet = sheets[landscape_for((label.width_mm, label.height_mm),
                                          resolved, stock)]
             warnings = [message for _, message in printable_warnings(
@@ -647,7 +647,7 @@ def create_app(config=None):
     def request_records(body):
         return body.records if body.records is not None else [body.variables or {}]
 
-    def label_plan(label, body):
+    def label_plan(label, body, document=None):
         body.validate_copies(config.max_copies)
         ensure_printer_visible(body.printer)
         caps = backend.capabilities(body.printer)
@@ -663,11 +663,13 @@ def create_app(config=None):
         if selected_dpi:
             data["dpi_y"] = next((y for x, y in caps["resolutions"] if x == selected_dpi), selected_dpi)
         settings = DeviceSettings.model_validate(data)
-        document = LabelDocument(label, {}, load_label_image)
-        prepared = prepare_document(SimpleNamespace(printer=body.printer, settings=settings),
-                                    document, copies=settings.copies)
-        _, pages, resolved, sheets, stock, adjustments = prepared
-        return caps, settings, pages, resolved, sheets, stock, adjustments
+        settings.validate_copies(caps["max_copies"])
+        settings.copies = 1
+        if document is None:
+            document = LabelDocument(label, {}, load_label_image)
+        _, pages, resolved, sheets, stock, adjustments = prepare_document(
+            SimpleNamespace(printer=body.printer, settings=settings), document)
+        return pages, resolved, sheets, stock, adjustments
 
     @v1.post("/labels/render", response_class=Response, summary="渲染标签",
              description="使用模板或内联标签渲染 PNG；批量数据可通过 index 选择记录。",
@@ -682,7 +684,7 @@ def create_app(config=None):
         label = request_label(body)
         warnings = []
         if body.printer:
-            _, _, _, resolved, sheets, stock, _ = label_plan(label, body)
+            _, resolved, sheets, stock, _ = label_plan(label, body)
             sheet = sheets[landscape_for((label.width_mm, label.height_mm), resolved, stock)]
             warnings = [message for _, message in printable_warnings(label, sheet, resolved.reverse_orientation)]
         return png_response(label, records[index], body.scale or 8, warnings)
@@ -690,7 +692,7 @@ def create_app(config=None):
     @app.post("/api/labels/print", response_model=LabelPrintResult, summary="网页打印单张或批量标签",
               description="使用网页登录会话打印标签，参数与对外接口相同。")
     @v1.post("/labels/print", response_model=LabelPrintResult, summary="打印单张或批量标签",
-             description="每条记录生成一个作业，copies 对每张标签生效。纸张尺寸自动匹配。")
+             description="每批生成一个多页作业，按记录顺序输出整批，重复 copies 轮。纸张尺寸自动匹配。")
     def v1_label_print(body: LabelPrintRequest,
                        idempotency_key: str | None = Header(default=None, alias="Idempotency-Key",
                                                             description="安全重试用的唯一键")):
@@ -718,9 +720,12 @@ def create_app(config=None):
         if not body.printer:
             raise HTTPException(400, "请指定打印机")
         label = request_label(body)
-        caps, settings, pages, resolved, sheets, stock, adjustments = label_plan(label, body)
         records = request_records(body)
-        warnings, job_ids, all_adjustments = [], [], []
+        copies = body.copies if body.copies is not None else (body.settings.copies if body.settings else 1)
+        warnings = []
+        runtime_budget = {"bytes": 0, "pixels": 0, "output_pixels": 0}
+        document = LabelBatchDocument(label, records, copies, load_label_image, runtime_budget)
+        pages, resolved, _, stock, adjustments = label_plan(label, body, document)
         landscape = landscape_for((label.width_mm, label.height_mm), resolved, stock)
         sheet, dpi_x, dpi_y, device_warnings = backend.label_device_plan(body.printer, resolved, landscape)
         warnings.extend(device_warnings)
@@ -728,74 +733,69 @@ def create_app(config=None):
             if kind in ("barcode", "qrcode"):
                 raise ValueError(f"{warning}；请移动或缩小条码")
             warnings.append(warning)
-        if len(records) * round(label.width_mm * dpi_x / 25.4) * round(label.height_mm * dpi_y / 25.4) > 128_000_000:
+        document.allowed_clips.update(warnings)
+        page_pixels = (max(1, round(label.width_mm * dpi_x / 25.4)) *
+                       max(1, round(label.height_mm * dpi_y / 25.4)))
+        if len(pages) * page_pixels > 128_000_000:
             raise ValueError("批量标签渲染像素总数超过限制，请分批打印")
-        image_budget = {"bytes": 0, "pixels": 0}
-        for record in records:
-            image, item_warnings = render_label(label, record, dpi=(dpi_x, dpi_y),
-                                                image_loader=load_label_image, batch_budget=image_budget)
+        preflight_budget = {"bytes": 0, "pixels": 0, "output_pixels": 0}
+        for page in pages:
+            image, item_warnings = document.render_label_page(page, dpi_x, dpi_y, preflight_budget)
             image.close()
             for warning in item_warnings:
                 if warning not in warnings:
                     warnings.append(warning)
-        batch_jobs = [Job(_id("j"), label.name, body.printer, len(pages)) for _ in records]
-        batch, created = batch_store.begin(key, fingerprint, [job.job_id for job in batch_jobs])
+
+        job = Job(_id("j"), label.name, body.printer, len(pages))
+        batch, created = batch_store.begin(key, fingerprint, [job.job_id])
         if not created:
             return replay(batch)
         try:
-            jobs.reserve_batch(batch_jobs)
+            jobs.reserve_batch([job])
         except ValueError:
             batch_store.abandon(batch)
             raise
-        runtime_budget = {"bytes": 0, "pixels": 0, "output_pixels": 0}
-        for index, (record, job) in enumerate(zip(records, batch_jobs)):
+
+        def failed_response(detail):
+            return JSONResponse(status_code=502, content={
+                "detail": detail,
+                "batch_id": batch["batch_id"], "job_ids": batch["job_ids"],
+                "failed_index": 0, "attempted_job_id": job.job_id, "items": batch["items"],
+                "job_availability": jobs.availability([job.job_id]),
+            })
+
+        try:
+            batch["attempted_index"] = 0
+            batch["attempted_job_id"] = job.job_id
+            batch["items"][0]["state"] = "submitting"
+            batch_store.save(batch)
+            jobs.submit(job, document, pages, resolved)
+        except Exception as exc:
+            log.exception("标签批次 %s 提交失败", batch["batch_id"])
+            jobs.fail(job, str(exc) if isinstance(exc, (PrinterError, ValueError)) else "提交打印失败")
+            batch["status"] = "failed"
+            batch["items"][0]["state"] = "uncertain"
             try:
-                batch["attempted_index"] = index
-                batch["attempted_job_id"] = job.job_id
-                batch["items"][index]["state"] = "submitting"
                 batch_store.save(batch)
-                document = LabelDocument(label, record, load_label_image, runtime_budget, warnings)
-                jobs.submit(job, document, pages, resolved)
-                job_ids.append(job.job_id)
-                batch["job_ids"] = list(job_ids)
-                batch["items"][index]["state"] = "submitted"
-                batch_store.save(batch)
-            except Exception as exc:
-                log.exception("标签批次 %s 第 %s 条提交失败", batch["batch_id"], index)
-                jobs.fail(job, str(exc) if isinstance(exc, (PrinterError, ValueError)) else "提交打印失败")
-                for unsubmitted in batch_jobs[index + 1:]:
-                    jobs.fail(unsubmitted, "批次前序作业失败，未提交")
-                batch["status"] = "failed"
-                if batch["items"][index]["state"] != "submitted":
-                    batch["items"][index]["state"] = "uncertain"
-                try:
-                    batch_store.save(batch)
-                except OSError:
-                    log.exception("无法保存标签批次失败状态")
-                    batch_store.release(batch)
-                return JSONResponse(status_code=502, content={
-                    "detail": "批量打印中断，请核对已提交和当前作业，勿直接重试整批",
-                    "batch_id": batch["batch_id"], "job_ids": job_ids,
-                    "failed_index": index, "attempted_job_id": job.job_id, "items": batch["items"],
-                    "job_availability": jobs.availability([*job_ids, job.job_id]),
-                })
-            for adjustment in (resolved._resolved_adjustments
-                               if resolved._resolved_adjustments is not None else adjustments):
-                if adjustment not in all_adjustments:
-                    all_adjustments.append(adjustment)
-        result = {"batch_id": batch["batch_id"], "job_ids": job_ids, "records": len(records),
-                  "sheets": len(records) * settings.copies, "warnings": warnings,
-                  "adjustments": all_adjustments, "job_availability": jobs.availability(job_ids)}
+            except OSError:
+                log.exception("无法保存标签批次失败状态")
+                batch_store.release(batch)
+            return failed_response("标签作业提交中断，请核对作业，勿直接重试整批")
+
+        batch["job_ids"] = [job.job_id]
+        batch["items"][0]["state"] = "submitted"
+        final_adjustments = resolved._resolved_adjustments
+        result = {"batch_id": batch["batch_id"], "job_ids": batch["job_ids"], "records": len(records),
+                  "sheets": len(pages), "warnings": warnings,
+                  "adjustments": adjustments if final_adjustments is None else final_adjustments,
+                  "job_availability": jobs.availability(batch["job_ids"])}
         batch["status"], batch["result"] = "done", result
         try:
             batch_store.save(batch)
         except OSError:
             log.exception("无法保存标签批次完成状态 %s", batch["batch_id"])
             batch_store.release(batch)
-            return JSONResponse(status_code=502, content={
-                "detail": "打印已提交但批次状态保存失败，请核对作业，勿直接重试",
-                "batch_id": batch["batch_id"], "job_ids": job_ids,
-            })
+            return failed_response("打印已提交但批次状态保存失败，请核对作业，勿直接重试")
         return result
 
     @v1.get("/jobs/{job_id}", response_model=JobInfo, summary="查询打印作业",

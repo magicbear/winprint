@@ -5,7 +5,7 @@ from urllib.parse import unquote
 
 import pytest
 from fastapi.testclient import TestClient
-from PIL import Image, ImageChops
+from PIL import Image
 from pydantic import ValidationError
 
 from server.app import create_app
@@ -155,29 +155,40 @@ def test_batch_print_pipeline_and_render_index(client, tmp_path):
     template = label(box("t", "text", x=5, y=5, w=40, h=10, text="{{name}}",
                          font_size_pt=18, shrink_to_fit=True))
     payload = {"printer": MONO_NAME, "label": template,
-               "records": [{"name": "AAAA"}, {"name": "BBBB"}], "copies": 2,
-               "settings": {"advanced": {"seagull.driver.printer.tsc:JobDarknessLevel": 5}}}
+               "records": [{"name": "AAAA"}, {"name": "BBBB"}, {"name": "CCCC"}],
+               "copies": 2,
+               "settings": {"collate": False,
+                            "advanced": {"seagull.driver.printer.tsc:JobDarknessLevel": 5}}}
     response = client.post("/api/v1/labels/print", json=payload)
     assert response.status_code == 200, response.text
     result = response.json()
-    assert result["records"] == 2 and result["sheets"] == 4
-    assert len(result["job_ids"]) == 2 and result["warnings"] == []
+    assert result["records"] == 3 and result["sheets"] == 6
+    assert result["warnings"] == []
+    job_id, = result["job_ids"]
+    files = sorted((tmp_path / "out" / job_id).glob("*.png"))
+    assert len(files) == 6
     outputs = []
-    for job_id in result["job_ids"]:
-        files = sorted((tmp_path / "out" / job_id).glob("*.png"))
-        assert len(files) == 2
-        with Image.open(files[0]) as image:
+    for file in files:
+        with Image.open(file) as image:
             assert image.size == (round(50 * 300 / 25.4), round(30 * 300 / 25.4))
             assert image.convert("L").getextrema()[0] < 50
-            outputs.append(image.copy())
-        job = client.get(f"/api/v1/jobs/{job_id}").json()
-        assert job["pages"] == 1 and job["status"] == "done"
-        assert client.delete(f"/api/v1/jobs/{job_id}").status_code == 409
-    assert ImageChops.difference(*outputs).getbbox()
+            outputs.append(image.tobytes())
+    assert len(set(outputs[:3])) == 3
+    assert outputs[:3] == outputs[3:]
+    for index, record in enumerate(payload["records"]):
+        single = client.post("/api/v1/labels/print", json={**payload, "records": [record], "copies": 1})
+        assert single.status_code == 200
+        single_id, = single.json()["job_ids"]
+        with Image.open(tmp_path / "out" / single_id / "000001.png") as image:
+            assert outputs[index] == image.tobytes()
+    job = client.get(f"/api/v1/jobs/{job_id}").json()
+    assert job["pages"] == 6 and job["status"] == "done"
+    assert next(j for j in client.get("/api/jobs").json() if j["job_id"] == job_id)["pages"] == 6
+    assert client.delete(f"/api/v1/jobs/{job_id}").status_code == 409
     first = client.post("/api/v1/labels/render?index=0", json=payload)
     second = client.post("/api/v1/labels/render?index=1", json=payload)
     assert first.status_code == second.status_code == 200 and first.content != second.content
-    assert client.post("/api/v1/labels/render?index=2", json=payload).status_code == 400
+    assert client.post("/api/v1/labels/render?index=3", json=payload).status_code == 400
     payload["records"] = [{"name": "ok"}, {}]
     payload["label"]["elements"][0]["text"] = "{{name}} {{missing}}"
     response = client.post("/api/v1/labels/print", json=payload)

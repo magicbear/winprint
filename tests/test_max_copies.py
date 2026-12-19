@@ -63,8 +63,13 @@ def test_web_and_label_copy_limits(tmp_path, monkeypatch, limit):
         assert reply.status_code == 400
         assert reply.json()["detail"] == f"份数最多 {limit} 份"
 
-        label = {"version": 1, "name": "测试", "width_mm": 50, "height_mm": 30, "elements": []}
-        label_body = {"printer": COLOR_NAME, "label": label, "copies": limit}
+        label = {"version": 1, "name": "测试", "width_mm": 20, "height_mm": 20, "elements": []}
+        label_body = {"printer": COLOR_NAME, "label": label, "copies": limit, "settings": {"dpi": 300}}
+        if limit == 999:
+            large_label = label | {"width_mm": 50, "height_mm": 30}
+            reply = client.post("/api/v1/labels/print", json=label_body | {"label": large_label})
+            assert reply.status_code == 400
+            assert "批量标签渲染像素总数超过限制" in reply.json()["detail"]
         reply = client.post("/api/v1/labels/print", json=label_body)
         assert reply.status_code == 200, reply.text
         assert reply.json()["sheets"] == limit

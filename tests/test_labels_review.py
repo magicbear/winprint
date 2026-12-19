@@ -1,4 +1,5 @@
 import ast
+import hashlib
 import io
 import json
 from contextlib import contextmanager
@@ -16,7 +17,8 @@ from server.app import LABEL_BODY_LIMIT, create_app
 from server.backends.base import PrinterError
 from server.backends.mock import COLOR_NAME, MONO_NAME, MockBackend
 from server.config import Config
-from server.labels.models import Label
+from server.labels.batches import BatchStore
+from server.labels.models import Label, LabelPrintRequest
 from server.labels.paper import label_sizes, printable_warnings, printer_kind
 from server.labels.render import LabelDocument, render_label
 from server.layout import DeviceSettings, Rect, Sheet, render_bands, render_sheet
@@ -198,16 +200,15 @@ def test_ean_quiet_zones_and_minimum_modules(dpi):
         render_label(Label.model_validate(template([small])), dpi=(dpi, dpi))
 
 
-def test_batch_partial_failure_and_idempotency(tmp_path, monkeypatch):
+def test_batch_submission_failure_and_idempotency(tmp_path, monkeypatch):
     calls = []
 
-    def fail_second(self, name, settings, doc, pages, job_id, file_name):
+    def fail_submission(self, name, settings, doc, pages, job_id, file_name):
+        assert settings.copies == 1 and pages == [1, 2, 3]
         calls.append(job_id)
-        if len(calls) == 2:
-            raise PrinterError("设备故障")
-        return []
+        raise PrinterError("设备故障")
 
-    monkeypatch.setattr(MockBackend, "print_document", fail_second)
+    monkeypatch.setattr(MockBackend, "print_document", fail_submission)
     config = Config(upload_dir=tmp_path, backend="mock")
     body = {"printer": MONO_NAME, "label": template(), "records": [{}, {}, {}]}
     headers = {"Idempotency-Key": "order-42"}
@@ -215,17 +216,21 @@ def test_batch_partial_failure_and_idempotency(tmp_path, monkeypatch):
         response = client.post("/api/v1/labels/print", json=body, headers=headers)
         assert response.status_code == 502
         error = response.json()
-        assert error["job_ids"] == calls[:1] and error["failed_index"] == 1
-        assert [item["state"] for item in error["items"]] == ["submitted", "uncertain", "pending"]
+        assert error["job_ids"] == [] and error["failed_index"] == 0
+        assert error["attempted_job_id"] == calls[0]
+        assert error["job_availability"] == {calls[0]: True}
+        assert [item["state"] for item in error["items"]] == ["uncertain"]
         replay = client.post("/api/v1/labels/print", json=body, headers=headers)
-        assert replay.status_code == 409 and len(calls) == 2
+        assert replay.status_code == 409 and len(calls) == 1
+        assert replay.json()["items"] == error["items"]
+        assert replay.json()["attempted_index"] == 0
         assert client.get(f"/api/v1/jobs/{calls[0]}").status_code == 200
         assert client.post("/api/v1/labels/print", json=body | {"copies": 2}, headers=headers).status_code == 400
     with TestClient(create_app(config)) as client:
         assert client.post("/api/v1/labels/print", json=body, headers=headers).status_code == 409
-        assert len(calls) == 2
+        assert len(calls) == 1
     batch = json.loads(next((tmp_path / "label-batches").glob("*.json")).read_text())
-    assert batch["status"] == "failed" and batch["job_ids"] == calls[:1]
+    assert batch["status"] == "failed" and batch["job_ids"] == []
 
 
 def test_batch_jobs_remain_queryable_and_replay(client, monkeypatch):
@@ -236,9 +241,45 @@ def test_batch_jobs_remain_queryable_and_replay(client, monkeypatch):
     response = client.post("/api/v1/labels/print", json=body, headers=headers)
     assert response.status_code == 200, response.text
     result = response.json()
-    assert len(result["job_ids"]) == 101
-    assert client.get(f"/api/v1/jobs/{result['job_ids'][0]}").status_code == 200
+    job_id, = result["job_ids"]
+    assert client.get(f"/api/v1/jobs/{job_id}").json()["pages"] == 101
     assert client.post("/api/v1/labels/print", json=body, headers=headers).json() == result
+
+
+@pytest.mark.parametrize("status", ["done", "failed"])
+def test_legacy_multi_job_batch_replay(tmp_path, monkeypatch, status):
+    body = {"printer": MONO_NAME, "label": template(), "records": [{}, {}, {}]}
+    payload = LabelPrintRequest.model_validate(body).model_dump(mode="json")
+    fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    store = BatchStore(tmp_path / "label-batches")
+    identifiers = ["j_legacy_a", "j_legacy_b", "j_legacy_c"]
+    batch, created = store.begin("old-batch", fingerprint, identifiers)
+    assert created
+    batch["status"] = status
+    batch["job_ids"] = identifiers if status == "done" else identifiers[:2]
+    batch["attempted_index"] = 2
+    batch["attempted_job_id"] = identifiers[2]
+    for item in batch["items"][:2]:
+        item["state"] = "submitted"
+    batch["items"][2]["state"] = "submitted" if status == "done" else "uncertain"
+    if status == "done":
+        batch["result"] = {"batch_id": batch["batch_id"], "job_ids": identifiers,
+                           "records": 3, "sheets": 3, "warnings": [], "adjustments": []}
+    store.save(batch)
+    calls = []
+    monkeypatch.setattr(MockBackend, "print_document", lambda *args: calls.append(args) or [])
+    with TestClient(create_app(Config(upload_dir=tmp_path, backend="mock"))) as client:
+        response = client.post("/api/v1/labels/print", json=body,
+                               headers={"Idempotency-Key": "old-batch"})
+        assert response.status_code == (200 if status == "done" else 409)
+        result = response.json()
+        assert result["job_ids"] == batch["job_ids"]
+        assert result["job_availability"] == dict.fromkeys(identifiers, False)
+        if status == "failed":
+            assert result["attempted_index"] == 2
+            assert result["attempted_job_id"] == identifiers[2]
+            assert result["items"] == batch["items"]
+    assert calls == []
 
 
 def test_ipp_alias_label_sizes_and_custom_print(tmp_path, monkeypatch):

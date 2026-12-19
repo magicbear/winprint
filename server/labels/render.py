@@ -29,6 +29,7 @@ MAX_LABEL_TEXT = 200_000
 MAX_BATCH_TEXT = 1_000_000
 MAX_LAYER_PIXELS = 64_000_000
 MAX_BATCH_LAYER_PIXELS = 128_000_000
+MAX_LABEL_BATCH_PAGES = 10_000
 
 
 def substitute(value, variables, warnings, *, budget=None, batch_budget=None):
@@ -482,6 +483,7 @@ def render_label(label, variables=None, *, scale=None, dpi=None, image_loader=No
 
 class LabelDocument:
     full_sheet = True
+    validation_budget = None
 
     def __init__(self, label, variables, image_loader, batch_budget=None, allowed_clips=()):
         self.label = label
@@ -490,6 +492,9 @@ class LabelDocument:
         self.batch_budget = batch_budget
         self.allowed_clips = set(allowed_clips)
         self.sizes = [(label.width_mm, label.height_mm)]
+
+    def _variables_for_page(self, page):
+        return self.variables
 
     def validate_printable(self, sheet):
         for kind, warning in printable_warnings(self.label, sheet):
@@ -501,19 +506,37 @@ class LabelDocument:
             from ..layout import _reverse_rect, Sheet
             sheet = Sheet(sheet.width_mm, sheet.height_mm, _reverse_rect(sheet.printable, sheet))
         self.validate_printable(sheet)
-        image, _ = render_label(self.label, self.variables, dpi=(dpi_x, dpi_y), image_loader=self.image_loader)
+        image, _ = self.render_label_page(page, dpi_x, dpi_y, self.validation_budget)
         image.close()
 
-    def render_device_page(self, page, dpi_x, dpi_y):
-        if self.batch_budget is not None:
-            pixels = (round(self.label.width_mm * dpi_x / 25.4) *
-                      round(self.label.height_mm * dpi_y / 25.4))
-            self.batch_budget["output_pixels"] += pixels
-            if self.batch_budget["output_pixels"] > 128_000_000:
+    def render_label_page(self, page, dpi_x, dpi_y, batch_budget=None):
+        if batch_budget is not None:
+            pixels = (max(1, round(self.label.width_mm * dpi_x / 25.4)) *
+                      max(1, round(self.label.height_mm * dpi_y / 25.4)))
+            batch_budget["output_pixels"] += pixels
+            if batch_budget["output_pixels"] > 128_000_000:
                 raise ValueError("批量标签实际渲染像素总数超过限制")
-        image, _ = render_label(self.label, self.variables, dpi=(dpi_x, dpi_y),
-                                image_loader=self.image_loader, batch_budget=self.batch_budget)
-        return image
+        return render_label(self.label, self._variables_for_page(page), dpi=(dpi_x, dpi_y),
+                            image_loader=self.image_loader, batch_budget=batch_budget)
+
+    def render_device_page(self, page, dpi_x, dpi_y):
+        return self.render_label_page(page, dpi_x, dpi_y, self.batch_budget)[0]
 
     def render_page(self, page, dpi, max_pixels):
         return self.render_device_page(page, dpi, dpi)
+
+
+class LabelBatchDocument(LabelDocument):
+    def __init__(self, label, records, copies, image_loader, batch_budget):
+        super().__init__(label, {}, image_loader, batch_budget)
+        if not records or copies < 1:
+            raise ValueError("批量标签必须包含记录且份数至少为 1")
+        self.pages_per_record = len(self.sizes)
+        if self.pages_per_record * len(records) * copies > MAX_LABEL_BATCH_PAGES:
+            raise ValueError(f"批量标签最多 {MAX_LABEL_BATCH_PAGES} 页，请分批打印")
+        self.records = records
+        self.sizes *= len(records) * copies
+        self.validation_budget = {"bytes": 0, "pixels": 0, "output_pixels": 0}
+
+    def _variables_for_page(self, page):
+        return self.records[((page - 1) // self.pages_per_record) % len(self.records)]

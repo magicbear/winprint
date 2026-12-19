@@ -13,7 +13,7 @@
 | 文档格式 | JSON（`application/json`）、上传用 `multipart/form-data`、渲染预览返回 `image/png` |
 | 鉴权 | 默认局域网无鉴权。配置 `WINPRINT_API_TOKEN` 后，所有 `/api/v1/*` 请求**严格校验** `Authorization: Bearer <token>`，缺失或错误返回 `401 {"detail": "API 令牌无效或缺失"}`（响应头 `WWW-Authenticate: Bearer`） |
 | 两套鉴权独立 | Web 口令 `WINPRINT_PASSWORD` 保护网页与内部 `/api/*`；API 令牌 `WINPRINT_API_TOKEN` 只保护 `/api/v1/*`。只配令牌时，未设网页口令的客户端仍能通过网页/内部接口打印；只配网页口令时 `/api/v1/*` 仍开放。两者都要保护时需同时配置 |
-| 错误格式 | 统一 `{ "detail": "中文可读信息" }` + 4xx/5xx；参数不合法为 `422 {"detail": "请求参数缺失或无效（字段路径）"}`。标签批量部分失败时 502/409 响应还会附带 `batch_id`、`job_ids`、`items` 等字段（见 4.4） |
+| 错误格式 | 统一 `{ "detail": "中文可读信息" }` + 4xx/5xx；参数不合法为 `422 {"detail": "请求参数缺失或无效（字段路径）"}`。标签批次提交失败或重放冲突时 502/409 响应还会附带 `batch_id`、`job_ids`、`items` 等字段（见 4.4） |
 | 幂等重试 | `POST /api/v1/labels/print` 支持 `Idempotency-Key` 请求头，网络中断后可安全重试（见 4.4） |
 | 标签模板 | `GET/POST /api/v1/labels/templates`、`GET/PUT/DELETE /api/v1/labels/templates/{id}`；67 个家庭场景内置模板（`builtin:<文件名>`，只读）见 4A 节 |
 | 打印机过滤 | 默认只列实体打印机；OneNote / XPS / Print to PDF / Fax 等虚拟队列不出现在列表，直接调用其名称返回 `404`（`WINPRINT_SHOW_VIRTUAL_PRINTERS=1` 可恢复） |
@@ -212,7 +212,7 @@
 - `template_id` 与 `label` **必须且只能提供其一**（两个都给、都不给都报 422）。
 - `variables` 与 `records` **不能同时提供**（只给其一或都不给；都不给时按一条空记录渲染）。
 
-**输出张数与作业：** 每条记录生成一个作业（`job_ids` 的长度 = 记录条数）；`copies` 对每条记录生效，因此 `sheets`（实际输出张数）= 记录条数 × `copies`；单条时 = `copies`。
+**输出张数与作业：** 每批提交一个多页作业。每轮按 `records` 顺序输出整批，再重复到指定的 `copies` 轮。例如 `[A, B, C]` 打 2 份，页序为 `A B C A B C`。份数在文档内展开，驱动份数固定为 1。`sheets`（标签总数）和作业的 `pages` 均为记录条数 × `copies`。双面设置仍由打印机执行。批量渲染上限按展开后的页面累计。
 
 **纸张处理：** 按标签 `width_mm × height_mm`（允许旋转）在打印机纸张中匹配 **±0.5 mm** 的尺寸；匹配不到则使用驱动自定义尺寸（超出打印机自定义范围 → `400 {"detail": "标签尺寸超出打印机自定义纸张范围"}`）。标签坐标按纸张物理左上角计算，**不可打印区域会裁切**，超出部分在 `warnings` 中给出 `元素“id”超出打印机可打印区域，将被裁切`；条码/二维码越界则直接拒绝：`400 {"detail": "元素“b”超出打印机可打印区域，将被裁切；请移动或缩小条码"}`。
 
@@ -221,21 +221,21 @@
 ```json
 {
   "batch_id": "b_969e2475f26220456a9831d75a9048e8",
-  "job_ids": ["j_1235", "j_1236"],
+  "job_ids": ["j_1235"],
   "records": 2,
   "sheets": 4,
   "warnings": ["未提供变量：sku"],
   "adjustments": [],
-  "job_availability": { "j_1235": true, "j_1236": true }
+  "job_availability": { "j_1235": true }
 }
 ```
 
 | 字段 | 说明 |
 |---|---|
 | `batch_id` | 批次 ID（`b_` + 32 位十六进制）；无 `Idempotency-Key` 时每次随机生成 |
-| `job_ids` | 每条记录一个作业 ID，可用 5.1 查询 |
+| `job_ids` | 新批次成功后包含一个作业 ID，可用 5.1 查询。重放升级前的批次时可能返回多个历史 ID |
 | `records` | 记录条数（`records` 数组长度；单条时为 `1`） |
-| `sheets` | 实际输出张数 = `records` × `copies` |
+| `sheets` | 标签总页数 = `records` × `copies` |
 | `warnings` | 非致命提示（去重）：每个未提供的变量一条 `未提供变量：name`（二维码缺失时内容为空串，仍列出）；条码缺少变量时另加 `条码“元素id”缺少变量，未生成条码`（原样显示占位文本）；元素越界时为 `元素“id”超出打印机可打印区域，将被裁切` |
 | `adjustments` | 驱动实际调整项（数组，通常为空）。结构与 `POST /api/print` 的 `adjustments` 相同，例如 `{"name","display_name","requested","requested_display","actual","actual_display","reason"}` |
 | `job_availability` | 对象：`{ "job_id": true/false }`，表示该作业此刻是否仍能通过 `GET /api/v1/jobs/{job_id}` 查到（`false` 说明作业记录已被清理，可视为已结束，需以打印机/日志核对） |
@@ -249,10 +249,11 @@
 | 单次渲染的图片总计 | **8 MiB**、**3200 万像素** | `400` |
 | 渲染输出位图（单张） | **3200 万像素**（含 `render` 的 `scale` 和打印 DPI） | `400 {"detail": "标签渲染尺寸过大"}` |
 | 批量累计 | **64 MiB** 图片、**1.28 亿**图片像素、**1.28 亿**输出像素 | 打印前预检：`400 {"detail": "批量标签渲染像素总数超过限制，请分批打印"}` |
+| 展开后总页数 | **10000** 页（包括所有份数） | `400 {"detail": "批量标签最多 10000 页，请分批打印"}` |
 | `records` 条数 | 1000 | `422` |
 | 标签尺寸 / 元素 | 每条边 ≤ 3276.7 mm；单元素位图 ≤ 3200 万像素 | `422` / `400 {"detail": "标签元素“id”尺寸过大"}` |
 
-### 4.4 幂等重试与批量部分失败
+### 4.4 幂等重试与批次提交中断
 
 **`Idempotency-Key` 请求头（可选，推荐批量使用）：** 1…128 个可见 ASCII 字符（`\x21-\x7e`）。
 
@@ -265,40 +266,37 @@
 | 同键重试，批次仍 `in_progress` 或上次中断 | **`409`**（不会自动重复提交），响应体见下 |
 | 不带键 | 每次都是新批次；网络中断后**无法安全重试** |
 
-`409`（进行中/已中断批次）响应：
+`409`（进行中或已中断的批次）响应示例
 
 ```json
 {
   "detail": "该批次已提交或中断，请核对已提交及不确定的作业，不能自动重试",
   "batch_id": "b_...",
-  "job_ids": ["j_..."],
-  "items": [{ "job_id": "j_...", "state": "submitted" }, { "job_id": "j_...", "state": "uncertain" }],
-  "attempted_index": 1,
+  "job_ids": [],
+  "items": [{ "job_id": "j_...", "state": "uncertain" }],
+  "attempted_index": 0,
   "attempted_job_id": "j_...",
-  "job_availability": { "j_...": true, "j_...(attempted)": false }
+  "job_availability": { "j_...": false }
 }
 ```
 
-**批量部分失败 → `502`**（已提交的作业不会回滚；未提交的作业标记为失败 `批次前序作业失败，未提交`）：
+`502`（批次作业提交中断）响应示例
 
 ```json
 {
-  "detail": "批量打印中断，请核对已提交和当前作业，勿直接重试整批",
+  "detail": "标签作业提交中断，请核对作业，勿直接重试整批",
   "batch_id": "b_...",
-  "job_ids": ["j_...(已提交)"],
-  "failed_index": 1,
-  "attempted_job_id": "j_...(失败或状态不确定的作业)",
-  "items": [
-    { "job_id": "j_...", "state": "submitted" },
-    { "job_id": "j_...", "state": "uncertain" },
-    { "job_id": "j_...", "state": "pending" }
-  ],
-  "job_availability": { "j_...(已提交)": true, "j_...(attempted)": true }
+  "job_ids": [],
+  "failed_index": 0,
+  "attempted_job_id": "j_...",
+  "items": [{ "job_id": "j_...", "state": "uncertain" }],
+  "job_availability": { "j_...": true }
 }
 ```
 
-- `items[].state`：`pending`（未提交）→ `submitting`（提交中）→ `submitted`；提交时抛异常的第 `failed_index` 条为 `uncertain`（可能已送往打印机，需人工核对）。
-- 打印已提交但批次状态写盘失败 → `502 {"detail": "打印已提交但批次状态保存失败，请核对作业，勿直接重试", "batch_id", "job_ids"}`。
+- 新批次的 `items` 只有一个作业。状态从 `pending`（未提交）到 `submitting`（提交中），最后为 `submitted` 或 `uncertain`（提交结果待核对）。
+- `failed_index` 和 `attempted_index` 保留为作业索引。新批次开始提交后为 `0`，尚未开始提交时，`409` 的 `attempted_index` 为 `null`。
+- 作业已提交但批次完成状态写盘失败时也返回 `502`，此时 `job_ids` 包含已提交的作业，`items[0].state` 为 `submitted`。
 - 批次状态原子保存在数据目录 `label-batches/`，**按时间 + 数量自动回收**（无需手工清理，也不会因写满报错）：
   - 带 `Idempotency-Key` 的批次保留 **7 天**，不带键的批次保留 **24 小时**；
   - 记录数达到 **5000** 条时清理到 **4500** 条（最旧的先删，进行中的批次不动），“未完成或中断”的批次移入 `label-batches/uncertain/` 归档；
@@ -543,7 +541,7 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 |---|---|
 | `file_name` | 文档作业为上传文件名；标签作业为标签的 `name` |
 | `status` | `spooling`（已入队）→ `printing` → `done`；异常 `error`（`error` 字段为原因）；`cancelled`；`unknown`（打印机已改名或不存在，`error` = `打印机已改名或不存在`，作业记录保留、无法再刷新状态） |
-| `pages` / `sheets` | `pages` 为本次作业的页（张）数；标签作业每条记录一个作业，`copies` 已计入 `pages` |
+| `pages` / `sheets` | `pages` 为本次作业的页（张）数；标签批次的全部记录计入同一作业，`copies` 已计入 `pages` |
 | `submitted_at` | 提交时间（ISO 8601，带时区偏移，如 `2026-12-18T22:27:59.145674+00:00`） |
 | `error` | 失败原因；成功时为 `null`；`unknown` 时为 `打印机已改名或不存在` |
 | `job_id` 不存在 | `404 {"detail": "打印作业不存在"}` |
@@ -768,7 +766,7 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 | 409 | `打印机已改名或不存在，无法取消` | 作业的 `printer` 队列已改名或删除（该作业状态通常为 `unknown`，见 5.1） |
 | 409 | `该批次已提交或中断，请核对已提交及不确定的作业，不能自动重试` | 同 `Idempotency-Key` 重试仍在进行/已中断的批次（见 4.4），响应附 `batch_id`/`job_ids`/`items` |
 | 500 | `服务器处理请求失败` | 未预期异常（标签图片读取失败等在标签接口为 `400 无法读取标签图片`） |
-| 502 | `批量打印中断，请核对已提交和当前作业，勿直接重试整批` | 批量部分失败（见 4.4），附 `batch_id`/`job_ids`/`failed_index`/`attempted_job_id`/`items` |
+| 502 | `标签作业提交中断，请核对作业，勿直接重试整批` | 批次作业提交中断（见 4.4），附 `batch_id`/`job_ids`/`failed_index`/`attempted_job_id`/`items` |
 | 502 | `打印已提交但批次状态保存失败，请核对作业，勿直接重试` | 批次状态写盘失败 |
 | 403 | `内置模板不可修改` | 对内建模板执行 `PUT` / `DELETE`（见 4A） |
 | 400 | `标签渲染尺寸过大` / `标签元素“id”尺寸过大` / `批量标签渲染像素总数超过限制，请分批打印` / `标签图片超过 4 MiB` | 大小限制（见 4.3） |
@@ -873,7 +871,7 @@ label_resp = requests.post(
     timeout=60,
 )
 label_resp.raise_for_status()
-print(label_resp.json())  # {"batch_id": "b_...", "job_ids": ["j_...", "j_..."], "records": 2, "sheets": 2,
+print(label_resp.json())  # {"batch_id": "b_...", "job_ids": ["j_..."], "records": 2, "sheets": 2,
                           #  "warnings": [], "adjustments": []}
 
 # 渲染预览（records 第 index 条，默认 0）

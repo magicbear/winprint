@@ -13,7 +13,7 @@ from server.jobs import Jobs
 from server.labels.batches import BatchStore
 from server.labels.models import Label
 from server.labels.paper import printer_kind
-from server.labels.render import LabelDocument, render_label, substitute
+from server.labels.render import LabelBatchDocument, LabelDocument, render_label, substitute
 from server.layout import DeviceSettings, Rect, Sheet, rotated_printable_sheet
 
 
@@ -78,21 +78,82 @@ def test_preflight_uses_backend_device_dpi(tmp_path, monkeypatch):
         assert not calls
 
 
-def test_windows_final_device_validation_before_startdoc():
+def windows_submit(**namespace):
     source = Path(__file__).resolve().parents[1] / "server/backends/win32.py"
     tree = ast.parse(source.read_text())
     method = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_submit")
     module = ast.fix_missing_locations(ast.Module(body=[method], type_ignores=[]))
+    namespace["rotated_printable_sheet"] = rotated_printable_sheet
+    exec(compile(module, str(source), "exec"), namespace)
+    return namespace["_submit"]
+
+
+def test_windows_final_device_validation_before_startdoc():
     calls = []
     spool = type("Spool", (), {"StartDoc": lambda *args: calls.append("StartDoc")})
-    namespace = {"rotated_printable_sheet": rotated_printable_sheet, "spool": spool}
-    exec(compile(module, str(source), "exec"), namespace)
+    submit = windows_submit(spool=spool)
     document = LabelDocument(Label.model_validate(label([ean()])), {}, lambda _: b"")
     sheet = Sheet(60, 40, Rect(0, 0, 60, 40))
     with pytest.raises(ValueError, match="过窄"):
-        namespace["_submit"]("dc", (sheet, 203, 203, 0, 0), DeviceSettings(paper_id=9),
-                             document, [1], "title", False, lambda _: False)
+        submit("dc", (sheet, 203, 203, 0, 0), DeviceSettings(paper_id=9),
+               document, [1], "title", False, lambda _: False)
     assert not calls
+
+
+def test_windows_label_batch_uses_one_spool_document():
+    from types import SimpleNamespace
+    from server.layout import render_content
+
+    calls = []
+    spool = SimpleNamespace(
+        StartDoc=lambda *_: calls.append("StartDoc") or 42,
+        StartPage=lambda *_: calls.append("StartPage"),
+        EndPage=lambda *_: calls.append("EndPage"),
+        EndDoc=lambda *_: calls.append("EndDoc"),
+    )
+    budget = {"bytes": 0, "pixels": 0, "output_pixels": 0}
+    document = LabelBatchDocument(Label.model_validate(label()), [{}, {}, {}], 2,
+                                  lambda _: b"", budget)
+    sheet = Sheet(60, 40, Rect(0, 0, 60, 40))
+    settings = DeviceSettings(paper_id=9, fit="actual")
+    submit = windows_submit(spool=spool, render_content=render_content,
+                            _draw=lambda *_: calls.append("Draw"))
+    assert submit("dc", (sheet, 203, 203, 0, 0), settings,
+                  document, range(1, 7), "title", False, lambda _: False) == 42
+    assert calls == ["StartDoc"] + ["StartPage", "Draw", "EndPage"] * 6 + ["EndDoc"]
+    assert budget["output_pixels"] == 6 * round(60 * 203 / 25.4) * round(40 * 203 / 25.4)
+
+
+def test_batch_page_mapping_with_multiple_pages_per_record(monkeypatch):
+    original = LabelDocument.__init__
+
+    def multi_page_init(self, *args, **kwargs):
+        original(self, *args, **kwargs)
+        self.sizes = [(60, 40), (40, 60)]
+
+    monkeypatch.setattr(LabelDocument, "__init__", multi_page_init)
+    records = [{"name": "A"}, {"name": "B"}, {"name": "C"}]
+    document = LabelBatchDocument(Label.model_validate(label()), records, 2, lambda _: b"", {})
+    assert document.sizes == [(60, 40), (40, 60)] * 6
+    assert [document._variables_for_page(page)["name"] for page in range(1, 13)] == [
+        "A", "A", "B", "B", "C", "C", "A", "A", "B", "B", "C", "C"]
+
+
+def test_batch_page_limit_before_render_and_submit(tmp_path, monkeypatch):
+    import server.labels.render as renderer
+
+    monkeypatch.setattr(renderer, "MAX_LABEL_BATCH_PAGES", 2)
+    calls = []
+    monkeypatch.setattr(MockBackend, "print_document", lambda *args: calls.append(args) or [])
+    document = LabelBatchDocument(Label.model_validate(label()), [{}, {}], 1, lambda _: b"", {})
+    assert len(document.sizes) == 2
+    with TestClient(create_app(Config(upload_dir=tmp_path, backend="mock"))) as client:
+        response = client.post("/api/v1/labels/print", json={
+            "printer": MONO_NAME, "label": label(), "records": [{}, {}, {}]})
+        assert response.status_code == 400
+        assert response.json()["detail"] == "批量标签最多 2 页，请分批打印"
+        assert client.get("/api/jobs").json() == []
+    assert calls == []
 
 
 def test_windows_plan_uses_native_copies_when_available():
