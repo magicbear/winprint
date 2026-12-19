@@ -1,0 +1,115 @@
+{
+  "id": "jam-sauce-100x100-cute",
+  "category": "食品",
+  "description": "可爱版果酱罐标签：扇贝花边，名称超大居中，批次与制作日期、开封后冷藏天数提醒（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "name": "草莓果酱",
+    "batch": "第 3 罐",
+    "made": "2026-12-06",
+    "days": "30"
+  },
+  "label": {
+    "version": 1,
+    "name": "自制果酱（可爱版）",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "border",
+        "type": "frame",
+        "x_mm": 5,
+        "y_mm": 5,
+        "w_mm": 90,
+        "h_mm": 90,
+        "pattern": "scallop",
+        "size_mm": 6,
+        "stroke_mm": 0.4,
+        "color": "#000000",
+        "radius_mm": 0
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 13,
+        "y_mm": 15,
+        "w_mm": 74,
+        "h_mm": 30,
+        "text": "{{name}}",
+        "font_size_pt": 40,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "rule",
+        "type": "line",
+        "x_mm": 30,
+        "y_mm": 49,
+        "x2_mm": 70,
+        "y2_mm": 49,
+        "stroke_mm": 0.4,
+        "stroke": "#000000"
+      },
+      {
+        "id": "info",
+        "type": "text",
+        "x_mm": 13,
+        "y_mm": 53,
+        "w_mm": 74,
+        "h_mm": 8,
+        "text": "{{batch}} · 制作于 {{made}}",
+        "font_size_pt": 14,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "days_box",
+        "type": "rect",
+        "x_mm": 22,
+        "y_mm": 66,
+        "w_mm": 56,
+        "h_mm": 15,
+        "stroke_mm": 0.6,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 7
+      },
+      {
+        "id": "days",
+        "type": "text",
+        "x_mm": 23,
+        "y_mm": 67,
+        "w_mm": 54,
+        "h_mm": 13,
+        "text": "{{days}} 天内吃完",
+        "font_size_pt": 20,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "tagline",
+        "type": "text",
+        "x_mm": 13,
+        "y_mm": 84,
+        "w_mm": 74,
+        "h_mm": 5.5,
+        "text": "自家手作 · 无添加",
+        "font_size_pt": 10,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  },
+  "name": "自制果酱（可爱版）"
+}

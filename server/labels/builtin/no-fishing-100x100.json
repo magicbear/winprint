@@ -1,0 +1,123 @@
+{
+  "id": "no-fishing-100x100",
+  "category": "安全警示",
+  "description": "禁止钓鱼警示牌：禁止圈叠鱼钩图标，中英文“禁止钓鱼 NO FISHING”，底部斜纹条，适合鱼塘、放生区、小区景观水边（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {},
+  "label": {
+    "version": 1,
+    "name": "禁止钓鱼 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "head_capsule",
+        "type": "rect",
+        "x_mm": 8,
+        "y_mm": 5,
+        "w_mm": 84,
+        "h_mm": 15,
+        "stroke_mm": 0,
+        "stroke": "#000000",
+        "fill": "#000000",
+        "radius_mm": 7.5
+      },
+      {
+        "id": "head",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 5,
+        "w_mm": 80,
+        "h_mm": 15,
+        "text": "警告  WARNING",
+        "font_size_pt": 20,
+        "color": "#ffffff",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "sign_fish",
+        "type": "icon",
+        "name": "fish",
+        "x_mm": 31,
+        "y_mm": 22,
+        "w_mm": 38,
+        "h_mm": 38,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "sign_prohibit",
+        "type": "icon",
+        "name": "prohibit",
+        "x_mm": 28,
+        "y_mm": 19,
+        "w_mm": 44,
+        "h_mm": 44,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "cn",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 64,
+        "w_mm": 80,
+        "h_mm": 9.5,
+        "text": "禁止钓鱼",
+        "font_size_pt": 26,
+        "color": "#000000",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "en",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 73.5,
+        "w_mm": 80,
+        "h_mm": 5.5,
+        "text": "NO FISHING",
+        "font_size_pt": 13,
+        "color": "#000000",
+        "bold": true,
+        "font": "mono",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "foot_line",
+        "type": "line",
+        "x_mm": 10,
+        "y_mm": 80.5,
+        "x2_mm": 90,
+        "y2_mm": 80.5,
+        "stroke_mm": 0.6,
+        "stroke": "#000000"
+      },
+      {
+        "id": "strip",
+        "type": "frame",
+        "pattern": "hazard",
+        "x_mm": 8,
+        "y_mm": 83,
+        "w_mm": 84,
+        "h_mm": 11,
+        "size_mm": 5.5,
+        "stroke_mm": 0.4,
+        "radius_mm": 0,
+        "color": "#000000",
+        "color2": null
+      }
+    ]
+  }
+}

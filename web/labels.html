@@ -128,6 +128,36 @@
             </svg>
             <span>直线</span>
           </button>
+          <button type="button" class="palette-btn" data-add-type="frame">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6a2 2 0 0 1 4 0 2 2 0 0 1 4 0 2 2 0 0 1 4 0 2 2 0 0 1 4 0" />
+              <path d="M4 18a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0" />
+              <path d="M4 6a2 2 0 0 0 0 4 2 2 0 0 0 0 4 2 2 0 0 0 0 4" />
+              <path d="M20 6a2 2 0 0 1 0 4 2 2 0 0 1 0 4 2 2 0 0 1 0 4" />
+            </svg>
+            <span>花边</span>
+          </button>
+          <button type="button" class="palette-btn" data-add-type="icon">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>图标</span>
+          </button>
+        </div>
+        <div class="hazard-strip-quickbar" id="hazardStripQuickbar" aria-label="快捷插入警示条">
+          <span class="hazard-strip-label">警示条</span>
+          <div class="hazard-strip-btns">
+            <button type="button" class="btn btn-ghost btn-xs hazard-strip-btn" data-add-hazard-strip="yellow-black" title="在标签底部插入黄黑斜纹警示条（热敏机自动黑白）">
+              <span class="hazard-chip hazard-chip-yb" aria-hidden="true"></span>
+              <span>黄黑</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-xs hazard-strip-btn" data-add-hazard-strip="red-white" title="在标签底部插入红白斜纹警示条（热敏机自动黑白）">
+              <span class="hazard-chip hazard-chip-rw" aria-hidden="true"></span>
+              <span>红白</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -515,6 +545,36 @@
 
   <!-- 隐藏的图片上传 input -->
   <input id="labelImageFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" class="sr-only" />
+
+  <!-- 图标选择器弹窗 -->
+  <div id="iconPickerModal" class="modal icon-picker-modal hidden" role="dialog" aria-modal="true" aria-labelledby="iconPickerTitle">
+    <div class="modal-card icon-picker-card">
+      <div class="icon-picker-header">
+        <div>
+          <h2 id="iconPickerTitle" class="modal-title">插入图标</h2>
+          <p id="iconPickerSubHint" class="icon-picker-sub">点击图标直接插入到画布中央</p>
+        </div>
+        <button type="button" id="iconPickerCloseBtn" class="btn btn-ghost btn-xs icon-picker-close" aria-label="关闭图标选择器">✕</button>
+      </div>
+      <div id="iconPickerMonoHint" class="icon-picker-mono-hint hidden" role="status">
+        当前为热敏 / 色带打印机，插入图标将自动使用黑白 / 黑框版本
+      </div>
+      <div id="iconPickerTabs" class="icon-picker-tabs" role="tablist" aria-label="图标分组"></div>
+      <div id="iconPickerGrid" class="icon-picker-grid" role="tabpanel" aria-label="图标列表"></div>
+      <div id="iconPickerGhsBar" class="icon-picker-ghs-bar hidden">
+        <div class="icon-picker-signal-group">
+          <span class="text-xs text-muted">信号词：</span>
+          <button type="button" class="btn btn-secondary btn-xs" data-signal-word="危险">＋ 危险</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-signal-word="警告">＋ 警告</button>
+        </div>
+        <div class="icon-picker-ghs-actions">
+          <span id="iconPickerGhsCount" class="text-xs text-muted">已选 0 个</span>
+          <button type="button" id="iconPickerGhsClearBtn" class="btn btn-ghost btn-xs" disabled>清空</button>
+          <button type="button" id="iconPickerGhsInsertBtn" class="btn btn-primary btn-sm" disabled>插入所选 GHS</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 口令登录弹窗（遇 401 弹出） -->
   <div id="loginModal" class="modal login-modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">

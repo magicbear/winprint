@@ -1,0 +1,191 @@
+{
+  "id": "baby-food-100x100-cute",
+  "category": "食品",
+  "description": "可爱版宝宝辅食标签：爱心花边，月龄做成圆角胶囊徽章，食材、过敏原提示（醒目框）与 24 小时内食用提醒（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "month": "8 月龄",
+    "ingredients": "南瓜、高铁米粉、蛋黄 1/4",
+    "allergens": "含蛋类、小麦",
+    "made": "2026-12-19 11:30"
+  },
+  "label": {
+    "version": 1,
+    "name": "宝宝辅食（可爱版）",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "border",
+        "type": "frame",
+        "x_mm": 4,
+        "y_mm": 4,
+        "w_mm": 92,
+        "h_mm": 92,
+        "pattern": "hearts",
+        "size_mm": 5.5,
+        "stroke_mm": 0.4,
+        "color": "#000000",
+        "radius_mm": 0
+      },
+      {
+        "id": "month_badge",
+        "type": "rect",
+        "x_mm": 30,
+        "y_mm": 10.5,
+        "w_mm": 40,
+        "h_mm": 11.5,
+        "stroke_mm": 0.7,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 5.75
+      },
+      {
+        "id": "month",
+        "type": "text",
+        "x_mm": 32,
+        "y_mm": 11.2,
+        "w_mm": 36,
+        "h_mm": 10.1,
+        "text": "{{month}}",
+        "font_size_pt": 18,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 16,
+        "y_mm": 23.2,
+        "w_mm": 68,
+        "h_mm": 6.5,
+        "text": "宝宝辅食",
+        "font_size_pt": 15,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 16,
+        "y_mm": 30.8,
+        "x2_mm": 84,
+        "y2_mm": 30.8,
+        "stroke_mm": 0.4,
+        "stroke": "#000000"
+      },
+      {
+        "id": "ing_label",
+        "type": "text",
+        "x_mm": 16,
+        "y_mm": 32,
+        "w_mm": 68,
+        "h_mm": 5.5,
+        "text": "食材",
+        "font_size_pt": 10,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "ingredients",
+        "type": "text",
+        "x_mm": 16,
+        "y_mm": 37.5,
+        "w_mm": 68,
+        "h_mm": 13,
+        "text": "{{ingredients}}",
+        "font_size_pt": 14,
+        "valign": "top",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "allergen_box",
+        "type": "rect",
+        "x_mm": 16,
+        "y_mm": 51.5,
+        "w_mm": 68,
+        "h_mm": 15,
+        "stroke_mm": 1.0,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 3
+      },
+      {
+        "id": "allergen_label",
+        "type": "text",
+        "x_mm": 17,
+        "y_mm": 52.3,
+        "w_mm": 66,
+        "h_mm": 5,
+        "text": "过敏原提示",
+        "font_size_pt": 9,
+        "bold": true,
+        "align": "center",
+        "valign": "middle"
+      },
+      {
+        "id": "allergens",
+        "type": "text",
+        "x_mm": 17,
+        "y_mm": 57.3,
+        "w_mm": 66,
+        "h_mm": 8.5,
+        "text": "{{allergens}}",
+        "font_size_pt": 15,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "made",
+        "type": "text",
+        "x_mm": 16,
+        "y_mm": 68,
+        "w_mm": 68,
+        "h_mm": 6,
+        "text": "制作时间：{{made}}",
+        "font_size_pt": 11,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "hint_box",
+        "type": "rect",
+        "x_mm": 16,
+        "y_mm": 75,
+        "w_mm": 68,
+        "h_mm": 12.5,
+        "stroke_mm": 0.6,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 6.25
+      },
+      {
+        "id": "hint",
+        "type": "text",
+        "x_mm": 17,
+        "y_mm": 75.8,
+        "w_mm": 66,
+        "h_mm": 11,
+        "text": "请在 24 小时内食用",
+        "font_size_pt": 17,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  },
+  "name": "宝宝辅食（可爱版）"
+}

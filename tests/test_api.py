@@ -205,7 +205,7 @@ def test_renamed_printer_preserves_job_history_and_returns_conflict(client, monk
                 if p["name"] == COLOR_NAME else p for p in real_listing(self)]
 
     def capabilities(self, name):
-        if name in (COLOR_NAME, "客厅打印机"):
+        if name in (COLOR_NAME, "大标签打印机"):
             if name != state["name"]:
                 raise PrinterNotFound("打印机不存在")
             name = COLOR_NAME
@@ -231,16 +231,16 @@ def test_renamed_printer_preserves_job_history_and_returns_conflict(client, monk
     job_id = client.post("/api/print", json=payload(meta)).json()["job_id"]
     assert client.get(f"/api/printers/{COLOR_NAME}/label-sizes").is_success
     assert client.get("/api/jobs").json()[0]["status"] == "printing"
-    state["name"] = "客厅打印机"
+    state["name"] = "大标签打印机"
 
     for prefix in ("/api", "/api/v1"):
         printers = client.get(f"{prefix}/printers").json()
-        renamed = next(printer for printer in printers if printer["name"] == "客厅打印机")
+        renamed = next(printer for printer in printers if printer["name"] == "大标签打印机")
         assert (renamed["driver"], renamed["model"]) == ("Deli DL-750W", "DL-750W")
         assert all(printer["name"] != COLOR_NAME for printer in printers)
         assert client.get(f"{prefix}/printers/{COLOR_NAME}/capabilities").status_code == 404
         assert client.get(f"{prefix}/printers/{COLOR_NAME}/label-sizes").status_code == 404
-        assert client.get(f"{prefix}/printers/客厅打印机/label-sizes?refresh=1").is_success
+        assert client.get(f"{prefix}/printers/大标签打印机/label-sizes?refresh=1").is_success
         response = client.delete(f"{prefix}/jobs/{job_id}")
         assert response.status_code == 409
         assert response.json()["detail"] == "打印机已改名或不存在，无法取消"

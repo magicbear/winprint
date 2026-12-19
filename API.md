@@ -15,7 +15,7 @@
 | 两套鉴权独立 | Web 口令 `WINPRINT_PASSWORD` 保护网页与内部 `/api/*`；API 令牌 `WINPRINT_API_TOKEN` 只保护 `/api/v1/*`。只配令牌时，未设网页口令的客户端仍能通过网页/内部接口打印；只配网页口令时 `/api/v1/*` 仍开放。两者都要保护时需同时配置 |
 | 错误格式 | 统一 `{ "detail": "中文可读信息" }` + 4xx/5xx；参数不合法为 `422 {"detail": "请求参数缺失或无效（字段路径）"}`。标签批量部分失败时 502/409 响应还会附带 `batch_id`、`job_ids`、`items` 等字段（见 4.4） |
 | 幂等重试 | `POST /api/v1/labels/print` 支持 `Idempotency-Key` 请求头，网络中断后可安全重试（见 4.4） |
-| 标签模板 | `GET/POST /api/v1/labels/templates`、`GET/PUT/DELETE /api/v1/labels/templates/{id}`；35 个家庭场景内置模板（`builtin:<文件名>`，只读）见 4A 节 |
+| 标签模板 | `GET/POST /api/v1/labels/templates`、`GET/PUT/DELETE /api/v1/labels/templates/{id}`；65 个家庭场景内置模板（`builtin:<文件名>`，只读）见 4A 节 |
 | 打印机过滤 | 默认只列实体打印机；OneNote / XPS / Print to PDF / Fax 等虚拟队列不出现在列表，直接调用其名称返回 `404`（`WINPRINT_SHOW_VIRTUAL_PRINTERS=1` 可恢复） |
 
 ### 1.1 对外接口与网页内部接口
@@ -40,16 +40,16 @@
 
 ### 2.1 `GET /api/v1/printers`
 
-返回打印机列表（与 Web 的 `/api/printers` 相同，另加 `kind` 推断字段）。**队列名由用户自定义**（例如按位置命名“客厅打印机”“标签打印机”），打印机型号看 `driver` / `model`。下面的 `文档打印机` / `标签打印机` 是示例队列名，实际请用 `GET /api/v1/printers` 返回的 `name`：
+返回打印机列表（与 Web 的 `/api/printers` 相同，另加 `kind` 推断字段）。**队列名由用户自定义**（例如按位置命名“大标签打印机”“标签打印机”），打印机型号看 `driver` / `model`。下面的 `文档打印机` / `标签打印机` 是示例队列名，实际请用 `GET /api/v1/printers` 返回的 `name`：
 
 ```json
 [
   { "name": "文档打印机", "driver": "Example Laser 4000", "model": "Laser 4000",
-    "default": true, "status": "ready", "location": "书房", "comment": "", "jobs": 0, "kind": "document" },
+    "default": true, "status": "ready", "location": "办公室", "comment": "", "jobs": 0, "kind": "document" },
   { "name": "标签打印机", "driver": "Example Label 203", "model": "Label 203",
     "default": false, "status": "ready", "location": "", "comment": "", "jobs": 0, "kind": "label" },
-  { "name": "客厅打印机", "driver": "Deli DL-750W", "model": "DL-750W",
-    "default": false, "status": "ready", "location": "客厅", "comment": "", "jobs": 0, "kind": "label" }
+  { "name": "大标签打印机", "driver": "Deli DL-750W", "model": "DL-750W",
+    "default": false, "status": "ready", "location": "仓库", "comment": "", "jobs": 0, "kind": "label" }
 ]
 ```
 
@@ -385,7 +385,7 @@ curl -s -X POST "http://printer.local:8000/api/v1/labels/render?index=0" \
 | `name` / `width_mm` / `height_mm` | string / number | 取自模板 label |
 | `updated_at` | string | 文件修改时间（内置为打包时间），ISO 8601 带时区 |
 | `builtin` | boolean | 是否内置（不可改） |
-| `category` | string | 仅内置（家庭场景）：`食品` / `厨房` / `冰箱` / `药品` / `收纳` / `衣物` / `家电` / `线材` / `文件` / `绿植宠物` / `儿童` / `通用`（即 `BUILTIN_CATEGORIES` 顺序） |
+| `category` | string | 仅内置（家庭场景）：`安全警示` / `食品` / `厨房` / `冰箱` / `药品` / `收纳` / `衣物` / `家电` / `线材` / `文件` / `绿植宠物` / `儿童` / `通用`（即 `BUILTIN_CATEGORIES` 顺序） |
 | `description` | string | 仅内置：一句话用途 |
 | `recommended_printers` | array | 仅内置：推荐打印机**型号**（型号标识，如 `Deli DL-720C`、`EPSON LW-1000P(Network)`） |
 | `recommended_printer_names` | array | 所有模板（含用户模板）：把 `recommended_printers` 里的型号按当前队列的 `driver`/`model`/`name` 匹配出的**现有队列名**（如 `["标签打印机"]`）；匹配不到为空数组 `[]`，用户模板恒为 `[]` |
@@ -435,7 +435,7 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 
 ### 4A.7 内置模板清单
 
-共 **35** 个家庭场景模板，`id` 即 `builtin:<文件名>`；尺寸为 label 的 `width_mm × height_mm`（以 JSON 为准），变量列即 `sample_variables` 的键；**推荐型号**列为型号标识，实际队列名请取列表接口的 `recommended_printer_names`（例如 `Deli DL-720C` → 队列 `标签打印机`）。按 `BUILTIN_CATEGORIES`（食品 → 厨房 → 冰箱 → 药品 → 收纳 → 衣物 → 家电 → 线材 → 文件 → 绿植宠物 → 儿童 → 通用）分组。
+共 **65** 个家庭场景模板，`id` 即 `builtin:<文件名>`；尺寸为 label 的 `width_mm × height_mm`（以 JSON 为准），变量列即 `sample_variables` 的键；**推荐型号**列为型号标识，实际队列名请取列表接口的 `recommended_printer_names`（例如 `Deli DL-720C` → 队列 `标签打印机`）。按 `BUILTIN_CATEGORIES`（安全警示 → 食品 → 厨房 → 冰箱 → 药品 → 收纳 → 衣物 → 家电 → 线材 → 文件 → 绿植宠物 → 儿童 → 通用）分组；带「可爱版」的模板在原版基础上加了 `frame` 花边。
 
 **内置模板对应的耗材**（尺寸与边距从内置模板的实测值整理）：
 
@@ -446,42 +446,74 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 
 条码/二维码距边 ≥3 mm；文字 ≥6 pt。边距实测方法与按自己的耗材新增模板见 [docs/LABELS.md](docs/LABELS.md)。
 
+> 安全警示类中的 GHS 化学品、锂电池 UN 编号与第 9 类危险品模板**仅作家庭标识**（黑白打印），正式标签需按 GB 30000 / IATA 等规则核对；`frame` / `icon` 元素的写法见第 6.9、6.10 节。
+
 | id（`builtin:` 后） | 名称 | 尺寸 (mm) | 分类 | 耗材 | 推荐型号 | 变量 |
 |---|---|---|---|---|---|---|
+| `caution-strip-30x80` | 黄黑警示条 30×80 | 30 × 80 | 安全警示 | TM-C3520 30 mm × 80 mm 连续纸 | EPSON TM-C3520 Ver2 | `message` |
+| `dg-class9-100x100` | 第 9 类危险品 100×100 | 100 × 100 | 安全警示 | DL-750W 100×100 标签纸 | Deli DL-750W | — |
+| `electric-panel-100x100` | 配电箱警示 100×100 | 100 × 100 | 安全警示 | DL-750W 100×100 标签纸 | Deli DL-750W | `owner` `phone` |
+| `fragile-100x100` | 易碎件 100×100 | 100 × 100 | 安全警示 | DL-750W 100×100 标签纸 | Deli DL-750W | — |
+| `fragile-50x40` | 易碎 50×40 | 50 × 40 | 安全警示 | DL-720C 50×40 标签纸 | Deli DL-720C | — |
+| `fragile-red-30x80` | 红色易碎贴 30×80 | 30 × 80 | 安全警示 | TM-C3520 30 mm × 80 mm 连续纸 | EPSON TM-C3520 Ver2 | — |
+| `ghs-chemical-100x100` | GHS 化学品标签 100×100 | 100 × 100 | 安全警示 | DL-750W 100×100 标签纸 | Deli DL-750W | `product` `hazard` `precaution` `contact` |
+| `hot-50x40` | 小心烫手 50×40 | 50 × 40 | 安全警示 | DL-720C 50×40 标签纸 | Deli DL-720C | — |
+| `kids-no-touch-50x40` | 儿童勿碰 50×40 | 50 × 40 | 安全警示 | DL-720C 50×40 标签纸 | Deli DL-720C | — |
+| `lithium-un3481-100x100` | 锂电池 UN 编号 100×100 | 100 × 100 | 安全警示 | DL-750W 100×100 标签纸 | Deli DL-750W | `un_number` `phone` |
+| `no-fishing-100x100` | 禁止钓鱼 100×100 | 100 × 100 | 安全警示 | DL-750W 100×100 标签纸 | Deli DL-750W | — |
+| `no-mix-cleaner-50x40` | 清洁剂勿混用 50×40 | 50 × 40 | 安全警示 | DL-720C 50×40 标签纸 | Deli DL-720C | `message` |
+| `warning-red-30x60` | 红色警告 30×60 | 30 × 60 | 安全警示 | TM-C3520 30 mm × 60 mm 连续纸 | EPSON TM-C3520 Ver2 | `message` |
+| `warning-sign-100x100` | 警示牌 100×100 | 100 × 100 | 安全警示 | DL-750W 100×100 标签纸 | Deli DL-750W | `message` |
 | `allergen-100x100` | 过敏原警示 100×100 | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `contains` `who` |
 | `baby-food-100x100` | 宝宝辅食 100×100 | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `month` `ingredients` `allergens` `made` |
+| `baby-food-100x100-cute` | 宝宝辅食（可爱版） | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `month` `ingredients` `allergens` `made` |
 | `food-label-100x100` | 自制食品 100×100 | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `ingredients` `net_weight` `made` `shelf_life` `storage` `maker` |
 | `gift-food-100x100` | 手作送礼标签 100×100 | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `wish` `maker` `date` `shelf_days` |
+| `gift-food-100x100-cute` | 手作送礼标签（可爱版） | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `wish` `maker` `date` `shelf_days` |
 | `jam-sauce-100x100` | 自制果酱标签 100×100 | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `batch` `made` `days` |
+| `jam-sauce-100x100-cute` | 自制果酱（可爱版） | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `batch` `made` `days` |
 | `meal-prep-100x100` | 备餐便当 100×100 | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `dish` `date` `heat` `calories` `protein` |
 | `nutrition-100x100` | 营养成分表 100×100 | 100 × 100 | 食品 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `energy` `energy_nrv` `protein` `protein_nrv` `fat` `fat_nrv` `carbs` `carbs_nrv` `sodium` `sodium_nrv` |
 | `pantry-bulk-100x100` | 米面干货标签 100×100 | 100 × 100 | 厨房 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `bought` `expiry` `location` `url` |
 | `spice-jar-color-30x40` | 调料罐彩色标签 30×40 | 30 × 40 | 厨房 | TM-C3520 30 mm × 40 mm 连续纸 | EPSON TM-C3520 Ver2 | `category` `name` `opened` |
+| `spice-jar-color-30x40-cute` | 调料罐彩色标签（可爱版） 30×40 | 30 × 40 | 厨房 | TM-C3520 30 mm × 40 mm 连续纸 | EPSON TM-C3520 Ver2 | `category` `name` `opened` |
 | `spice-jar-lw-12x40` | 调料罐色带标签 12×40 | 40 × 12 | 厨房 | LW-1000P 12 mm 色带 | EPSON LW-1000P(Network) | `name` |
 | `freezer-bag-lw-24x60` | 冷冻分装 24×60 | 60 × 24 | 冰箱 | LW-1000P 24 mm 色带 | EPSON LW-1000P(Network) | `name` `portion` `frozen` |
 | `freezer-food-100x100` | 冷冻食材 100×100 | 100 × 100 | 冰箱 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `portion` `frozen` `best_before` `thaw` |
 | `fridge-food-50x40` | 冰箱食品 50×40 | 50 × 40 | 冰箱 | DL-720C 50×40 标签纸 | Deli DL-720C | `name` `stored` `best_before` `note` |
+| `fridge-food-50x40-cute` | 冰箱食品（可爱版） | 50 × 40 | 冰箱 | DL-720C 50×40 标签纸 | Deli DL-720C | `name` `stored` `best_before` `note` |
 | `leftover-box-50x40` | 剩菜保鲜盒 50×40 | 50 × 40 | 冰箱 | DL-720C 50×40 标签纸 | Deli DL-720C | `content` `stored` `days` |
+| `leftover-box-50x40-cute` | 剩菜保鲜盒（可爱版） | 50 × 40 | 冰箱 | DL-720C 50×40 标签纸 | Deli DL-720C | `content` `stored` `days` |
 | `leftover-week-100x100` | 剩菜一周标签 100×100 | 100 × 100 | 冰箱 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `stored` `deadline` |
 | `medicine-50x40` | 药品 50×40 | 50 × 40 | 药品 | DL-720C 50×40 标签纸 | Deli DL-720C | `name` `indication` `dosage` `opened` `expiry` |
 | `medicine-color-30x60` | 药品彩色标签 30×60 | 30 × 60 | 药品 | TM-C3520 30 mm × 60 mm 连续纸 | EPSON TM-C3520 Ver2 | `name` `effect` `dose` `opened` `expiry` |
+| `medicine-info-100x100` | 家庭药品信息 100×100 | 100 × 100 | 药品 | DL-750W 100×100 标签纸 | Deli DL-750W | `name` `effect` `dose` `caution` `opened` `expiry` `who` |
 | `medicine-lw-18x50` | 药品色带标签 18×50 | 50 × 18 | 药品 | LW-1000P 18 mm 色带 | EPSON LW-1000P(Network) | `name` `opened` `expiry` |
+| `medicine-schedule-100x100` | 服药时间表 100×100 | 100 × 100 | 药品 | DL-750W 100×100 标签纸 | Deli DL-750W | `medicine` `purpose` `dose` `opened` `expiry` |
 | `drawer-lw-18x60` | 抽屉收纳格 18×60 | 60 × 18 | 收纳 | LW-1000P 18 mm 色带 | EPSON LW-1000P(Network) | `name` `location` |
+| `moving-box-100x100` | 搬家整理箱 100×100 | 100 × 100 | 收纳 | DL-750W 100×100 标签纸 | Deli DL-750W | `room` `box_no` `contents` `owner` |
 | `storage-box-50x40` | 收纳箱 50×40 | 50 × 40 | 收纳 | DL-720C 50×40 标签纸 | Deli DL-720C | `box_name` `items` `location` |
 | `storage-color-60x30` | 收纳盒彩色标签 60×30 | 60 × 30 | 收纳 | TM-C3520 30 mm × 60 mm 连续纸 | EPSON TM-C3520 Ver2 | `category` `contents` `location` `date` |
+| `storage-list-100x100` | 收纳箱清单 100×100 | 100 × 100 | 收纳 | DL-750W 100×100 标签纸 | Deli DL-750W | `box_name` `box_no` `location` `items` `sealed` `qr_data` |
+| `storage-list-100x100-cute` | 收纳箱清单（可爱版） 100×100 | 100 × 100 | 收纳 | DL-750W 100×100 标签纸 | Deli DL-750W | `box_name` `box_no` `location` `items` `sealed` `qr_data` |
 | `clothes-box-50x40` | 衣物换季收纳 50×40 | 50 × 40 | 衣物 | DL-720C 50×40 标签纸 | Deli DL-720C | `season` `member` `size` `items` |
 | `appliance-info-50x40` | 家电信息 50×40 | 50 × 40 | 家电 | DL-720C 50×40 标签纸 | Deli DL-720C | `brand` `model` `bought` `warranty` `service` `manual_url` |
 | `filter-reminder-50x40` | 滤芯更换提醒 50×40 | 50 × 40 | 家电 | DL-720C 50×40 标签纸 | Deli DL-720C | `device` `replaced` `next` |
+| `replace-reminder-100x100` | 更换提醒 100×100 | 100 × 100 | 家电 | DL-750W 100×100 标签纸 | Deli DL-750W | `device` `last` `next` `cycle` `spec` |
 | `switch-lw-12x40` | 开关标签 12×40 | 40 × 12 | 家电 | LW-1000P 12 mm 色带 | EPSON LW-1000P(Network) | `purpose` |
 | `cable-flag-lw-12x60` | 线缆旗形标签 12×60 | 60 × 12 | 线材 | LW-1000P 12 mm 色带 | EPSON LW-1000P(Network) | `cable_id` |
 | `cable-mini-lw-6x30` | 细线小标 6×30 | 30 × 6 | 线材 | LW-1000P 6 mm 色带 | EPSON LW-1000P(Network) | `tag` |
 | `file-folder-50x40` | 文件袋 50×40 | 50 × 40 | 文件 | DL-720C 50×40 标签纸 | Deli DL-720C | `category` `content` `year` `location` |
 | `file-spine-lw-24x150` | 档案盒脊标 24×150 | 150 × 24 | 文件 | LW-1000P 24 mm 色带 | EPSON LW-1000P(Network) | `year` `category` `archive_name` `location` |
 | `pet-food-30x60` | 宠物粮罐标签 30×60 | 30 × 60 | 绿植宠物 | TM-C3520 30 mm × 60 mm 连续纸 | EPSON TM-C3520 Ver2 | `pet` `name` `opened` `expiry` `daily` |
+| `pet-food-30x60-cute` | 宠物粮罐标签（可爱版） 30×60 | 30 × 60 | 绿植宠物 | TM-C3520 30 mm × 60 mm 连续纸 | EPSON TM-C3520 Ver2 | `pet` `name` `opened` `expiry` `daily` |
 | `plant-30x50` | 绿植标签 30×50 | 30 × 50 | 绿植宠物 | TM-C3520 30 mm × 50 mm 连续纸 | EPSON TM-C3520 Ver2 | `name` `water` `light` `planted` |
+| `plant-30x50-cute` | 绿植标签（可爱版） 30×50 | 30 × 50 | 绿植宠物 | TM-C3520 30 mm × 50 mm 连续纸 | EPSON TM-C3520 Ver2 | `name` `water` `light` `planted` |
 | `kids-name-30x50` | 儿童名字贴 30×50 | 30 × 50 | 儿童 | TM-C3520 30 mm × 50 mm 连续纸 | EPSON TM-C3520 Ver2 | `name` `class` `phone` |
+| `kids-name-30x50-cute` | 儿童名字贴（可爱版） 30×50 | 30 × 50 | 儿童 | TM-C3520 30 mm × 50 mm 连续纸 | EPSON TM-C3520 Ver2 | `name` `class` `phone` |
 | `name-sticker-lw-12x40` | 文具名字贴 12×40 | 40 × 12 | 儿童 | LW-1000P 12 mm 色带 | EPSON LW-1000P(Network) | `name` `class` |
 | `return-address-50x40` | 家庭寄件地址 50×40 | 50 × 40 | 通用 | DL-720C 50×40 标签纸 | Deli DL-720C | `sender` `phone` `address` |
+| `shipping-100x100` | 寄快递面单 100×100 | 100 × 100 | 通用 | DL-750W 100×100 标签纸 | Deli DL-750W | `recipient` `phone` `address` `sender` `sender_phone` `sender_address` `item` `note` `tracking` |
 | `wifi-qr-50x40` | 访客 Wi-Fi 50×40 | 50 × 40 | 通用 | DL-720C 50×40 标签纸 | Deli DL-720C | `ssid` `password` `wifi_url` |
 
 > 需要手工填写变量时，取上面的 `sample_variables` 键名（如 `fridge-food-50x40` → `name` / `stored` / `best_before` / `note`）构造 `variables` 或 `records`，不要沿用旧价签模板的 `price` / `sku` 键。旧零售/物流/仓储/活动类模板（`shelf-price-50x30`、`shipping-100x150` 等）已移到 `server/labels/builtin-retired/`，**不再加载**；id 与尺寸以 `GET /api/v1/labels/templates` 返回与 JSON 为准（模板版式可能微调）。
@@ -553,7 +585,7 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 | 字段 | 类型 | 默认 | 取值范围 | 说明 |
 |---|---|---|---|---|
 | `id` | string | **必填** | 1…128 字符，同一模板内不得重复 | 元素唯一 ID |
-| `type` | string | **必填** | `text` \| `barcode` \| `qrcode` \| `image` \| `rect` \| `line` | 元素类型 |
+| `type` | string | **必填** | `text` \| `barcode` \| `qrcode` \| `image` \| `rect` \| `line` \| `frame` \| `icon` | 元素类型（`frame` 见 6.9，`icon` 见 6.10） |
 | `x_mm` / `y_mm` | number | **必填** | -3276.7 … 3276.7 | 左上角坐标（毫米，原点为标签左上角） |
 | `w_mm` / `h_mm` | number | **必填**（`line` 除外） | 0 < x ≤ 3276.7 | 元素宽高（毫米） |
 | `rotate` | integer | `0` | 仅 `0` / `90` / `180` / `270` | 旋转（其他角度 422） |
@@ -613,13 +645,106 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 | `x2_mm` / `y2_mm` | number | **必填** | -3276.7 … 3276.7 | 终点坐标（毫米）；起点为 `x_mm` / `y_mm` |
 | `stroke_mm` | number | `0.3` | 0 < x ≤ 3276.7 | 线宽（毫米） |
 | `stroke` | string | `"#000000"` | `#rrggbb` | 线条颜色 |
-### 6.9 变量替换
+### 6.9 `frame`（花边 / 警示纹）
 
-- 任意 `text`/`barcode`/`qrcode` 的字符串字段都支持 `{{变量名}}`，在渲染时用 `variables`（单条）或 `records[i]`（批量）替换。
-- 变量名区分大小写；未提供时**保留原样** `{{变量名}}`，并在响应的 `warnings` 中列出。
-- 值统一按字符串处理，记住在 JSON 里写成字符串。
+`frame` 画在元素框**内侧**，不会超出 `x/y/w/h`，距标签边要求与其他元素相同。由服务端按设备 DPI 程序绘制，不依赖字体，不会缺字。
 
----
+> **放到 `elements` 的最前面**（数组里越靠后越在上层），否则花纹会压在文字上。
+
+| 字段 | 类型 | 默认 | 取值范围 | 说明 |
+|---|---|---|---|---|
+| `pattern` | string | **必填** | 见下 | 花纹样式 |
+| `size_mm` | number | `3` | 2 … 8 | 花纹单元大小（mm）：沿四边按边长均分、四角对齐；`hazard` 的条纹宽度也由它决定 |
+| `stroke_mm` | number | `0.4` | 0 … 3276.7 | 线宽（mm），设备 DPI 下至少 1 像素 |
+| `radius_mm` | number | `0` | 0 … 3276.7 | 圆角，用于 `ticket`（缺角）与 `double-round`（双圆角框） |
+| `color` | string | `"#000000"` | `#rrggbb` | 花纹颜色（热敏 / 色带机只用黑色） |
+| `color2` | string \| null | `null` | `#rrggbb` 或 `null` | `hazard` / `chevron` 的间隔色；默认透明（与底色一致） |
+
+| `pattern` | 效果 | 备注 |
+|---|---|---|
+| `scallop` | 扇贝 / 波浪花边（外凸圆齿） | |
+| `wave` | 波浪细线 | |
+| `dots` | 一串圆点 | 小标签建议 `size_mm` 2–2.5 |
+| `stitch` | 缝线虚线 | |
+| `hearts` | 爱心（程序绘制的多边形） | |
+| `stars` | 五角星 | |
+| `flowers` | 小花（六片花瓣 + 花心） | |
+| `ticket` | 票券缺角框 | 用 `radius_mm` 控制缺角 |
+| `double-round` | 双线圆角框 | `radius_mm` 控制圆角 |
+| `hazard` | 45° 警示斜纹 | **整块斜纹**：当 `size_mm ≥ 短边/2` 时用 `color` 填满整个框，适合做标签顶 / 底部的黑白或双色警示条；小于短边一半时是带宽 `size_mm` 的斜纹框（中间透明） |
+| `chevron` | 折线（人字）纹 | 与 `hazard` 相同的带宽规则，间隔色用 `color2` |
+
+示例（底部整块警示条 + 外圈斜纹框）：
+
+```json
+{ "id": "strip",  "type": "frame", "pattern": "hazard", "x_mm": 8,  "y_mm": 83, "w_mm": 84, "h_mm": 11,
+  "size_mm": 5.5, "stroke_mm": 0.4, "color": "#000000" },
+{ "id": "border", "type": "frame", "pattern": "hazard", "x_mm": 4,  "y_mm": 4,  "w_mm": 92, "h_mm": 92,
+  "size_mm": 3,   "stroke_mm": 0.4, "radius_mm": 0, "color": "#ffffff", "color2": "#000000" }
+```
+
+### 6.10 `icon`（警示 / 包装 / 危险品图形）
+
+`icon` 是程序绘制或内嵌的位图图形，按设备 DPI 重新采样，保持宽高比居中于元素框；与 `text` 一样支持 `rotate`。
+
+| 字段 | 类型 | 默认 | 取值范围 | 说明 |
+|---|---|---|---|---|
+| `name` | string | **必填** | 见下表 | 图形名称 |
+| `color` | string | `"#000000"` | `#rrggbb` | 前景 / 线框颜色。GHS 与 `dg-*` 中原本为红色 / 深色的部分都映射成这个颜色（`#000000` 即黑框版，热敏机用） |
+| `fill` | string \| null | `null` | `#rrggbb` 或 `null` | 底色。`null` = 透明；与 `color` 相同（如 `#000000`）时图形反白（黑底白图） |
+
+| 分组 | `name` | 图形 |
+|---|---|---|
+| 一般警示 | `warning` | 三角感叹号（注意） |
+| | `exclamation` | 圆形感叹号 |
+| | `electric` | 三角闪电（有电危险） |
+| | `hot` | 三角热气（小心烫手） |
+| | `info` | 圆形 i |
+| | `fire` | 火焰（易燃） |
+| 禁止标志 | `prohibit` | 禁止圈 + 斜杠（空圈，叠在下面任何一个上面） |
+| | `no-touch` | 禁止触摸（已含圈） |
+| | `fish` | 鱼 + 钩（禁止钓鱼） |
+| | `cigarette` | 香烟（禁止吸烟） |
+| | `dog` | 狗（禁止宠物） |
+| | `food` | 餐盘（禁止饮食） |
+| | `camera` | 相机（禁止拍照） |
+| | `hand` | 手掌（禁止入内 / 触摸） |
+| | `walk` | 行人（禁止通行） |
+| 包装储运 | `fragile` | 易碎酒杯 |
+| | `keep-dry` | 雨伞（防潮） |
+| | `this-way-up` | 向上箭头 |
+| | `no-stack` | 禁止堆码 |
+| | `no-trample` | 禁止踩踏 |
+| | `handle-with-care` | 小心轻放（手托） |
+| GHS 象形图 | `ghs01` | 爆炸物 |
+| | `ghs02` | 易燃 |
+| | `ghs03` | 氧化性 |
+| | `ghs04` | 压缩气体 |
+| | `ghs05` | 腐蚀性 |
+| | `ghs06` | 急性毒性（骷髅） |
+| | `ghs07` | 感叹号（刺激性） |
+| | `ghs08` | 健康危害 |
+| | `ghs09` | 环境危害 |
+| 危险品运输 | `dg-2.1` | 易燃气体 |
+| | `dg-3` | 易燃液体 |
+| | `dg-6.1` | 毒性（POISON） |
+| | `dg-8` | 腐蚀性（CORROSIVE） |
+| | `dg-9` | 杂项 9 类 |
+| | `dg-9a` | 锂电池 9A |
+| | `cargo-aircraft-only` | 仅限货机 |
+| | `lithium-battery` | 电池起火（锂电池标记） |
+
+- 「禁止 xx」用**两层**：先放下层图形（`fish`、`cigarette` 等，`fill` 留空），再在上面叠同位置的 `prohibit`：
+
+  ```json
+  { "id": "sign_fish",    "type": "icon", "name": "fish",     "x_mm": 31, "y_mm": 22, "w_mm": 38, "h_mm": 38 },
+  { "id": "sign_prohibit", "type": "icon", "name": "prohibit", "x_mm": 28, "y_mm": 19, "w_mm": 44, "h_mm": 44 }
+  ```
+
+- GHS 标准样式为白底菱形细边框 + 黑色符号（彩色打印时边框为红色，`color` 设为 `#000000` 即黑框版）。图形来自公有领域素材（GHS 象形图来自 UNECE 图形，`dg-*` 来自 Wikimedia Commons 的公有领域文件，`lithium-battery` 与一般警示图标由本项目程序绘制），来源与许可见 `server/labels/icons/README.md`。
+- 黑白输出、自行缩放都**不代表**符合法规：化学品标签须按 GB 30000 核对，运输标签须按 IATA / 承运人要求核对。内置的 `ghs-chemical-100x100`、`lithium-un3481-100x100`、`dg-class9-100x100` 只作家庭标识。
+
+### 6.11 变量替换
 
 ## 7. 错误与常见问题
 

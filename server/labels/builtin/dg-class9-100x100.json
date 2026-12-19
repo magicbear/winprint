@@ -1,0 +1,83 @@
+{
+  "id": "dg-class9-100x100",
+  "category": "安全警示",
+  "description": "第 9 类杂项危险品标志（黑白打印）：大号锂电池 9A 图形与“第 9 类 杂项危险品（锂电池）”，贴在电池箱或周转盒上；仅示意，正式使用需核对承运人要求（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {},
+  "label": {
+    "version": 1,
+    "name": "第 9 类危险品 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "dg9a",
+        "type": "icon",
+        "name": "dg-9a",
+        "x_mm": 12,
+        "y_mm": 10,
+        "w_mm": 76,
+        "h_mm": 52,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "class",
+        "type": "text",
+        "x_mm": 8,
+        "y_mm": 66,
+        "w_mm": 84,
+        "h_mm": 9,
+        "text": "第 9 类",
+        "font_size_pt": 24,
+        "color": "#000000",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 8,
+        "y_mm": 75.5,
+        "w_mm": 84,
+        "h_mm": 7,
+        "text": "杂项危险品（锂电池）",
+        "font_size_pt": 14,
+        "color": "#000000",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "foot_line",
+        "type": "line",
+        "x_mm": 12,
+        "y_mm": 84.5,
+        "x2_mm": 88,
+        "y2_mm": 84.5,
+        "stroke_mm": 0.5,
+        "stroke": "#000000"
+      },
+      {
+        "id": "disclaimer",
+        "type": "text",
+        "x_mm": 8,
+        "y_mm": 86.5,
+        "w_mm": 84,
+        "h_mm": 6,
+        "text": "黑白示意 · 正式标志按运输规则核对",
+        "font_size_pt": 8.5,
+        "color": "#000000",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

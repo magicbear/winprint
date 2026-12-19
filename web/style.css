@@ -1829,7 +1829,8 @@ select.form-control {
   font-weight: 500;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  text-align: left;
   gap: 10px;
   animation: toastIn 0.18s ease-out;
 }

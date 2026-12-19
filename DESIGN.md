@@ -278,6 +278,9 @@ winprint-web/
 ```
 - 坐标原点为标签左上角，单位毫米；`rotate` 只允许 0/90/180/270。
 - 文本中的 `{{变量}}` 在渲染时用 `variables` 替换；未提供的变量保持原样并在响应 `warnings` 中列出。
+- 花边元素 `{"id":"border","type":"frame","x_mm":3,"y_mm":3,"w_mm":44,"h_mm":24,"pattern":"scallop","size_mm":3,"stroke_mm":0.4,"radius_mm":0,"color":"#000000","rotate":0}`：`pattern` 为 `scallop`、`dots`、`stitch`、`wave`、`hearts`、`stars`、`flowers`、`ticket` 或 `double-round`；`size_mm` 为 2–8（默认 3），线宽默认 0.4 mm、圆角默认 0、颜色默认黑色。花纹程序绘制在框内，按边长均分并对称闭合；`radius_mm` 用于票券缺角及双圆角框，旋转和可打印区域检查与其他矩形元素一致。设备 DPI 下线宽至少一个像素。
+- `frame` 另支持 `hazard`（45°警示斜纹）和 `chevron`（折线纹），`color2` 为间隔色，默认透明；带宽由 `size_mm` 指定，带宽达到短边一半时填满整个框。
+- `icon` 元素：`{"id":"sign","type":"icon","name":"warning","x_mm":5,"y_mm":5,"w_mm":20,"h_mm":20,"color":"#000000","fill":null,"rotate":0}`。名称见 `server/labels/builtin/README.md`，包括一般警示、包装标志、GHS、危险品运输及锂电池图标。图形按实体比例居中，设备分辨率和旋转同其他元素；`color` 为前景色，`fill` 为可选底色。GHS 的 `color` 控制菱形边框，红色或黑色分别用于彩色或黑白输出，符号保留黑色。危险品位图的红色部分同样映射到 `color`。图标素材的来源和许可见 `server/labels/icons/README.md`；程序绘制的货机示意不是法规标签。实际使用须自行核对法规、尺寸、颜色与承运人要求，黑白输出不代表合规。
 - 条码数据缺少变量时，原样显示占位文本而不生成不可用的条码，并在 `warnings` 中明确提示；提供了无效条码数据则返回错误。
 - 渲染在**服务端**用 Pillow 完成（条码 python-barcode 或自写 Code128/EAN 编码，二维码 segno/qrcode），按 `dpi` 出 1-bit/灰度/彩色位图。字体：Windows 用 `C:\Windows\Fonts` 下的微软雅黑/宋体/等线（sans/serif/mono），Linux 回退 Noto Sans/Serif CJK、DejaVu Sans Mono；渲染器自带字体查找与回退，测试不依赖具体字体。
 - 字体按字符覆盖回退，缺字或文本无法放入时返回警告；粗体不可用时合成粗体。条码和二维码按目标设备 DPI 的整数点阵生成，空间不足则拒绝打印，EAN/UPC 强制静区和最小条高；预览仅供布局参考，不能证明实际可扫。

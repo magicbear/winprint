@@ -1,0 +1,112 @@
+{
+  "id": "warning-red-30x60",
+  "category": "安全警示",
+  "description": "红色警告贴：红底白字“警告”胶囊、红三角感叹号图标与自定义警示语，贴家中湿滑、磕碰等风险点（耗材：TM-C3520 30mm 宽连续纸，宽 30 × 长 60 mm）",
+  "recommended_printers": ["EPSON TM-C3520 Ver2"],
+  "sample_variables": {
+    "message": "地面湿滑\n小心滑倒"
+  },
+  "label": {
+    "version": 1,
+    "name": "红色警告 30×60",
+    "width_mm": 30,
+    "height_mm": 60,
+    "dpi": 360,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "border",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 26,
+        "h_mm": 56,
+        "rotate": 0,
+        "stroke_mm": 0.4,
+        "stroke": "#c62828",
+        "radius_mm": 2
+      },
+      {
+        "id": "pill",
+        "type": "rect",
+        "x_mm": 4,
+        "y_mm": 4.5,
+        "w_mm": 22,
+        "h_mm": 8.5,
+        "rotate": 0,
+        "stroke_mm": 0,
+        "fill": "#c62828",
+        "radius_mm": 4.2
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 4,
+        "y_mm": 4.5,
+        "w_mm": 22,
+        "h_mm": 8.5,
+        "rotate": 0,
+        "text": "警告",
+        "font_size_pt": 15,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#ffffff",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "title_en",
+        "type": "text",
+        "x_mm": 4,
+        "y_mm": 14,
+        "w_mm": 22,
+        "h_mm": 4.5,
+        "rotate": 0,
+        "text": "WARNING",
+        "font_size_pt": 8.5,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#c62828",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "icon_warning",
+        "type": "icon",
+        "x_mm": 6.5,
+        "y_mm": 20,
+        "w_mm": 17,
+        "h_mm": 17,
+        "rotate": 0,
+        "name": "warning",
+        "color": "#c62828",
+        "fill": "#c62828"
+      },
+      {
+        "id": "message",
+        "type": "text",
+        "x_mm": 3,
+        "y_mm": 39,
+        "w_mm": 24,
+        "h_mm": 16,
+        "rotate": 0,
+        "text": "{{message}}",
+        "font_size_pt": 11.5,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": true,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

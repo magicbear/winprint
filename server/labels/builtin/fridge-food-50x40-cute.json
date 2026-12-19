@@ -1,0 +1,131 @@
+{
+  "id": "fridge-food-50x40-cute",
+  "category": "冰箱",
+  "description": "可爱版冰箱食品标签：圆点花边，品名、放入日期、建议食用前与备注，文字区收窄留出花边（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "name": "红烧排骨",
+    "stored": "2026-12-19",
+    "best_before": "2026-12-22",
+    "note": "微波加热 2 分钟"
+  },
+  "label": {
+    "version": 1,
+    "name": "冰箱食品（可爱版）",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "border",
+        "type": "frame",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "pattern": "dots",
+        "size_mm": 2.25,
+        "stroke_mm": 0.3,
+        "color": "#000000",
+        "radius_mm": 0
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 5,
+        "y_mm": 4,
+        "w_mm": 40,
+        "h_mm": 7,
+        "text": "{{name}}",
+        "font_size_pt": 11,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 5,
+        "y_mm": 11.5,
+        "x2_mm": 45,
+        "y2_mm": 11.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "stored_label",
+        "type": "text",
+        "x_mm": 5,
+        "y_mm": 12.5,
+        "w_mm": 13,
+        "h_mm": 5,
+        "text": "放入日期",
+        "font_size_pt": 7.5,
+        "valign": "middle"
+      },
+      {
+        "id": "stored",
+        "type": "text",
+        "x_mm": 18,
+        "y_mm": 12.5,
+        "w_mm": 27,
+        "h_mm": 5,
+        "text": "{{stored}}",
+        "font_size_pt": 8,
+        "valign": "middle"
+      },
+      {
+        "id": "best_label",
+        "type": "text",
+        "x_mm": 5,
+        "y_mm": 18,
+        "w_mm": 13,
+        "h_mm": 5.5,
+        "text": "建议食用前",
+        "font_size_pt": 7,
+        "valign": "middle"
+      },
+      {
+        "id": "best_before",
+        "type": "text",
+        "x_mm": 18,
+        "y_mm": 18,
+        "w_mm": 27,
+        "h_mm": 5,
+        "text": "{{best_before}}",
+        "font_size_pt": 8,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 5,
+        "y_mm": 24,
+        "x2_mm": 45,
+        "y2_mm": 24,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "note",
+        "type": "text",
+        "x_mm": 5,
+        "y_mm": 25,
+        "w_mm": 40,
+        "h_mm": 11,
+        "text": "备注：{{note}}",
+        "font_size_pt": 8,
+        "valign": "top",
+        "wrap": true,
+        "shrink_to_fit": true
+      }
+    ]
+  },
+  "name": "冰箱食品（可爱版）"
+}

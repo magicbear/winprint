@@ -1,0 +1,99 @@
+{
+  "id": "no-mix-cleaner-50x40",
+  "category": "安全警示",
+  "description": "清洁剂勿混用警示贴：警告三角加醒目提示语，贴在 84 消毒液、洁厕剂等清洁用品存放处（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": ["Deli DL-720C"],
+  "sample_variables": {
+    "message": "84消毒液与洁厕剂\n严禁混合使用"
+  },
+  "label": {
+    "version": 1,
+    "name": "清洁剂勿混用 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "rotate": 0,
+        "stroke_mm": 0.4,
+        "stroke": "#000000"
+      },
+      {
+        "id": "icon_warning",
+        "type": "icon",
+        "x_mm": 3.5,
+        "y_mm": 3.5,
+        "w_mm": 10.5,
+        "h_mm": 10.5,
+        "rotate": 0,
+        "name": "warning",
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 15,
+        "y_mm": 4.5,
+        "w_mm": 32.5,
+        "h_mm": 7,
+        "rotate": 0,
+        "text": "清洁剂勿混用",
+        "font_size_pt": 13,
+        "bold": true,
+        "italic": false,
+        "align": "left",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "message",
+        "type": "text",
+        "x_mm": 2.5,
+        "y_mm": 16,
+        "w_mm": 45,
+        "h_mm": 11.5,
+        "rotate": 0,
+        "text": "{{message}}",
+        "font_size_pt": 10,
+        "bold": false,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "en",
+        "type": "text",
+        "x_mm": 2.5,
+        "y_mm": 28.5,
+        "w_mm": 45,
+        "h_mm": 4,
+        "rotate": 0,
+        "text": "DO NOT MIX CLEANERS",
+        "font_size_pt": 6.5,
+        "bold": false,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

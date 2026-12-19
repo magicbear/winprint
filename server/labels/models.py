@@ -66,6 +66,30 @@ class Rectangle(Box):
     radius_mm: Annotated[float, Field(ge=0, le=3276.7, allow_inf_nan=False)] = 0
 
 
+class Frame(Box):
+    type: Literal["frame"]
+    pattern: Literal["scallop", "dots", "stitch", "wave", "hearts", "stars",
+                     "flowers", "ticket", "double-round", "hazard", "chevron"]
+    size_mm: Annotated[float, Field(ge=2, le=8, allow_inf_nan=False)] = 3
+    stroke_mm: Annotated[float, Field(ge=0, le=3276.7, allow_inf_nan=False)] = 0.4
+    radius_mm: Annotated[float, Field(ge=0, le=3276.7, allow_inf_nan=False)] = 0
+    color: Color = "#000000"
+    color2: Color | None = None
+
+
+class Icon(Box):
+    type: Literal["icon"]
+    name: Literal["warning", "exclamation", "electric", "hot", "prohibit",
+                  "no-touch", "fragile", "this-way-up", "info", "fire",
+                  "fish", "cigarette", "dog", "food", "camera", "hand", "walk",
+                  "keep-dry", "no-stack", "no-trample", "handle-with-care",
+                  "ghs01", "ghs02", "ghs03", "ghs04", "ghs05", "ghs06",
+                  "ghs07", "ghs08", "ghs09", "dg-2.1", "dg-3", "dg-6.1",
+                  "dg-8", "dg-9", "dg-9a", "cargo-aircraft-only", "lithium-battery"]
+    color: Color = "#000000"
+    fill: Color | None = None
+
+
 class Line(Element):
     type: Literal["line"]
     x2_mm: Coordinate
@@ -74,7 +98,7 @@ class Line(Element):
     stroke: Color = "#000000"
 
 
-LabelElement = Annotated[Text | Barcode | QRCode | ImageElement | Rectangle | Line,
+LabelElement = Annotated[Text | Barcode | QRCode | ImageElement | Rectangle | Frame | Icon | Line,
                          Field(discriminator="type")]
 
 
@@ -98,7 +122,7 @@ class Label(BaseModel):
 
 
 # 内置模板分类（家庭管理场景），顺序即模板库展示顺序
-BUILTIN_CATEGORIES = ("食品", "厨房", "冰箱", "药品", "收纳", "衣物", "家电", "线材", "文件", "绿植宠物", "儿童", "通用")
+BUILTIN_CATEGORIES = ("安全警示", "食品", "厨房", "冰箱", "药品", "收纳", "衣物", "家电", "线材", "文件", "绿植宠物", "儿童", "通用")
 
 
 class BuiltinTemplate(BaseModel):

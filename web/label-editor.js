@@ -40,7 +40,196 @@ const TYPE_LABELS = {
   image: "图片",
   rect: "矩形",
   line: "直线",
+  frame: "花边",
+  icon: "图标",
 };
+
+const FRAME_PATTERNS = [
+  {
+    value: "scallop",
+    label: "波浪花边",
+    svg: '<path d="M4 6a3 3 0 0 1 6 0 3 3 0 0 1 6 0 3 3 0 0 1 6 0 3 3 0 0 1 6 0 3 3 0 0 1 4 0M4 16a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 4 0M4 6v10M32 6v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  },
+  {
+    value: "dots",
+    label: "圆点",
+    svg: '<g fill="currentColor"><circle cx="4" cy="4" r="1.5"/><circle cx="11" cy="4" r="1.5"/><circle cx="18" cy="4" r="1.5"/><circle cx="25" cy="4" r="1.5"/><circle cx="32" cy="4" r="1.5"/><circle cx="4" cy="18" r="1.5"/><circle cx="11" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/><circle cx="25" cy="18" r="1.5"/><circle cx="32" cy="18" r="1.5"/><circle cx="4" cy="11" r="1.5"/><circle cx="32" cy="11" r="1.5"/></g>',
+  },
+  {
+    value: "stitch",
+    label: "缝线",
+    svg: '<rect x="3" y="3" width="30" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 2.5"/>',
+  },
+  {
+    value: "wave",
+    label: "波浪线",
+    svg: '<path d="M3 5q3-3 6 0t6 0 6 0 6 0 6 0M3 17q3-3 6 0t6 0 6 0 6 0 6 0M3 5v12M33 5v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  },
+  {
+    value: "hearts",
+    label: "爱心",
+    svg: '<g fill="currentColor"><path d="M8 7c-1-1.5-3-1-3 .5 0 1.4 3 3.2 3 3.2s3-1.8 3-3.2C11 6 9 5.5 8 7z"/><path d="M18 7c-1-1.5-3-1-3 .5 0 1.4 3 3.2 3 3.2s3-1.8 3-3.2C21 6 19 5.5 18 7z"/><path d="M28 7c-1-1.5-3-1-3 .5 0 1.4 3 3.2 3 3.2s3-1.8 3-3.2C31 6 29 5.5 28 7z"/></g><rect x="3" y="13" width="30" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>',
+  },
+  {
+    value: "stars",
+    label: "星星",
+    svg: '<g fill="currentColor"><polygon points="8,3 9.2,6 12.4,6 9.8,7.9 10.8,11 8,9.1 5.2,11 6.2,7.9 3.6,6 6.8,6"/><polygon points="18,3 19.2,6 22.4,6 19.8,7.9 20.8,11 18,9.1 15.2,11 16.2,7.9 13.6,6 16.8,6"/><polygon points="28,3 29.2,6 32.4,6 29.8,7.9 30.8,11 28,9.1 25.2,11 26.2,7.9 23.6,6 26.8,6"/></g><line x1="4" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2"/>',
+  },
+  {
+    value: "flowers",
+    label: "小花",
+    svg: '<g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="4.6" r="1.5"/><circle cx="11.2" cy="7" r="1.5"/><circle cx="10" cy="10.8" r="1.5"/><circle cx="6" cy="10.8" r="1.5"/><circle cx="4.8" cy="7" r="1.5"/><circle cx="18" cy="8" r="1.4" fill="currentColor"/><circle cx="18" cy="4.6" r="1.5"/><circle cx="21.2" cy="7" r="1.5"/><circle cx="20" cy="10.8" r="1.5"/><circle cx="16" cy="10.8" r="1.5"/><circle cx="14.8" cy="7" r="1.5"/><circle cx="28" cy="8" r="1.4" fill="currentColor"/><circle cx="28" cy="4.6" r="1.5"/><circle cx="31.2" cy="7" r="1.5"/><circle cx="30" cy="10.8" r="1.5"/><circle cx="26" cy="10.8" r="1.5"/><circle cx="24.8" cy="7" r="1.5"/></g><line x1="4" y1="17" x2="32" y2="17" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>',
+  },
+  {
+    value: "ticket",
+    label: "票券",
+    svg: '<path d="M7 3h22a4 4 0 0 0 4 4v8a4 4 0 0 0-4 4H7a4 4 0 0 0-4-4V7a4 4 0 0 0 4-4z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  },
+  {
+    value: "double-round",
+    label: "双圆角",
+    svg: '<rect x="2.5" y="2.5" width="31" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5.5" y="5.5" width="25" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.1"/>',
+  },
+  {
+    value: "hazard",
+    label: "警示斜纹",
+    svg: '<rect x="3" y="3" width="30" height="16" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5 19L11 3M11 19L17 3M17 19L23 3M23 19L29 3M29 19L33 8" stroke="currentColor" stroke-width="2.4"/><rect x="8.5" y="7" width="19" height="8" fill="var(--bg-surface, #fff)" stroke="currentColor" stroke-width="0.9"/>',
+  },
+  {
+    value: "chevron",
+    label: "箭头折线",
+    svg: '<polyline points="3,6 7,3 11,6 15,3 19,6 23,3 27,6 31,3 33,5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="3,16 7,19 11,16 15,19 19,16 23,19 27,16 31,19 33,17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="3" y1="6" x2="3" y2="16" stroke="currentColor" stroke-width="1.4"/><line x1="33" y1="5" x2="33" y2="17" stroke="currentColor" stroke-width="1.4"/>',
+  },
+];
+
+const FRAME_PATTERN_VALUES = new Set(FRAME_PATTERNS.map((p) => p.value));
+
+function getFramePatternLabel(pattern) {
+  return FRAME_PATTERNS.find((p) => p.value === pattern)?.label || "波浪花边";
+}
+
+const ICON_GROUPS = [
+  {
+    key: "warning",
+    label: "警示",
+    hint: "点击警示标志直接插入画布中央（彩色机默认黄底黑线，热敏/色带机自动黑白）",
+    items: [
+      { name: "warning", label: "警告", color: "#000000", fill: "#ffd600" },
+      { name: "exclamation", label: "注意", color: "#000000", fill: null },
+      { name: "electric", label: "有电危险", color: "#000000", fill: "#ffd600" },
+      { name: "hot", label: "小心烫手", color: "#000000", fill: "#ffd600" },
+      { name: "fire", label: "易燃火焰", color: "#000000", fill: null },
+      { name: "info", label: "信息提示", color: "#000000", fill: null },
+    ],
+  },
+  {
+    key: "prohibit",
+    label: "禁止",
+    hint: "选择具体禁止项将自动插入「内图 + 禁止圈叠在上层」两个元素并对齐成组",
+    items: [
+      { name: "prohibit", label: "禁止圈", color: "#d32f2f", fill: null, composite: false },
+      { name: "fish", label: "禁止钓鱼", color: "#000000", fill: null, composite: true },
+      { name: "cigarette", label: "禁止吸烟", color: "#000000", fill: null, composite: true },
+      { name: "dog", label: "禁止宠物", color: "#000000", fill: null, composite: true },
+      { name: "food", label: "禁止饮食", color: "#000000", fill: null, composite: true },
+      { name: "camera", label: "禁止拍照", color: "#000000", fill: null, composite: true },
+      { name: "hand", label: "禁止触摸", color: "#000000", fill: null, composite: true },
+      { name: "walk", label: "禁止通行", color: "#000000", fill: null, composite: true },
+    ],
+  },
+  {
+    key: "storage",
+    label: "储运",
+    hint: "点击包装储运标志直接插入画布中央",
+    items: [
+      { name: "fragile", label: "易碎物品", color: "#000000", fill: null },
+      { name: "keep-dry", label: "怕雨防潮", color: "#000000", fill: null },
+      { name: "this-way-up", label: "向上", color: "#000000", fill: null },
+      { name: "no-stack", label: "禁止堆码", color: "#000000", fill: null },
+      { name: "no-trample", label: "禁止踩踏", color: "#000000", fill: null },
+      { name: "handle-with-care", label: "小心轻放", color: "#000000", fill: null },
+    ],
+  },
+  {
+    key: "ghs",
+    label: "GHS",
+    hint: "可多选象形图一键等距排成 1–2 行，尺寸按标签宽度自适应；支持快捷插入信号词",
+    multiSelect: true,
+    items: [
+      { name: "ghs01", label: "爆炸物", code: "GHS01", color: "#d32f2f", fill: null },
+      { name: "ghs02", label: "易燃", code: "GHS02", color: "#d32f2f", fill: null },
+      { name: "ghs03", label: "氧化性", code: "GHS03", color: "#d32f2f", fill: null },
+      { name: "ghs04", label: "压缩气体", code: "GHS04", color: "#d32f2f", fill: null },
+      { name: "ghs05", label: "腐蚀性", code: "GHS05", color: "#d32f2f", fill: null },
+      { name: "ghs06", label: "急性毒性", code: "GHS06", color: "#d32f2f", fill: null },
+      { name: "ghs07", label: "刺激性", code: "GHS07", color: "#d32f2f", fill: null },
+      { name: "ghs08", label: "健康危害", code: "GHS08", color: "#d32f2f", fill: null },
+      { name: "ghs09", label: "环境危害", code: "GHS09", color: "#d32f2f", fill: null },
+    ],
+  },
+  {
+    key: "dg",
+    label: "危险品运输",
+    hint: "危险品运输及锂电池标识（实际运输请自行核对法规与承运人要求）",
+    items: [
+      { name: "dg-2.1", label: "易燃气体 2.1", color: "#d32f2f", fill: null },
+      { name: "dg-3", label: "易燃液体 3", color: "#d32f2f", fill: null },
+      { name: "dg-6.1", label: "毒性物质 6.1", color: "#000000", fill: null },
+      { name: "dg-8", label: "腐蚀品 8", color: "#000000", fill: null },
+      { name: "dg-9", label: "杂项危险品 9", color: "#000000", fill: null },
+      { name: "dg-9a", label: "锂电池 9A", color: "#000000", fill: null },
+      { name: "cargo-aircraft-only", label: "仅限货机", color: "#000000", fill: null },
+      { name: "lithium-battery", label: "锂电池", color: "#000000", fill: null },
+    ],
+  },
+];
+
+const ICON_META_BY_NAME = new Map();
+for (const group of ICON_GROUPS) {
+  for (const item of group.items) {
+    ICON_META_BY_NAME.set(item.name, { ...item, group: group.key, groupLabel: group.label });
+  }
+}
+ICON_META_BY_NAME.set("no-touch", {
+  name: "no-touch",
+  label: "禁止触摸（单图）",
+  color: "#000000",
+  fill: null,
+  group: "prohibit",
+  groupLabel: "禁止",
+});
+
+const ICON_NAME_SET = new Set(ICON_META_BY_NAME.keys());
+
+function getIconMeta(name) {
+  return ICON_META_BY_NAME.get(name) || ICON_META_BY_NAME.get("warning");
+}
+
+function getIconLabel(name) {
+  const meta = getIconMeta(name);
+  return meta.code ? `${meta.code} ${meta.label}` : meta.label;
+}
+
+function getIconDefaultStyle(name, isMono = isMonochromeLabelPrinter(state.selectedPrinter)) {
+  const meta = getIconMeta(name);
+  if (isMono) {
+    return { color: "#000000", fill: null };
+  }
+  return {
+    color: meta.color || "#000000",
+    fill: meta.fill || null,
+  };
+}
+
+function isMonochromeLabelPrinter(printerOrName) {
+  const p =
+    typeof printerOrName === "string"
+      ? getPrinterByName(printerOrName) || { name: printerOrName }
+      : printerOrName;
+  if (!p) return false;
+  const probe = [p.name, p.driver, p.model, p.comment].filter(Boolean).join(" ");
+  return /dl-?\d|deli|lw-?\d|热敏|色带/i.test(probe);
+}
 
 const PRINTER_STATUS_MAP = {
   ready: { label: "就绪", cls: "status-ready" },
@@ -149,6 +338,7 @@ function createStarterLabel() {
 }
 
 function createBlankLabel(widthMm = 50, heightMm = 30, dpi = 300) {
+  const m = getPrinterSafeMarginsMm(widthMm, heightMm);
   return {
     version: 1,
     name: "新建标签",
@@ -160,10 +350,10 @@ function createBlankLabel(widthMm = 50, heightMm = 30, dpi = 300) {
       {
         id: nextElementId(),
         type: "text",
-        x_mm: 3,
-        y_mm: 3,
-        w_mm: Math.max(10, roundMm(widthMm - 6)),
-        h_mm: Math.max(6, Math.min(10, roundMm(heightMm * 0.35))),
+        x_mm: m.left,
+        y_mm: m.top,
+        w_mm: Math.max(8, roundMm(widthMm - m.left - m.right)),
+        h_mm: Math.max(6, Math.min(10, roundMm((heightMm - m.top - m.bottom) * 0.4))),
         text: "{{title}}",
         font_size_pt: 12,
         bold: true,
@@ -231,6 +421,7 @@ const state = {
   batchIndex: 0,
   printers: [],
   selectedPrinter: "",
+  printerCapabilities: null,
   labelSizes: [],
   customSizeRange: null,
   driverPresets: { supported: false, presets: [] },
@@ -250,6 +441,15 @@ const state = {
   imageEmbedSmall: true,
   pendingImageElementId: null,
   dragState: null,
+  elementGroups: new Map(), // elId -> Set<elId>（例如禁止组合的内图 + prohibit 圈）
+  iconAspectLocks: new Map(), // elId -> boolean（图标默认锁定宽高比）
+  iconPicker: {
+    open: false,
+    mode: "insert", // "insert" | "replace"
+    replaceElId: null,
+    activeGroup: "warning",
+    selectedGhs: [],
+  },
 };
 
 // ==================== DOM 引用 ====================
@@ -268,6 +468,18 @@ const dom = {
   refreshTemplatesBtn: $("refreshTemplatesBtn"),
   headerPrintBtn: $("headerPrintBtn"),
   elementPalette: $("elementPalette"),
+  hazardStripQuickbar: $("hazardStripQuickbar"),
+  iconPickerModal: $("iconPickerModal"),
+  iconPickerTitle: $("iconPickerTitle"),
+  iconPickerSubHint: $("iconPickerSubHint"),
+  iconPickerMonoHint: $("iconPickerMonoHint"),
+  iconPickerCloseBtn: $("iconPickerCloseBtn"),
+  iconPickerTabs: $("iconPickerTabs"),
+  iconPickerGrid: $("iconPickerGrid"),
+  iconPickerGhsBar: $("iconPickerGhsBar"),
+  iconPickerGhsCount: $("iconPickerGhsCount"),
+  iconPickerGhsClearBtn: $("iconPickerGhsClearBtn"),
+  iconPickerGhsInsertBtn: $("iconPickerGhsInsertBtn"),
   layerCountBadge: $("layerCountBadge"),
   layerList: $("layerList"),
   layerEmpty: $("layerEmpty"),
@@ -387,7 +599,9 @@ function showToast(message, type = "info", duration = 3400) {
   if (!dom.toastContainer) return;
   const el = document.createElement("div");
   el.className = `toast toast-${type}`;
-  el.textContent = message;
+  const text = document.createElement("span");
+  text.textContent = message;
+  el.appendChild(text);
   dom.toastContainer.appendChild(el);
   window.setTimeout(() => {
     el.remove();
@@ -437,6 +651,7 @@ function restoreDraftIfAny() {
     const parsed = JSON.parse(raw);
     if (parsed && parsed.label && Array.isArray(parsed.label.elements)) {
       state.label = normalizeLabel(parsed.label);
+      rebuildDetectedGroups();
       state.templateId = parsed.templateId || null;
       state.templateBuiltin = Boolean(parsed.templateBuiltin);
       state.activeRecommendedPrinters = Array.isArray(parsed.activeRecommendedPrinters)
@@ -545,6 +760,25 @@ function sanitizeElementForPayload(el) {
       stroke: normalizeHexColor(el.stroke, "#000000"),
       fill: el.fill ? normalizeHexColor(el.fill, "#f1f5f9") : null,
       radius_mm: clamp(Number(el.radius_mm) || 0, 0, 100),
+    };
+  }
+  if (el.type === "frame") {
+    return {
+      ...box,
+      pattern: FRAME_PATTERN_VALUES.has(el.pattern) ? el.pattern : "scallop",
+      size_mm: roundMm(clamp(Number(el.size_mm) || 3, 2, 8)),
+      stroke_mm: roundMm(clamp(Number.isFinite(Number(el.stroke_mm)) ? Number(el.stroke_mm) : 0.4, 0, 50)),
+      color: normalizeHexColor(el.color, "#000000"),
+      color2: el.color2 ? normalizeHexColor(el.color2, "#ffd600") : null,
+      radius_mm: roundMm(clamp(Number(el.radius_mm) || 0, 0, 100)),
+    };
+  }
+  if (el.type === "icon") {
+    return {
+      ...box,
+      name: ICON_NAME_SET.has(el.name) ? el.name : "warning",
+      color: normalizeHexColor(el.color, "#000000"),
+      fill: el.fill ? normalizeHexColor(el.fill, "#ffd600") : null,
     };
   }
   return box;
@@ -696,21 +930,124 @@ function getSelectedIndex() {
   return state.label.elements.findIndex((e) => e.id === state.selectedId);
 }
 
+function getPrinterSafeMarginsMm(widthMm = state.label.width_mm, heightMm = state.label.height_mm) {
+  const lw = Math.max(1, Number(widthMm) || 50);
+  const lh = Math.max(1, Number(heightMm) || 30);
+  const ceilHalf = (v) => Math.ceil(Math.max(0, v) * 2) / 2;
+
+  const extractPrintable = (obj, sw, sh, rotated = false) => {
+    if (!obj || typeof obj !== "object") return null;
+    const pr = obj.printable || obj.printable_mm;
+    if (pr && Number.isFinite(Number(pr.x_mm)) && Number.isFinite(Number(pr.width_mm))) {
+      const l = Number(pr.x_mm);
+      const t = Number(pr.y_mm) || 0;
+      const r = Math.max(0, sw - l - Number(pr.width_mm));
+      const b = Math.max(0, sh - t - Number(pr.height_mm));
+      return rotated
+        ? { left: ceilHalf(t), top: ceilHalf(l), right: ceilHalf(b), bottom: ceilHalf(r) }
+        : { left: ceilHalf(l), top: ceilHalf(t), right: ceilHalf(r), bottom: ceilHalf(b) };
+    }
+    const mg = obj.margins_mm || obj.printable_margins_mm;
+    if (mg && typeof mg === "object") {
+      const l = Number(mg.left ?? mg.x ?? 0);
+      const t = Number(mg.top ?? mg.y ?? 0);
+      const r = Number(mg.right ?? l);
+      const b = Number(mg.bottom ?? t);
+      if ([l, t, r, b].every((n) => Number.isFinite(n))) {
+        return rotated
+          ? { left: ceilHalf(t), top: ceilHalf(l), right: ceilHalf(b), bottom: ceilHalf(r) }
+          : { left: ceilHalf(l), top: ceilHalf(t), right: ceilHalf(r), bottom: ceilHalf(b) };
+      }
+    }
+    return null;
+  };
+
+  // 1. 优先读取当前打印机 labelSizes / capabilities 里显式返回的可打印区数据
+  const papers = [
+    ...(Array.isArray(state.labelSizes) ? state.labelSizes : []),
+    ...(Array.isArray(state.printerCapabilities?.papers) ? state.printerCapabilities.papers : []),
+  ];
+  for (const paper of papers) {
+    const pw = Number(paper?.width_mm);
+    const ph = Number(paper?.height_mm);
+    if (!Number.isFinite(pw) || !Number.isFinite(ph)) continue;
+    const direct = Math.abs(pw - lw) <= 0.6 && Math.abs(ph - lh) <= 0.6;
+    const rotated = !direct && Math.abs(pw - lh) <= 0.6 && Math.abs(ph - lw) <= 0.6;
+    if (direct || rotated) {
+      const parsed = extractPrintable(paper, pw, ph, rotated);
+      if (parsed) return clampMarginsForCanvas(parsed, lw, lh);
+    }
+  }
+  const capPrintable = extractPrintable(state.printerCapabilities, lw, lh, false);
+  if (capPrintable) return clampMarginsForCanvas(capPrintable, lw, lh);
+
+  // 2. 回退到按当前打印机型号/类别的实测可打印边距（与 README / paper.py / MockBackend 对齐）
+  const printer = getPrinterByName(state.selectedPrinter);
+  const probe = [state.selectedPrinter, printer?.driver, printer?.model, printer?.comment]
+    .filter(Boolean)
+    .join(" ");
+
+  let left = 2;
+  let right = 2;
+  let top = 2;
+  let bottom = 2;
+
+  if (LW_PRINTER_RE.test(probe)) {
+    const shortSide = Math.min(lw, lh);
+    const tapeMargin =
+      shortSide <= 6.5 ? 1 : shortSide <= 12.5 ? 1.5 : shortSide <= 18.5 ? 2 : 2.5;
+    if (lw <= lh) {
+      left = right = tapeMargin;
+      top = bottom = 2;
+    } else {
+      top = bottom = tapeMargin;
+      left = right = 2;
+    }
+  } else if (/\bdl[-\s]?750/i.test(probe)) {
+    left = right = top = bottom = 3;
+  } else if (/\bdl[-\s]?720|\btm[-\s]?[cl]\d/i.test(probe) || printer?.kind === "label") {
+    const base = Math.min(lw, lh) >= 80 ? 3 : 2;
+    left = right = top = bottom = base;
+  } else {
+    // 文档打印机 / MockBackend 默认安全边距（MockBackend 为 min(4.2, 边长/4)）
+    const hx = ceilHalf(Math.min(4.2, lw / 4) + 0.1);
+    const vy = ceilHalf(Math.min(4.2, lh / 4) + 0.1);
+    left = right = hx;
+    top = bottom = vy;
+  }
+
+  return clampMarginsForCanvas({ left, top, right, bottom }, lw, lh);
+}
+
+function clampMarginsForCanvas(m, lw, lh) {
+  const maxH = Math.max(0.5, (lw - 4) / 2);
+  const maxV = Math.max(0.5, (lh - 4) / 2);
+  return {
+    left: roundMm(clamp(m.left, 0.5, maxH)),
+    right: roundMm(clamp(m.right, 0.5, maxH)),
+    top: roundMm(clamp(m.top, 0.5, maxV)),
+    bottom: roundMm(clamp(m.bottom, 0.5, maxV)),
+  };
+}
+
 function createElementOfType(type) {
   const lw = state.label.width_mm;
   const lh = state.label.height_mm;
+  const m = getPrinterSafeMarginsMm(lw, lh);
+  const availW = Math.max(4, roundMm(lw - m.left - m.right));
+  const availH = Math.max(4, roundMm(lh - m.top - m.bottom));
   const id = nextElementId();
-  const cx = roundMm(lw / 2);
-  const cy = roundMm(lh / 2);
+  const cx = roundMm(m.left + availW / 2);
+  const cy = roundMm(m.top + availH / 2);
 
   if (type === "text") {
-    const w = roundMm(Math.min(lw * 0.65, 32));
-    const h = roundMm(Math.min(lh * 0.28, 8));
+    const w = roundMm(Math.min(availW, Math.min(lw * 0.65, 32)));
+    const h = roundMm(Math.min(availH, Math.min(lh * 0.28, 8)));
     return {
       id,
       type: "text",
-      x_mm: roundMm(Math.max(1, cx - w / 2)),
-      y_mm: roundMm(Math.max(1, cy - h / 2)),
+      x_mm: roundMm(clamp(cx - w / 2, m.left, Math.max(m.left, lw - m.right - w))),
+      y_mm: roundMm(clamp(cy - h / 2, m.top, Math.max(m.top, lh - m.bottom - h))),
       w_mm: w,
       h_mm: h,
       text: "新文字",
@@ -727,13 +1064,13 @@ function createElementOfType(type) {
     };
   }
   if (type === "barcode") {
-    const w = roundMm(Math.min(lw * 0.72, 36));
-    const h = roundMm(Math.min(lh * 0.42, 14));
+    const w = roundMm(Math.min(availW, Math.min(lw * 0.72, 36)));
+    const h = roundMm(Math.min(availH, Math.min(lh * 0.42, 14)));
     return {
       id,
       type: "barcode",
-      x_mm: roundMm(Math.max(1, cx - w / 2)),
-      y_mm: roundMm(Math.max(1, cy - h / 2)),
+      x_mm: roundMm(clamp(cx - w / 2, m.left, Math.max(m.left, lw - m.right - w))),
+      y_mm: roundMm(clamp(cy - h / 2, m.top, Math.max(m.top, lh - m.bottom - h))),
       w_mm: w,
       h_mm: h,
       symbology: "code128",
@@ -743,12 +1080,12 @@ function createElementOfType(type) {
     };
   }
   if (type === "qrcode") {
-    const side = roundMm(Math.min(lw * 0.35, lh * 0.55, 16));
+    const side = roundMm(Math.min(availW, availH, lw * 0.35, lh * 0.55, 16));
     return {
       id,
       type: "qrcode",
-      x_mm: roundMm(Math.max(1, cx - side / 2)),
-      y_mm: roundMm(Math.max(1, cy - side / 2)),
+      x_mm: roundMm(clamp(cx - side / 2, m.left, Math.max(m.left, lw - m.right - side))),
+      y_mm: roundMm(clamp(cy - side / 2, m.top, Math.max(m.top, lh - m.bottom - side))),
       w_mm: side,
       h_mm: side,
       data: "https://example.com/{{sku}}",
@@ -757,12 +1094,12 @@ function createElementOfType(type) {
     };
   }
   if (type === "image") {
-    const side = roundMm(Math.min(lw * 0.35, lh * 0.5, 14));
+    const side = roundMm(Math.min(availW, availH, lw * 0.35, lh * 0.5, 14));
     return {
       id,
       type: "image",
-      x_mm: roundMm(Math.max(1, cx - side / 2)),
-      y_mm: roundMm(Math.max(1, cy - side / 2)),
+      x_mm: roundMm(clamp(cx - side / 2, m.left, Math.max(m.left, lw - m.right - side))),
+      y_mm: roundMm(clamp(cy - side / 2, m.top, Math.max(m.top, lh - m.bottom - side))),
       w_mm: side,
       h_mm: side,
       src: "",
@@ -771,13 +1108,13 @@ function createElementOfType(type) {
     };
   }
   if (type === "rect") {
-    const w = roundMm(Math.min(lw * 0.5, 22));
-    const h = roundMm(Math.min(lh * 0.45, 12));
+    const w = roundMm(Math.min(availW, Math.min(lw * 0.5, 22)));
+    const h = roundMm(Math.min(availH, Math.min(lh * 0.45, 12)));
     return {
       id,
       type: "rect",
-      x_mm: roundMm(Math.max(1, cx - w / 2)),
-      y_mm: roundMm(Math.max(1, cy - h / 2)),
+      x_mm: roundMm(clamp(cx - w / 2, m.left, Math.max(m.left, lw - m.right - w))),
+      y_mm: roundMm(clamp(cy - h / 2, m.top, Math.max(m.top, lh - m.bottom - h))),
       w_mm: w,
       h_mm: h,
       stroke_mm: 0.35,
@@ -787,30 +1124,398 @@ function createElementOfType(type) {
       rotate: 0,
     };
   }
+  if (type === "frame") {
+    const w = roundMm(Math.max(2, availW));
+    const h = roundMm(Math.max(2, availH));
+    const sizeMm = Math.min(w, h) < 20 ? 2 : 3;
+    return {
+      id,
+      type: "frame",
+      x_mm: m.left,
+      y_mm: m.top,
+      w_mm: w,
+      h_mm: h,
+      pattern: "scallop",
+      size_mm: sizeMm,
+      stroke_mm: 0.4,
+      color: "#000000",
+      color2: null,
+      radius_mm: 4,
+      rotate: 0,
+    };
+  }
+  if (type === "icon") {
+    const size = roundMm(clamp(Math.min(availW, availH, Math.min(lw, lh) * 0.36), 6, 24));
+    const style = getIconDefaultStyle("warning");
+    return {
+      id,
+      type: "icon",
+      name: "warning",
+      x_mm: roundMm(clamp(cx - size / 2, m.left, Math.max(m.left, lw - m.right - size))),
+      y_mm: roundMm(clamp(cy - size / 2, m.top, Math.max(m.top, lh - m.bottom - size))),
+      w_mm: size,
+      h_mm: size,
+      color: style.color,
+      fill: style.fill,
+      rotate: 0,
+    };
+  }
   // line
-  const margin = Math.min(4, lw * 0.1);
+  const strokeMm = 0.35;
+  const lineInsetX = roundMm(m.left + strokeMm);
+  const lineEndX = roundMm(Math.max(lineInsetX + 2, lw - m.right - strokeMm));
   return {
     id,
     type: "line",
-    x_mm: roundMm(margin),
+    x_mm: lineInsetX,
     y_mm: cy,
-    x2_mm: roundMm(lw - margin),
+    x2_mm: lineEndX,
     y2_mm: cy,
-    stroke_mm: 0.35,
+    stroke_mm: strokeMm,
     stroke: "#000000",
   };
 }
 
-function addElement(type) {
-  const el = createElementOfType(type);
-  state.label.elements.push(el);
-  state.selectedId = el.id;
-  state.dirty = true;
+function isIconAspectLocked(elId) {
+  if (!state.iconAspectLocks.has(elId)) return true;
+  return Boolean(state.iconAspectLocks.get(elId));
+}
+
+function setIconAspectLocked(elId, locked) {
+  state.iconAspectLocks.set(elId, Boolean(locked));
+}
+
+function linkElementGroup(ids) {
+  const valid = ids.filter(Boolean);
+  if (valid.length < 2) return;
+  const set = new Set(valid);
+  for (const id of set) {
+    state.elementGroups.set(id, set);
+  }
+}
+
+function unlinkElementGroup(elId) {
+  const set = state.elementGroups.get(elId);
+  if (!set) return;
+  set.delete(elId);
+  state.elementGroups.delete(elId);
+  if (set.size <= 1) {
+    for (const rem of set) {
+      state.elementGroups.delete(rem);
+    }
+  }
+}
+
+const PROHIBIT_INNER_NAMES = new Set(["fish", "cigarette", "dog", "food", "camera", "hand", "walk"]);
+
+function rebuildDetectedGroups() {
+  state.elementGroups.clear();
+  state.iconAspectLocks.clear();
+  const els = state.label?.elements || [];
+  const used = new Set();
+  for (let i = 0; i < els.length; i += 1) {
+    const a = els[i];
+    if (!a || a.type !== "icon" || !PROHIBIT_INNER_NAMES.has(a.name) || used.has(a.id)) continue;
+    for (let j = i + 1; j < els.length; j += 1) {
+      const b = els[j];
+      if (!b || b.type !== "icon" || b.name !== "prohibit" || used.has(b.id)) continue;
+      if (
+        Math.abs((a.x_mm || 0) - (b.x_mm || 0)) <= 0.05 &&
+        Math.abs((a.y_mm || 0) - (b.y_mm || 0)) <= 0.05 &&
+        Math.abs((a.w_mm || 0) - (b.w_mm || 0)) <= 0.05 &&
+        Math.abs((a.h_mm || 0) - (b.h_mm || 0)) <= 0.05
+      ) {
+        linkElementGroup([a.id, b.id]);
+        used.add(a.id);
+        used.add(b.id);
+        break;
+      }
+    }
+  }
+}
+
+function getGroupPeerElements(elId) {
+  const set = state.elementGroups.get(elId);
+  if (!set || set.size <= 1) return [];
+  const peers = [];
+  for (const id of set) {
+    if (id === elId) continue;
+    const found = state.label.elements.find((item) => item.id === id);
+    if (found) peers.push(found);
+  }
+  return peers;
+}
+
+function syncGroupGeometryFrom(el) {
+  const peers = getGroupPeerElements(el.id);
+  for (const peer of peers) {
+    if (peer.type === "line" || el.type === "line") continue;
+    peer.x_mm = el.x_mm;
+    peer.y_mm = el.y_mm;
+    peer.w_mm = el.w_mm;
+    peer.h_mm = el.h_mm;
+    peer.rotate = el.rotate || 0;
+  }
+}
+
+function focusPropsPaneAfterInsert() {
   if (window.innerWidth < 1080) {
     setMobileTab("props");
   } else {
     setInspectorTab("props");
   }
+}
+
+function insertSingleIcon(name, { closePicker = true } = {}) {
+  const safeName = ICON_NAME_SET.has(name) ? name : "warning";
+  const lw = state.label.width_mm;
+  const lh = state.label.height_mm;
+  const m = getPrinterSafeMarginsMm(lw, lh);
+  const availW = Math.max(4, lw - m.left - m.right);
+  const availH = Math.max(4, lh - m.top - m.bottom);
+  const maxBox = Math.max(4, Math.min(availW, availH));
+  const size = roundMm(clamp(Math.min(lw, lh) * 0.36, 6, Math.min(26, maxBox)));
+  const style = getIconDefaultStyle(safeName);
+  const el = {
+    id: nextElementId(),
+    type: "icon",
+    name: safeName,
+    x_mm: roundMm(clamp(m.left + (availW - size) / 2, m.left, Math.max(m.left, lw - m.right - size))),
+    y_mm: roundMm(clamp(m.top + (availH - size) / 2, m.top, Math.max(m.top, lh - m.bottom - size))),
+    w_mm: size,
+    h_mm: size,
+    color: style.color,
+    fill: style.fill,
+    rotate: 0,
+  };
+  state.label.elements.push(el);
+  setIconAspectLocked(el.id, true);
+  state.selectedId = el.id;
+  state.dirty = true;
+  if (closePicker) closeIconPicker();
+  focusPropsPaneAfterInsert();
+  syncAllUI({ rebuildProps: true, triggerRender: true });
+  showToast(`已插入图标：${getIconLabel(safeName)}`, "success");
+}
+
+function insertProhibitionGroup(innerName) {
+  const safeInner = ICON_NAME_SET.has(innerName) ? innerName : "hand";
+  const lw = state.label.width_mm;
+  const lh = state.label.height_mm;
+  const m = getPrinterSafeMarginsMm(lw, lh);
+  const availW = Math.max(4, lw - m.left - m.right);
+  const availH = Math.max(4, lh - m.top - m.bottom);
+  const maxBox = Math.max(4, Math.min(availW, availH));
+  const size = roundMm(clamp(Math.min(lw, lh) * 0.4, 8, Math.min(28, maxBox)));
+  const x = roundMm(clamp(m.left + (availW - size) / 2, m.left, Math.max(m.left, lw - m.right - size)));
+  const y = roundMm(clamp(m.top + (availH - size) / 2, m.top, Math.max(m.top, lh - m.bottom - size)));
+  const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+
+  const innerEl = {
+    id: nextElementId(),
+    type: "icon",
+    name: safeInner,
+    x_mm: x,
+    y_mm: y,
+    w_mm: size,
+    h_mm: size,
+    color: "#000000",
+    fill: null,
+    rotate: 0,
+  };
+  const ringEl = {
+    id: nextElementId(),
+    type: "icon",
+    name: "prohibit",
+    x_mm: x,
+    y_mm: y,
+    w_mm: size,
+    h_mm: size,
+    color: isMono ? "#000000" : "#d32f2f",
+    fill: null,
+    rotate: 0,
+  };
+
+  state.label.elements.push(innerEl, ringEl);
+  linkElementGroup([innerEl.id, ringEl.id]);
+  setIconAspectLocked(innerEl.id, true);
+  setIconAspectLocked(ringEl.id, true);
+  state.selectedId = ringEl.id;
+  state.dirty = true;
+  closeIconPicker();
+  focusPropsPaneAfterInsert();
+  syncAllUI({ rebuildProps: true, triggerRender: true });
+  showToast(`已插入「${getIconLabel(safeInner)}」禁止组合并对齐成组`, "success");
+}
+
+function insertGhsBatch(names) {
+  const list = names.filter((n) => ICON_NAME_SET.has(n));
+  if (!list.length) return;
+  const lw = state.label.width_mm;
+  const lh = state.label.height_mm;
+  const m = getPrinterSafeMarginsMm(lw, lh);
+  const availW = Math.max(6, lw - m.left - m.right);
+  const availH = Math.max(6, lh - m.top - m.bottom);
+  const gap = lw >= 60 ? 2 : 1.5;
+
+  const n = list.length;
+  const oneRowSize = (availW - gap * Math.max(0, n - 1)) / n;
+  const useTwoRows = n >= 5 || (n >= 3 && oneRowSize < 10 && availH >= 20);
+  const rows = useTwoRows
+    ? [list.slice(0, Math.ceil(n / 2)), list.slice(Math.ceil(n / 2))]
+    : [list];
+
+  const maxCols = Math.max(...rows.map((r) => r.length));
+  const maxByW = (availW - gap * Math.max(0, maxCols - 1)) / maxCols;
+  const maxByH = (availH - gap * Math.max(0, rows.length - 1)) / rows.length;
+  const size = roundMm(clamp(Math.min(maxByW, maxByH, 24), 4, Math.min(availW, availH)));
+  const totalH = rows.length * size + Math.max(0, rows.length - 1) * gap;
+  const startY = roundMm(clamp(m.top + (availH - totalH) / 2, m.top, Math.max(m.top, lh - m.bottom - totalH)));
+  const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+  const color = isMono ? "#000000" : "#d32f2f";
+
+  const created = [];
+  rows.forEach((rowItems, rIdx) => {
+    const rowW = rowItems.length * size + Math.max(0, rowItems.length - 1) * gap;
+    const startX = roundMm(clamp(m.left + (availW - rowW) / 2, m.left, Math.max(m.left, lw - m.right - rowW)));
+    const y = roundMm(startY + rIdx * (size + gap));
+    rowItems.forEach((name, cIdx) => {
+      const el = {
+        id: nextElementId(),
+        type: "icon",
+        name,
+        x_mm: roundMm(startX + cIdx * (size + gap)),
+        y_mm: y,
+        w_mm: size,
+        h_mm: size,
+        color,
+        fill: null,
+        rotate: 0,
+      };
+      state.label.elements.push(el);
+      setIconAspectLocked(el.id, true);
+      created.push(el);
+    });
+  });
+
+  state.selectedId = created[0].id;
+  state.dirty = true;
+  closeIconPicker();
+  focusPropsPaneAfterInsert();
+  syncAllUI({ rebuildProps: true, triggerRender: true });
+  showToast(
+    `已插入 ${created.length} 个 GHS 象形图（${rows.length} 行，${size}×${size} mm${isMono ? "，黑框版" : ""}）`,
+    "success"
+  );
+}
+
+function insertSignalWord(word) {
+  const text = word === "警告" ? "警告" : "危险";
+  const lw = state.label.width_mm;
+  const lh = state.label.height_mm;
+  const m = getPrinterSafeMarginsMm(lw, lh);
+  const availW = Math.max(8, lw - m.left - m.right);
+  const availH = Math.max(6, lh - m.top - m.bottom);
+  const w = roundMm(availW);
+  const h = roundMm(clamp(availH * 0.16, 6, Math.min(14, availH)));
+  const fontSize = Math.round(clamp(h * 1.9, 12, 26));
+  const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+  const color = isMono ? "#000000" : text === "危险" ? "#d32f2f" : "#d97706";
+  const el = {
+    id: nextElementId(),
+    type: "text",
+    x_mm: m.left,
+    y_mm: roundMm(clamp(m.top + 1, m.top, Math.max(m.top, lh - m.bottom - h))),
+    w_mm: w,
+    h_mm: h,
+    text,
+    font_size_pt: fontSize,
+    bold: true,
+    italic: false,
+    font: "sans",
+    align: "center",
+    valign: "middle",
+    color,
+    wrap: false,
+    shrink_to_fit: true,
+    rotate: 0,
+  };
+  state.label.elements.push(el);
+  state.selectedId = el.id;
+  state.dirty = true;
+  closeIconPicker();
+  focusPropsPaneAfterInsert();
+  syncAllUI({ rebuildProps: true, triggerRender: true });
+  showToast(`已插入信号词「${text}」`, "success");
+}
+
+function insertHazardStrip(preset = "yellow-black") {
+  const lw = state.label.width_mm;
+  const lh = state.label.height_mm;
+  const m = getPrinterSafeMarginsMm(lw, lh);
+  const stripW = roundMm(Math.max(6, lw - m.left - m.right));
+  const availH = Math.max(4, lh - m.top - m.bottom);
+  const stripH = roundMm(clamp(lh * 0.14, 4, Math.min(8, availH)));
+  // 带宽 >= 短边一半时，服务端 frame.py 会将整个框填满 45° 斜纹
+  const sizeMm = roundMm(clamp(Math.ceil(stripH) / 2 + 0.5, 2, 8));
+  const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+
+  let color = "#000000";
+  let color2 = "#ffffff";
+  let presetLabel = "黑白";
+  if (!isMono) {
+    if (preset === "red-white") {
+      color = "#d32f2f";
+      color2 = "#ffffff";
+      presetLabel = "红白";
+    } else if (preset === "yellow-black") {
+      color = "#000000";
+      color2 = "#ffd600";
+      presetLabel = "黄黑";
+    }
+  }
+
+  const el = {
+    id: nextElementId(),
+    type: "frame",
+    x_mm: m.left,
+    y_mm: roundMm(Math.max(m.top, lh - m.bottom - stripH)),
+    w_mm: stripW,
+    h_mm: stripH,
+    pattern: "hazard",
+    size_mm: sizeMm,
+    stroke_mm: 0.4,
+    color,
+    color2,
+    radius_mm: 0,
+    rotate: 0,
+  };
+  state.label.elements.push(el);
+  state.selectedId = el.id;
+  state.dirty = true;
+  focusPropsPaneAfterInsert();
+  syncAllUI({ rebuildProps: true, triggerRender: true });
+  showToast(
+    isMono ? "已插入底边警示条（热敏/色带机自动黑白斜纹）" : `已插入底边${presetLabel}警示条`,
+    "success"
+  );
+}
+
+function addElement(type) {
+  if (type === "icon") {
+    openIconPicker({ mode: "insert" });
+    return;
+  }
+  const el = createElementOfType(type);
+  if (type === "frame") {
+    // 花边默认置底，避免遮挡内部文字/条码的点击选择
+    state.label.elements.unshift(el);
+  } else {
+    state.label.elements.push(el);
+  }
+  state.selectedId = el.id;
+  state.dirty = true;
+  focusPropsPaneAfterInsert();
   syncAllUI({ rebuildProps: true, triggerRender: true });
 }
 
@@ -826,6 +1531,9 @@ function selectElement(id) {
 function deleteSelectedElement() {
   const idx = getSelectedIndex();
   if (idx < 0) return;
+  const el = state.label.elements[idx];
+  unlinkElementGroup(el.id);
+  state.iconAspectLocks.delete(el.id);
   state.label.elements.splice(idx, 1);
   state.selectedId = null;
   state.dirty = true;
@@ -835,9 +1543,33 @@ function deleteSelectedElement() {
 function duplicateSelectedElement() {
   const el = getSelectedElement();
   if (!el) return;
+  const offset = state.gridStep > 0 ? Math.max(2, state.gridStep * 2) : 2;
+  const peers = getGroupPeerElements(el.id);
+  if (peers.length > 0) {
+    // 成组复制（如禁止图标组），保持相对叠放顺序并建立新组
+    const groupIds = new Set([el.id, ...peers.map((p) => p.id)]);
+    const ordered = state.label.elements.filter((item) => groupIds.has(item.id));
+    const newIds = [];
+    let nextSelected = null;
+    for (const item of ordered) {
+      const copy = structuredClone(item);
+      copy.id = nextElementId();
+      copy.x_mm = roundMm(clamp(copy.x_mm + offset, 0, Math.max(0, state.label.width_mm - copy.w_mm)));
+      copy.y_mm = roundMm(clamp(copy.y_mm + offset, 0, Math.max(0, state.label.height_mm - copy.h_mm)));
+      state.label.elements.push(copy);
+      setIconAspectLocked(copy.id, isIconAspectLocked(item.id));
+      newIds.push(copy.id);
+      if (item.id === el.id) nextSelected = copy.id;
+    }
+    linkElementGroup(newIds);
+    state.selectedId = nextSelected || newIds[newIds.length - 1];
+    state.dirty = true;
+    syncAllUI({ rebuildProps: true, triggerRender: true });
+    return;
+  }
+
   const copy = structuredClone(el);
   copy.id = nextElementId();
-  const offset = state.gridStep > 0 ? Math.max(2, state.gridStep * 2) : 2;
   if (copy.type === "line") {
     copy.x_mm = roundMm(clamp(copy.x_mm + offset, 0, state.label.width_mm));
     copy.y_mm = roundMm(clamp(copy.y_mm + offset, 0, state.label.height_mm));
@@ -848,6 +1580,7 @@ function duplicateSelectedElement() {
     copy.y_mm = roundMm(clamp(copy.y_mm + offset, 0, Math.max(0, state.label.height_mm - copy.h_mm)));
   }
   state.label.elements.push(copy);
+  if (copy.type === "icon") setIconAspectLocked(copy.id, isIconAspectLocked(el.id));
   state.selectedId = copy.id;
   state.dirty = true;
   syncAllUI({ rebuildProps: true, triggerRender: true });
@@ -875,6 +1608,7 @@ function nudgeSelected(dx, dy) {
   } else {
     el.x_mm = roundMm(clamp(el.x_mm + dx, 0, Math.max(0, state.label.width_mm - el.w_mm)));
     el.y_mm = roundMm(clamp(el.y_mm + dy, 0, Math.max(0, state.label.height_mm - el.h_mm)));
+    syncGroupGeometryFrom(el);
   }
   state.dirty = true;
   renderCanvasOverlay();
@@ -1179,6 +1913,7 @@ function onPointerMove(ev) {
   } else if (drag.mode === "move") {
     el.x_mm = roundMm(clamp(snapValue(orig.x_mm + dxMm, step), 0, Math.max(0, lw - el.w_mm)));
     el.y_mm = roundMm(clamp(snapValue(orig.y_mm + dyMm, step), 0, Math.max(0, lh - el.h_mm)));
+    syncGroupGeometryFrom(el);
   } else {
     const minSize = 2;
     let left = orig.x_mm;
@@ -1198,10 +1933,30 @@ function onPointerMove(ev) {
     if (drag.mode.includes("s")) {
       bottom = clamp(snapValue(orig.y_mm + orig.h_mm + dyMm, step), top + minSize, lh);
     }
+    if (el.type === "icon" && isIconAspectLocked(el.id) && orig.w_mm > 0 && orig.h_mm > 0) {
+      const ratio = orig.w_mm / orig.h_mm;
+      let newW = right - left;
+      let newH = bottom - top;
+      if (Math.abs(newW - orig.w_mm) >= Math.abs(newH - orig.h_mm)) {
+        newH = newW / ratio;
+      } else {
+        newW = newH * ratio;
+      }
+      const maxW = drag.mode.includes("w") ? right : lw - left;
+      const maxH = drag.mode.includes("n") ? bottom : lh - top;
+      const scaleDown = Math.min(1, maxW / Math.max(0.1, newW), maxH / Math.max(0.1, newH));
+      newW = Math.max(minSize, newW * scaleDown);
+      newH = Math.max(minSize, newW / ratio);
+      if (drag.mode.includes("w")) left = right - newW;
+      else right = left + newW;
+      if (drag.mode.includes("n")) top = bottom - newH;
+      else bottom = top + newH;
+    }
     el.x_mm = roundMm(left);
     el.y_mm = roundMm(top);
     el.w_mm = roundMm(right - left);
     el.h_mm = roundMm(bottom - top);
+    syncGroupGeometryFrom(el);
   }
 
   renderCanvasOverlay();
@@ -1251,6 +2006,8 @@ function summarizeElement(el) {
   if (el.type === "qrcode") return el.data || "二维码";
   if (el.type === "image") return el.src ? (el.src.startsWith("data:") ? "内嵌图片" : el.src) : "未选择图片";
   if (el.type === "rect") return `${el.w_mm}×${el.h_mm} mm`;
+  if (el.type === "frame") return `${getFramePatternLabel(el.pattern)} · ${el.w_mm}×${el.h_mm} mm`;
+  if (el.type === "icon") return `${getIconLabel(el.name)} · ${el.w_mm}×${el.h_mm} mm`;
   if (el.type === "line") return `(${el.x_mm},${el.y_mm})→(${el.x2_mm},${el.y2_mm})`;
   return el.id;
 }
@@ -1284,7 +2041,7 @@ function renderLayers() {
   }
 }
 
-const BUILTIN_CATEGORIES_ORDER = ["食品", "厨房", "冰箱", "药品", "收纳", "衣物", "家电", "线材", "文件", "绿植宠物", "儿童", "通用"];
+const BUILTIN_CATEGORIES_ORDER = ["安全警示", "食品", "厨房", "冰箱", "药品", "收纳", "衣物", "家电", "线材", "文件", "绿植宠物", "儿童", "通用"];
 const MAX_THUMB_CONCURRENCY = 2;
 const templateLabelCache = new Map(); // cacheKey -> Promise<{id, label, ...}>
 const thumbUrlCache = new Map(); // cacheKey -> string (objectUrl)
@@ -2055,7 +2812,7 @@ function createTemplateCard(tpl, observer) {
     card.appendChild(desc);
   }
 
-  // 4. 推荐打印机（显示实际队列名 + 型号，如“推荐：客厅打印机（DL-750W）”）
+  // 4. 推荐打印机（显示实际队列名 + 型号，如“推荐：大标签打印机（DL-750W）”）
   const recItems = buildRecommendedDisplayItems(tpl.recommended_printers, tpl.recommended_printer_names);
   if (recItems.length > 0) {
     const printersRow = document.createElement("div");
@@ -2346,14 +3103,54 @@ function renderPropertiesForm() {
       makeFormGroup("终点 Y2", makeNumberInput(el.y2_mm, { min: 0, max: state.label.height_mm, dataKey: "y2_mm" }, (v) => { el.y2_mm = v; onElementMutated({ refreshLayers: true }); }))
     );
   } else {
+    const syncPeerIfGrouped = () => syncGroupGeometryFrom(el);
     geoGrid.append(
-      makeFormGroup("X (mm)", makeNumberInput(el.x_mm, { min: 0, max: state.label.width_mm, dataKey: "x_mm" }, (v) => { el.x_mm = v; onElementMutated(); })),
-      makeFormGroup("Y (mm)", makeNumberInput(el.y_mm, { min: 0, max: state.label.height_mm, dataKey: "y_mm" }, (v) => { el.y_mm = v; onElementMutated(); })),
-      makeFormGroup("宽 (mm)", makeNumberInput(el.w_mm, { min: 2, max: state.label.width_mm, dataKey: "w_mm" }, (v) => { el.w_mm = v; onElementMutated({ refreshLayers: el.type === "rect" }); })),
-      makeFormGroup("高 (mm)", makeNumberInput(el.h_mm, { min: 2, max: state.label.height_mm, dataKey: "h_mm" }, (v) => { el.h_mm = v; onElementMutated({ refreshLayers: el.type === "rect" }); }))
+      makeFormGroup("X (mm)", makeNumberInput(el.x_mm, { min: 0, max: state.label.width_mm, dataKey: "x_mm" }, (v) => { el.x_mm = v; syncPeerIfGrouped(); onElementMutated(); })),
+      makeFormGroup("Y (mm)", makeNumberInput(el.y_mm, { min: 0, max: state.label.height_mm, dataKey: "y_mm" }, (v) => { el.y_mm = v; syncPeerIfGrouped(); onElementMutated(); })),
+      makeFormGroup("宽 (mm)", makeNumberInput(el.w_mm, { min: 2, max: state.label.width_mm, dataKey: "w_mm" }, (v) => {
+        const prevW = el.w_mm || v || 10;
+        const prevH = el.h_mm || prevW;
+        el.w_mm = v;
+        if (el.type === "icon" && isIconAspectLocked(el.id) && prevW > 0) {
+          const ratio = prevH / prevW;
+          el.h_mm = roundMm(clamp(v * ratio, 2, state.label.height_mm));
+          syncGeometryInputsInPropsForm(el);
+        }
+        syncPeerIfGrouped();
+        onElementMutated({ refreshLayers: el.type === "rect" || el.type === "frame" || el.type === "icon" });
+      })),
+      makeFormGroup("高 (mm)", makeNumberInput(el.h_mm, { min: 2, max: state.label.height_mm, dataKey: "h_mm" }, (v) => {
+        const prevH = el.h_mm || v || 10;
+        const prevW = el.w_mm || prevH;
+        el.h_mm = v;
+        if (el.type === "icon" && isIconAspectLocked(el.id) && prevH > 0) {
+          const ratio = prevW / prevH;
+          el.w_mm = roundMm(clamp(v * ratio, 2, state.label.width_mm));
+          syncGeometryInputsInPropsForm(el);
+        }
+        syncPeerIfGrouped();
+        onElementMutated({ refreshLayers: el.type === "rect" || el.type === "frame" || el.type === "icon" });
+      }))
     );
   }
   dom.propsForm.appendChild(geoGrid);
+
+  if (el.type === "icon") {
+    const lockRow = document.createElement("div");
+    lockRow.className = "icon-aspect-lock-row";
+    const lockLabel = document.createElement("label");
+    lockLabel.className = "checkbox-label";
+    const lockCb = document.createElement("input");
+    lockCb.type = "checkbox";
+    lockCb.dataset.propKey = "aspect_lock";
+    lockCb.checked = isIconAspectLocked(el.id);
+    lockCb.addEventListener("change", () => {
+      setIconAspectLocked(el.id, lockCb.checked);
+    });
+    lockLabel.append(lockCb, document.createTextNode("锁定宽高比例（拖动缩放 / 改宽高同步）"));
+    lockRow.appendChild(lockLabel);
+    dom.propsForm.appendChild(lockRow);
+  }
 
   if (el.type !== "line") {
     dom.propsForm.appendChild(
@@ -2369,6 +3166,7 @@ function renderPropertiesForm() {
           el.rotate || 0,
           (v) => {
             el.rotate = Number(v);
+            syncGroupGeometryFrom(el);
             onElementMutated();
           }
         )
@@ -2614,6 +3412,355 @@ function renderPropertiesForm() {
         makeFormGroup("填充颜色", makeColorControl(el.fill, (v) => { el.fill = v; onElementMutated(); }))
       );
     }
+  } else if (el.type === "frame") {
+    const patternGrid = document.createElement("div");
+    patternGrid.className = "frame-pattern-grid";
+    patternGrid.setAttribute("role", "radiogroup");
+    patternGrid.setAttribute("aria-label", "花边图案");
+    for (const pat of FRAME_PATTERNS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const active = (el.pattern || "scallop") === pat.value;
+      btn.className = `frame-pattern-btn${active ? " active" : ""}`;
+      btn.dataset.framePattern = pat.value;
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.innerHTML = `<svg class="frame-pattern-swatch" viewBox="0 0 36 22" aria-hidden="true">${pat.svg}</svg><span>${pat.label}</span>`;
+      btn.addEventListener("click", () => {
+        el.pattern = pat.value;
+        for (const b of patternGrid.querySelectorAll(".frame-pattern-btn")) {
+          const isMe = b === btn;
+          b.classList.toggle("active", isMe);
+          b.setAttribute("aria-pressed", isMe ? "true" : "false");
+        }
+        renderPropertiesForm();
+        onElementMutated({ refreshLayers: true });
+      });
+      patternGrid.appendChild(btn);
+    }
+    dom.propsForm.appendChild(makeFormGroup("花边图案", patternGrid));
+
+    const isWarningPattern = el.pattern === "hazard" || el.pattern === "chevron";
+    const row1 = document.createElement("div");
+    row1.className = "form-row-2";
+    row1.append(
+      makeFormGroup(
+        isWarningPattern ? "条纹带宽 (mm)" : "花纹大小 (mm)",
+        makeNumberInput(el.size_mm ?? 3, { min: 2, max: 8, step: 0.5, dataKey: "size_mm" }, (v) => {
+          el.size_mm = v;
+          onElementMutated();
+        }),
+        isWarningPattern ? "≥短边一半时填满整条" : "2–8 mm"
+      ),
+      makeFormGroup(
+        "线宽 (mm)",
+        makeNumberInput(el.stroke_mm ?? 0.4, { min: 0.1, max: 5, step: 0.1, dataKey: "stroke_mm" }, (v) => {
+          el.stroke_mm = v;
+          onElementMutated();
+        })
+      )
+    );
+    dom.propsForm.appendChild(row1);
+
+    dom.propsForm.appendChild(
+      makeFormGroup(
+        "圆角半径 (mm)",
+        makeNumberInput(el.radius_mm ?? 4, { min: 0, max: 20, step: 0.5, dataKey: "radius_mm" }, (v) => {
+          el.radius_mm = v;
+          onElementMutated();
+        }),
+        "部分图案适用"
+      )
+    );
+
+    const colorWrap = document.createElement("div");
+    const colorCtrl = makeColorControl(el.color || "#000000", (v) => {
+      el.color = v;
+      renderFrameColorHint();
+      onElementMutated();
+    });
+    const colorHint = document.createElement("div");
+    colorHint.className = "frame-color-hint";
+    const isMonoAllowedHex = (hex) => {
+      const n = normalizeHexColor(hex, "#000000");
+      return n === "#000000" || n === "#ffffff";
+    };
+    const renderFrameColorHint = () => {
+      const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+      const isColor1Bad = normalizeHexColor(el.color, "#000000") !== "#000000";
+      const isColor2Bad = Boolean(el.color2) && !isMonoAllowedHex(el.color2);
+      const warn = isMono && (isColor1Bad || isColor2Bad);
+      colorHint.innerHTML = "";
+      colorHint.className = `frame-color-hint${warn ? " is-warn" : ""}`;
+      const txt = document.createElement("span");
+      txt.textContent = warn
+        ? "⚠ 当前为热敏/色带打印机，请使用黑白配色（#000000 / 透明或 #ffffff）"
+        : "热敏 / 色带打印机请使用黑色（#000000）";
+      colorHint.appendChild(txt);
+      if (warn) {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "btn btn-secondary btn-xs";
+        resetBtn.textContent = "转为黑白";
+        resetBtn.addEventListener("click", () => {
+          el.color = "#000000";
+          el.color2 = el.color2 ? "#ffffff" : null;
+          renderPropertiesForm();
+          onElementMutated();
+        });
+        colorHint.appendChild(resetBtn);
+      }
+    };
+    renderFrameColorHint();
+    colorWrap.append(colorCtrl, colorHint);
+    dom.propsForm.appendChild(makeFormGroup(isWarningPattern ? "主色（斜纹/折线）" : "花边颜色", colorWrap));
+
+    // 间隔色 color2（hazard / chevron 适用）
+    const color2Wrap = document.createElement("div");
+    color2Wrap.className = "frame-color2-wrap";
+    const c2Label = document.createElement("label");
+    c2Label.className = "checkbox-label";
+    const c2Cb = document.createElement("input");
+    c2Cb.type = "checkbox";
+    c2Cb.dataset.propKey = "use_color2";
+    c2Cb.checked = Boolean(el.color2);
+    c2Cb.addEventListener("change", () => {
+      const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+      el.color2 = c2Cb.checked ? (isMono ? "#ffffff" : "#ffd600") : null;
+      renderPropertiesForm();
+      onElementMutated();
+    });
+    c2Label.append(c2Cb, document.createTextNode("使用间隔色 color2（未勾选为透明/纸色）"));
+    color2Wrap.appendChild(c2Label);
+    if (el.color2) {
+      color2Wrap.appendChild(
+        makeColorControl(el.color2, (v) => {
+          el.color2 = v;
+          renderFrameColorHint();
+          onElementMutated();
+        })
+      );
+    }
+    dom.propsForm.appendChild(
+      makeFormGroup("间隔色（警示斜纹 / 折线）", color2Wrap, "hazard / chevron 图案的底色间隔")
+    );
+
+    // 警示条快捷预设
+    const presetRow = document.createElement("div");
+    presetRow.className = "frame-preset-row";
+    const addPresetBtn = (label, presetKey, fn) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-secondary btn-xs";
+      b.dataset.framePreset = presetKey;
+      b.textContent = label;
+      b.addEventListener("click", fn);
+      presetRow.appendChild(b);
+    };
+    addPresetBtn("黄黑斜纹", "yellow-black", () => {
+      const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+      el.pattern = "hazard";
+      el.color = "#000000";
+      el.color2 = isMono ? "#ffffff" : "#ffd600";
+      renderPropertiesForm();
+      onElementMutated({ refreshLayers: true });
+    });
+    addPresetBtn("红白斜纹", "red-white", () => {
+      const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+      el.pattern = "hazard";
+      el.color = isMono ? "#000000" : "#d32f2f";
+      el.color2 = "#ffffff";
+      renderPropertiesForm();
+      onElementMutated({ refreshLayers: true });
+    });
+    addPresetBtn("贴底成警示条", "bottom-strip", () => {
+      const lw = state.label.width_mm;
+      const lh = state.label.height_mm;
+      const m = getPrinterSafeMarginsMm(lw, lh);
+      const availH = Math.max(4, lh - m.top - m.bottom);
+      const stripH = roundMm(clamp(lh * 0.14, 4, Math.min(8, availH)));
+      el.pattern = "hazard";
+      el.x_mm = m.left;
+      el.w_mm = roundMm(Math.max(6, lw - m.left - m.right));
+      el.h_mm = stripH;
+      el.y_mm = roundMm(Math.max(m.top, lh - m.bottom - stripH));
+      el.size_mm = roundMm(clamp(Math.ceil(stripH) / 2 + 0.5, 2, 8));
+      renderPropertiesForm();
+      onElementMutated({ refreshLayers: true });
+    });
+    dom.propsForm.appendChild(makeFormGroup("警示条快捷套用", presetRow));
+  } else if (el.type === "icon") {
+    // 若属于禁止成组，显示快捷切换与解组条
+    const peers = getGroupPeerElements(el.id);
+    if (peers.length > 0) {
+      const grpBar = document.createElement("div");
+      grpBar.className = "icon-group-banner";
+      const grpTxt = document.createElement("span");
+      grpTxt.textContent = "禁止组合（移动/缩放同步）";
+      const grpBtns = document.createElement("div");
+      grpBtns.className = "icon-group-actions";
+      const peer = peers[0];
+      const switchPeerBtn = document.createElement("button");
+      switchPeerBtn.type = "button";
+      switchPeerBtn.className = "btn btn-secondary btn-xs";
+      switchPeerBtn.textContent = peer.name === "prohibit" ? "选禁止圈" : "选内图";
+      switchPeerBtn.addEventListener("click", () => selectElement(peer.id));
+      const ungroupBtn = document.createElement("button");
+      ungroupBtn.type = "button";
+      ungroupBtn.className = "btn btn-ghost btn-xs";
+      ungroupBtn.textContent = "解组";
+      ungroupBtn.addEventListener("click", () => {
+        unlinkElementGroup(el.id);
+        renderPropertiesForm();
+        showToast("已解除图标成组", "info");
+      });
+      grpBtns.append(switchPeerBtn, ungroupBtn);
+      grpBar.append(grpTxt, grpBtns);
+      dom.propsForm.appendChild(grpBar);
+    }
+
+    // 图标切换（下拉 + 弹窗）
+    const iconPickRow = document.createElement("div");
+    iconPickRow.className = "icon-switch-row";
+    const sel = document.createElement("select");
+    sel.className = "form-control";
+    sel.dataset.propKey = "icon_name";
+    for (const grp of ICON_GROUPS) {
+      const og = document.createElement("optgroup");
+      og.label = grp.label;
+      for (const item of grp.items) {
+        const opt = document.createElement("option");
+        opt.value = item.name;
+        opt.textContent = item.code ? `${item.code} ${item.label}` : item.label;
+        opt.selected = el.name === item.name;
+        og.appendChild(opt);
+      }
+      if (grp.key === "prohibit") {
+        const nt = document.createElement("option");
+        nt.value = "no-touch";
+        nt.textContent = "禁止触摸（单图）";
+        nt.selected = el.name === "no-touch";
+        og.appendChild(nt);
+      }
+      sel.appendChild(og);
+    }
+    sel.addEventListener("change", () => {
+      el.name = sel.value;
+      if (el.name.startsWith("ghs") && isMonochromeLabelPrinter(state.selectedPrinter)) {
+        el.color = "#000000";
+        el.fill = null;
+      }
+      renderPropertiesForm();
+      onElementMutated({ refreshLayers: true });
+    });
+    const openPickerBtn = document.createElement("button");
+    openPickerBtn.type = "button";
+    openPickerBtn.className = "btn btn-secondary btn-sm";
+    openPickerBtn.dataset.action = "open-icon-picker-replace";
+    openPickerBtn.textContent = "图标库…";
+    openPickerBtn.addEventListener("click", () => {
+      openIconPicker({ mode: "replace", replaceElId: el.id });
+    });
+    iconPickRow.append(sel, openPickerBtn);
+    dom.propsForm.appendChild(makeFormGroup("图标样式", iconPickRow));
+
+    // 前景色 color
+    const isGhs = String(el.name || "").startsWith("ghs");
+    const iconColorWrap = document.createElement("div");
+    iconColorWrap.appendChild(
+      makeColorControl(el.color || "#000000", (v) => {
+        el.color = v;
+        renderIconColorHint();
+        onElementMutated();
+      })
+    );
+    if (isGhs) {
+      const ghsPresetRow = document.createElement("div");
+      ghsPresetRow.className = "icon-color-presets";
+      for (const [label, hex] of [
+        ["红框（彩色）", "#d32f2f"],
+        ["黑框（热敏/黑白）", "#000000"],
+      ]) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-ghost btn-xs";
+        b.textContent = label;
+        b.addEventListener("click", () => {
+          el.color = hex;
+          renderPropertiesForm();
+          onElementMutated();
+        });
+        ghsPresetRow.appendChild(b);
+      }
+      iconColorWrap.appendChild(ghsPresetRow);
+    }
+    dom.propsForm.appendChild(
+      makeFormGroup(
+        isGhs ? "菱形边框色 (color)" : "图标颜色 (color)",
+        iconColorWrap,
+        isGhs ? "GHS 彩色版用红框 #d32f2f，热敏/黑白机自动用黑框 #000000" : ""
+      )
+    );
+
+    // 填充底色 fill
+    const fillWrap = document.createElement("div");
+    fillWrap.className = "frame-color2-wrap";
+    const fillLabel = document.createElement("label");
+    fillLabel.className = "checkbox-label";
+    const fillCb = document.createElement("input");
+    fillCb.type = "checkbox";
+    fillCb.dataset.propKey = "use_icon_fill";
+    fillCb.checked = Boolean(el.fill);
+    fillCb.addEventListener("change", () => {
+      const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+      el.fill = fillCb.checked ? (isMono ? "#000000" : "#ffd600") : null;
+      renderPropertiesForm();
+      onElementMutated();
+    });
+    fillLabel.append(fillCb, document.createTextNode("使用填充底色 (fill)"));
+    fillWrap.appendChild(fillLabel);
+    if (el.fill) {
+      fillWrap.appendChild(
+        makeColorControl(el.fill, (v) => {
+          el.fill = v;
+          renderIconColorHint();
+          onElementMutated();
+        })
+      );
+    }
+    dom.propsForm.appendChild(makeFormGroup("填充底色", fillWrap));
+
+    // 热敏/色带机颜色提示
+    const iconColorHint = document.createElement("div");
+    iconColorHint.className = "frame-color-hint";
+    const renderIconColorHint = () => {
+      const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+      const cHex = normalizeHexColor(el.color, "#000000");
+      const fHex = el.fill ? normalizeHexColor(el.fill, "#000000") : null;
+      const hasColor = cHex !== "#000000" || (fHex !== null && fHex !== "#000000" && fHex !== "#ffffff");
+      iconColorHint.innerHTML = "";
+      iconColorHint.className = `frame-color-hint${isMono && hasColor ? " is-warn" : ""}`;
+      const txt = document.createElement("span");
+      txt.textContent =
+        isMono && hasColor
+          ? "⚠ 当前为热敏/色带打印机，请使用黑色（#000000，GHS 使用黑框版）"
+          : "热敏 / 色带打印机请使用黑色（GHS 自动使用黑框版）";
+      iconColorHint.appendChild(txt);
+      if (isMono && hasColor) {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "btn btn-secondary btn-xs";
+        resetBtn.textContent = "转为黑白";
+        resetBtn.addEventListener("click", () => {
+          el.color = "#000000";
+          el.fill = null;
+          renderPropertiesForm();
+          onElementMutated();
+        });
+        iconColorHint.appendChild(resetBtn);
+      }
+    };
+    renderIconColorHint();
+    dom.propsForm.appendChild(iconColorHint);
   } else if (el.type === "line") {
     dom.propsForm.appendChild(
       makeFormGroup("线条粗细 (mm)", makeNumberInput(el.stroke_mm ?? 0.3, { min: 0.1, max: 10, step: 0.1 }, (v) => { el.stroke_mm = v; onElementMutated(); }))
@@ -2845,9 +3992,17 @@ async function onPrinterChanged(printerName) {
   updatePrinterMetaUI();
   updatePrinterRecommendBanner();
   updatePrintSummaries();
+  const selType = getSelectedElement()?.type;
+  if (selType === "frame" || selType === "icon") {
+    renderPropertiesForm();
+  }
+  if (state.iconPicker.open) {
+    renderIconPickerGrid();
+  }
   renderTplPrinterPickerStep();
   renderTemplateList();
   if (!printerName) {
+    state.printerCapabilities = null;
     state.maxCopies = DEFAULT_MAX_COPIES;
     setCopies(state.copies);
     return;
@@ -2860,10 +4015,12 @@ async function onPrinterChanged(printerName) {
   ]);
 
   if (capRes.status === "fulfilled") {
+    state.printerCapabilities = capRes.value || null;
     const rawMax = Number(capRes.value?.max_copies);
     state.maxCopies =
       Number.isFinite(rawMax) && rawMax >= 1 ? Math.round(rawMax) : DEFAULT_MAX_COPIES; // 服务端已按 WINPRINT_MAX_COPIES 收紧
   } else {
+    state.printerCapabilities = null;
     state.maxCopies = DEFAULT_MAX_COPIES;
   }
   setCopies(state.copies);
@@ -3131,6 +4288,7 @@ async function openTemplateById(id, { asNew = false } = {}) {
       (summary.sample_variables && typeof summary.sample_variables === "object" ? summary.sample_variables : null);
 
     state.label = normalizeLabel(res.label);
+    rebuildDetectedGroups();
     if (asNew) {
       state.templateId = null;
       state.templateBuiltin = false;
@@ -3165,8 +4323,7 @@ async function openTemplateById(id, { asNew = false } = {}) {
     updatePrinterRecommendBanner();
     syncAllUI({ rebuildProps: true, triggerRender: true, immediateRender: true });
 
-    // 手机模板库视图 (#templates) 中选中或以此新建模板后，自动切回编辑器 (#editor)
-    if (MOBILE_VIEW_MQ.matches && getLabelViewFromHash() === "templates") {
+    if (getLabelViewFromHash() === "templates") {
       window.location.hash = "#editor";
     }
 
@@ -3882,6 +5039,283 @@ function syncAllUI({ rebuildProps = false, triggerRender = false, immediateRende
   if (triggerRender) scheduleRender(immediateRender);
 }
 
+// ==================== 图标选择器弹窗与缩略图缓存 ====================
+
+const iconThumbUrlCache = new Map(); // cacheKey -> objectUrl
+const iconThumbQueuedKeys = new Set();
+const iconThumbQueue = [];
+let iconThumbInFlight = 0;
+const MAX_ICON_THUMB_CONCURRENCY = 4;
+
+function buildIconThumbPayload(item, { isMono, asComposite }) {
+  const elements = [];
+  if (asComposite) {
+    elements.push(
+      {
+        id: "inner",
+        type: "icon",
+        name: item.name,
+        x_mm: 2,
+        y_mm: 2,
+        w_mm: 16,
+        h_mm: 16,
+        color: "#000000",
+        fill: null,
+        rotate: 0,
+      },
+      {
+        id: "ring",
+        type: "icon",
+        name: "prohibit",
+        x_mm: 2,
+        y_mm: 2,
+        w_mm: 16,
+        h_mm: 16,
+        color: isMono ? "#000000" : "#d32f2f",
+        fill: null,
+        rotate: 0,
+      }
+    );
+  } else {
+    const style = getIconDefaultStyle(item.name, isMono);
+    elements.push({
+      id: "ic",
+      type: "icon",
+      name: item.name,
+      x_mm: 2,
+      y_mm: 2,
+      w_mm: 16,
+      h_mm: 16,
+      color: style.color,
+      fill: style.fill,
+      rotate: 0,
+    });
+  }
+  return {
+    version: 1,
+    name: `icon-${item.name}`,
+    width_mm: 20,
+    height_mm: 20,
+    dpi: 150,
+    background: "#ffffff",
+    elements,
+  };
+}
+
+function getIconThumbCacheKey(item, { isMono, asComposite }) {
+  return `${item.name}|${isMono ? "m" : "c"}|${asComposite ? "comp" : "single"}`;
+}
+
+function applyIconThumbToDom(cacheKey, url) {
+  if (!dom.iconPickerGrid) return;
+  for (const img of dom.iconPickerGrid.querySelectorAll(`img[data-icon-thumb-key="${CSS.escape(cacheKey)}"]`)) {
+    img.src = url;
+    img.classList.remove("is-loading");
+  }
+}
+
+function enqueueIconThumb(item, opts) {
+  const key = getIconThumbCacheKey(item, opts);
+  if (iconThumbUrlCache.has(key)) {
+    applyIconThumbToDom(key, iconThumbUrlCache.get(key));
+    return;
+  }
+  if (iconThumbQueuedKeys.has(key)) return;
+  iconThumbQueuedKeys.add(key);
+  iconThumbQueue.push({ key, item, opts });
+  pumpIconThumbQueue();
+}
+
+function pumpIconThumbQueue() {
+  while (iconThumbInFlight < MAX_ICON_THUMB_CONCURRENCY && iconThumbQueue.length > 0) {
+    const task = iconThumbQueue.shift();
+    iconThumbInFlight += 1;
+    (async () => {
+      try {
+        const labelPayload = buildIconThumbPayload(task.item, task.opts);
+        const res = await renderLabelPreview({
+          label: labelPayload,
+          variables: {},
+          scale: 4,
+        });
+        const url = URL.createObjectURL(res.blob);
+        iconThumbUrlCache.set(task.key, url);
+        applyIconThumbToDom(task.key, url);
+      } catch {
+        // 缩略图渲染失败时不阻塞弹窗操作
+      } finally {
+        iconThumbQueuedKeys.delete(task.key);
+        iconThumbInFlight -= 1;
+        pumpIconThumbQueue();
+      }
+    })();
+  }
+}
+
+function openIconPicker({ mode = "insert", replaceElId = null } = {}) {
+  state.iconPicker.open = true;
+  state.iconPicker.mode = mode;
+  state.iconPicker.replaceElId = replaceElId;
+  state.iconPicker.selectedGhs = [];
+
+  if (mode === "replace" && replaceElId) {
+    const el = state.label.elements.find((item) => item.id === replaceElId && item.type === "icon");
+    if (el) {
+      const meta = getIconMeta(el.name);
+      if (meta?.group) state.iconPicker.activeGroup = meta.group;
+    }
+  }
+
+  dom.iconPickerTitle.textContent = mode === "replace" ? "更换图标" : "插入图标";
+  renderIconPickerTabs();
+  renderIconPickerGrid();
+  dom.iconPickerModal.classList.remove("hidden");
+}
+
+function closeIconPicker() {
+  state.iconPicker.open = false;
+  state.iconPicker.replaceElId = null;
+  state.iconPicker.selectedGhs = [];
+  dom.iconPickerModal.classList.add("hidden");
+}
+
+function renderIconPickerTabs() {
+  dom.iconPickerTabs.innerHTML = "";
+  for (const group of ICON_GROUPS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const active = state.iconPicker.activeGroup === group.key;
+    btn.className = `icon-picker-tab${active ? " active" : ""}`;
+    btn.dataset.iconGroup = group.key;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+    btn.textContent = group.label;
+    btn.addEventListener("click", () => {
+      state.iconPicker.activeGroup = group.key;
+      renderIconPickerTabs();
+      renderIconPickerGrid();
+    });
+    dom.iconPickerTabs.appendChild(btn);
+  }
+}
+
+function updateIconPickerGhsBar() {
+  const isGhsInsert =
+    state.iconPicker.mode === "insert" && state.iconPicker.activeGroup === "ghs";
+  dom.iconPickerGhsBar.classList.toggle("hidden", !isGhsInsert);
+  if (!isGhsInsert) return;
+  const count = state.iconPicker.selectedGhs.length;
+  dom.iconPickerGhsCount.textContent = `已选 ${count} 个`;
+  dom.iconPickerGhsClearBtn.disabled = count === 0;
+  dom.iconPickerGhsInsertBtn.disabled = count === 0;
+  dom.iconPickerGhsInsertBtn.textContent = count > 0 ? `插入所选 GHS (${count})` : "插入所选 GHS";
+}
+
+function renderIconPickerGrid() {
+  const group = ICON_GROUPS.find((g) => g.key === state.iconPicker.activeGroup) || ICON_GROUPS[0];
+  const isMono = isMonochromeLabelPrinter(state.selectedPrinter);
+  const isInsert = state.iconPicker.mode === "insert";
+  const isGhsMulti = isInsert && group.key === "ghs";
+
+  dom.iconPickerMonoHint.classList.toggle("hidden", !isMono);
+  dom.iconPickerSubHint.textContent = isInsert
+    ? group.hint
+    : "点击任意图标替换当前选中图标的图案";
+  updateIconPickerGhsBar();
+
+  dom.iconPickerGrid.innerHTML = "";
+  const replaceEl =
+    !isInsert && state.iconPicker.replaceElId
+      ? state.label.elements.find((item) => item.id === state.iconPicker.replaceElId)
+      : null;
+
+  for (const item of group.items) {
+    const asComposite = isInsert && group.key === "prohibit" && Boolean(item.composite);
+    const cacheKey = getIconThumbCacheKey(item, { isMono, asComposite });
+    const isSelectedGhs = isGhsMulti && state.iconPicker.selectedGhs.includes(item.name);
+    const isCurrentReplace = Boolean(replaceEl && replaceEl.name === item.name);
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `icon-picker-item${isSelectedGhs || isCurrentReplace ? " selected" : ""}`;
+    card.dataset.iconName = item.name;
+    card.dataset.iconGroup = group.key;
+    if (asComposite) card.dataset.prohibitComposite = "true";
+    card.setAttribute("aria-pressed", isSelectedGhs || isCurrentReplace ? "true" : "false");
+
+    const thumbWrap = document.createElement("div");
+    thumbWrap.className = "icon-picker-thumb";
+    const img = document.createElement("img");
+    img.alt = item.label;
+    img.dataset.iconThumbKey = cacheKey;
+    const cachedUrl = iconThumbUrlCache.get(cacheKey);
+    if (cachedUrl) {
+      img.src = cachedUrl;
+    } else {
+      img.className = "is-loading";
+    }
+    thumbWrap.appendChild(img);
+
+    if (isGhsMulti) {
+      const check = document.createElement("span");
+      check.className = "icon-picker-check";
+      const orderIdx = state.iconPicker.selectedGhs.indexOf(item.name);
+      check.textContent = orderIdx >= 0 ? String(orderIdx + 1) : "";
+      thumbWrap.appendChild(check);
+    } else if (asComposite) {
+      const badge = document.createElement("span");
+      badge.className = "icon-picker-group-tag";
+      badge.textContent = "成组";
+      thumbWrap.appendChild(badge);
+    }
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "icon-picker-name";
+    nameEl.textContent = item.label;
+
+    card.append(thumbWrap, nameEl);
+    if (item.code) {
+      const codeEl = document.createElement("span");
+      codeEl.className = "icon-picker-code";
+      codeEl.textContent = item.code;
+      card.appendChild(codeEl);
+    }
+
+    card.addEventListener("click", () => {
+      if (!isInsert && replaceEl) {
+        replaceEl.name = item.name;
+        const style = getIconDefaultStyle(item.name, isMono);
+        if (item.name.startsWith("ghs") || isMono) {
+          replaceEl.color = style.color;
+          replaceEl.fill = style.fill;
+        }
+        closeIconPicker();
+        syncAllUI({ rebuildProps: true, triggerRender: true });
+        showToast(`已切换为：${getIconLabel(item.name)}`, "success");
+        return;
+      }
+      if (isGhsMulti) {
+        const idx = state.iconPicker.selectedGhs.indexOf(item.name);
+        if (idx >= 0) {
+          state.iconPicker.selectedGhs.splice(idx, 1);
+        } else {
+          state.iconPicker.selectedGhs.push(item.name);
+        }
+        renderIconPickerGrid();
+        return;
+      }
+      if (asComposite) {
+        insertProhibitionGroup(item.name);
+      } else {
+        insertSingleIcon(item.name);
+      }
+    });
+
+    dom.iconPickerGrid.appendChild(card);
+    enqueueIconThumb(item, { isMono, asComposite });
+  }
+}
+
 // ==================== 口令登录弹窗 ====================
 
 function openLoginModal() {
@@ -3903,6 +5337,31 @@ function bindEvents() {
     const btn = ev.target.closest("[data-add-type]");
     if (!btn) return;
     addElement(btn.dataset.addType);
+  });
+
+  // 快捷插入底边警示条（黄黑 / 红白，热敏机自动黑白）
+  dom.hazardStripQuickbar?.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-add-hazard-strip]");
+    if (!btn) return;
+    insertHazardStrip(btn.dataset.addHazardStrip);
+  });
+
+  // 图标选择器弹窗事件
+  dom.iconPickerCloseBtn?.addEventListener("click", closeIconPicker);
+  dom.iconPickerModal?.addEventListener("click", (ev) => {
+    if (ev.target === dom.iconPickerModal) closeIconPicker();
+  });
+  dom.iconPickerGhsClearBtn?.addEventListener("click", () => {
+    state.iconPicker.selectedGhs = [];
+    renderIconPickerGrid();
+  });
+  dom.iconPickerGhsInsertBtn?.addEventListener("click", () => {
+    insertGhsBatch(state.iconPicker.selectedGhs);
+  });
+  dom.iconPickerGhsBar?.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-signal-word]");
+    if (!btn) return;
+    insertSignalWord(btn.dataset.signalWord);
   });
 
   // 画布空白区取消选中
@@ -4022,6 +5481,7 @@ function bindEvents() {
   dom.newTemplateBtn.addEventListener("click", () => {
     if (state.dirty && !window.confirm("新建标签将清空当前画布元素，确定继续吗？")) return;
     state.label = createBlankLabel(state.label.width_mm, state.label.height_mm, state.label.dpi);
+    rebuildDetectedGroups();
     state.templateId = null;
     state.templateBuiltin = false;
     state.activeRecommendedPrinters = [];
@@ -4032,7 +5492,7 @@ function bindEvents() {
     syncBuiltinUIState();
     updatePrinterRecommendBanner();
     syncAllUI({ rebuildProps: true, triggerRender: true, immediateRender: true });
-    if (MOBILE_VIEW_MQ.matches && getLabelViewFromHash() === "templates") {
+    if (getLabelViewFromHash() === "templates") {
       window.location.hash = "#editor";
     }
     showToast("已新建空白标签", "info");
@@ -4237,7 +5697,9 @@ function bindEvents() {
       return;
     }
     if (ev.key === "Escape") {
-      if (!dom.loginModal.classList.contains("hidden")) {
+      if (state.iconPicker.open) {
+        closeIconPicker();
+      } else if (!dom.loginModal.classList.contains("hidden")) {
         closeLoginModal();
       } else {
         selectElement(null);

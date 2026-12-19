@@ -9,78 +9,78 @@ const mockJobs = []; // recent mock jobs for GET /api/jobs lookup
 
 const MOCK_PRINTERS = [
   {
-    name: "客厅打印机",
+    name: "大标签打印机",
     driver: "Deli DL-750W",
     model: "DL-750W",
     default: false,
     status: "ready",
-    location: "客厅",
+    location: "仓库",
     comment: "热敏大标签机（100×100mm）",
     jobs: 0,
     kind: "label",
   },
   {
-    name: "书房标签打印机",
+    name: "彩色标签打印机",
     driver: "EPSON TM-C3520 Ver2",
     model: "TM-C3520",
     default: false,
     status: "ready",
-    location: "书房桌面",
+    location: "办公桌",
     comment: "彩色标签打印机（30mm 连续纸）",
     jobs: 0,
     kind: "label",
   },
   {
-    name: "阳台标签打印机",
+    name: "色带标签打印机",
     driver: "EPSON LW-1000P(Network)",
     model: "LW-1000P",
     default: false,
     status: "offline",
-    location: "阳台",
+    location: "收发室",
     comment: "色带标签机（6/12/18/24mm）",
     jobs: 0,
     kind: "label",
   },
   {
-    name: "桌游区打印机",
+    name: "小标签打印机",
     driver: "Deli DL-720C",
     model: "DL-720C",
     default: false,
     status: "ready",
-    location: "桌游区",
+    location: "前台",
     comment: "热敏标签机（50×40mm）",
     jobs: 0,
     kind: "label",
   },
   {
-    name: "书房文件打印机",
+    name: "文档打印机",
     driver: "EPSON L15160 Series",
     model: "L15160",
     default: true,
     status: "ready",
-    location: "书房",
+    location: "办公室",
     comment: "A3 彩色喷墨多功能机",
     jobs: 0,
     kind: "document",
   },
   {
-    name: "书房照片打印机",
+    name: "照片打印机",
     driver: "EPSON SC-P700 Series",
     model: "SC-P700",
     default: false,
     status: "ready",
-    location: "书房",
+    location: "办公室",
     comment: "A3+ 专业照片打印机",
     jobs: 0,
     kind: "document",
   },
   {
-    name: "书房文件打印机 (IPP)",
+    name: "文档打印机 (IPP)",
     driver: "EPSON L15160 Series",
     model: "L15160",
     default: false,
     status: "ready",
-    location: "书房（仅 PDF 原生 IPP）",
+    location: "办公室（仅 PDF 原生 IPP）",
     comment: "原生 IPP 队列（仅支持 PDF，不支持标签点阵）",
     jobs: 0,
     kind: "document",
@@ -88,26 +88,26 @@ const MOCK_PRINTERS = [
 ];
 
 const MOCK_SIZES = {
-  "客厅打印机": [
+  "大标签打印机": [
     { id: 601, name: "100×100 mm 热敏方标", width_mm: 100, height_mm: 100 },
     { id: 602, name: "100×150 mm 面单", width_mm: 100, height_mm: 150 },
     { id: 0, name: "自定义尺寸", custom: true, min_width_mm: 40, min_height_mm: 30, max_width_mm: 108, max_height_mm: 300 },
   ],
-  "书房标签打印机": [
+  "彩色标签打印机": [
     { id: 301, name: "30×40 mm 彩色条", width_mm: 30, height_mm: 40 },
     { id: 302, name: "30×50 mm 彩色条", width_mm: 30, height_mm: 50 },
     { id: 303, name: "30×60 mm 彩色条", width_mm: 30, height_mm: 60 },
     { id: 304, name: "60×30 mm 横向彩色条", width_mm: 60, height_mm: 30 },
     { id: 0, name: "自定义尺寸", custom: true, min_width_mm: 25, min_height_mm: 25, max_width_mm: 120, max_height_mm: 120 },
   ],
-  "阳台标签打印机": [
+  "色带标签打印机": [
     { id: 401, name: "30×6 mm 细线色带", width_mm: 30, height_mm: 6 },
     { id: 402, name: "40×12 mm 12mm 色带", width_mm: 40, height_mm: 12 },
     { id: 403, name: "60×18 mm 18mm 色带", width_mm: 60, height_mm: 18 },
     { id: 404, name: "60×24 mm 24mm 色带", width_mm: 60, height_mm: 24 },
     { id: 0, name: "自定义尺寸", custom: true, min_width_mm: 10, min_height_mm: 6, max_width_mm: 200, max_height_mm: 24 },
   ],
-  "桌游区打印机": [
+  "小标签打印机": [
     { id: 501, name: "50×40 mm 热敏标签", width_mm: 50, height_mm: 40 },
     { id: 0, name: "自定义尺寸", custom: true, min_width_mm: 20, min_height_mm: 15, max_width_mm: 108, max_height_mm: 220 },
   ],
@@ -255,7 +255,7 @@ const BUILTIN_TEMPLATES = [
     description: "线缆旗形标签：左右两端各印一份相同文字，中间折线绕线对折粘贴后双面皆正向可读（耗材：LW-1000P 12mm 色带）",
     recommended_printers: ["EPSON LW-1000P(Network)"],
     sample_variables: {
-      cable_id: "客厅HDMI",
+      cable_id: "HDMI-1",
     },
     label: {
       version: 1,
@@ -278,7 +278,7 @@ const BUILTIN_TEMPLATES = [
     description: "收纳箱横向彩色标签：顶部色条分类 + 物品大字（耗材：TM-C3520 30mm 宽连续纸，横向 60×30 mm）",
     recommended_printers: ["EPSON TM-C3520 Ver2"],
     sample_variables: {
-      zone: "客厅电视柜",
+      zone: "电视柜下层",
       items: "遥控器 / 电池 / 数据线",
     },
     label: {
@@ -801,6 +801,366 @@ export async function uploadImageFile(file) {
   return { file_id: fileId, name: file.name, kind: "image", pages: 1, page_sizes_mm: [[50, 50]] };
 }
 
+function drawMockHeart(ctx, cx, cy, r) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + r * 0.72);
+  ctx.bezierCurveTo(cx - r * 1.1, cy + r * 0.1, cx - r * 0.95, cy - r * 0.8, cx, cy - r * 0.25);
+  ctx.bezierCurveTo(cx + r * 0.95, cy - r * 0.8, cx + r * 1.1, cy + r * 0.1, cx, cy + r * 0.72);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawMockStar(ctx, cx, cy, r) {
+  const inner = r * 0.44;
+  ctx.beginPath();
+  for (let i = 0; i < 10; i += 1) {
+    const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rad = i % 2 === 0 ? r : inner;
+    const px = cx + Math.cos(ang) * rad;
+    const py = cy + Math.sin(ang) * rad;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawMockFlower(ctx, cx, cy, r) {
+  const petalR = r * 0.36;
+  const ringR = r * 0.54;
+  for (let i = 0; i < 5; i += 1) {
+    const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(ang) * ringR, cy + Math.sin(ang) * ringR, petalR, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(cx, cy, r * 0.22, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function distributeBorderPoints(x0, y0, x1, y1, step) {
+  const pts = [];
+  const bw = Math.max(1, x1 - x0);
+  const bh = Math.max(1, y1 - y0);
+  const nx = Math.max(2, Math.round(bw / step));
+  const ny = Math.max(2, Math.round(bh / step));
+  for (let i = 0; i <= nx; i += 1) pts.push([x0 + (bw * i) / nx, y0]);
+  for (let i = 1; i <= ny; i += 1) pts.push([x1, y0 + (bh * i) / ny]);
+  for (let i = 1; i <= nx; i += 1) pts.push([x1 - (bw * i) / nx, y1]);
+  for (let i = 1; i < ny; i += 1) pts.push([x0, y1 - (bh * i) / ny]);
+  return pts;
+}
+
+function drawMockFrame(ctx, el, w, h, pxPerMm) {
+  const pattern = el.pattern || "scallop";
+  const color = el.color || "#000000";
+  const strokeW = Math.max(1, (Number(el.stroke_mm) || 0.4) * pxPerMm);
+  const unitPx = Math.max(4, Math.min(Math.min(w, h) * 0.35, (Number(el.size_mm) || 3) * pxPerMm));
+  const radiusPx = Math.max(0, Math.min(Math.min(w, h) * 0.4, (Number(el.radius_mm) || 0) * pxPerMm));
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h);
+  ctx.clip();
+
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = strokeW;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  const pad = strokeW / 2;
+
+  if (pattern === "hazard" || pattern === "chevron") {
+    const bandPx = Math.max(2, Math.min(w / 2, h / 2, (Number(el.size_mm) || 3) * pxPerMm));
+    const hollow = (Number(el.size_mm) || 3) * 2 < Math.min(Number(el.w_mm) || 10, Number(el.h_mm) || 10);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    if (hollow && w - bandPx * 2 > 2 && h - bandPx * 2 > 2) {
+      ctx.rect(bandPx, bandPx, w - bandPx * 2, h - bandPx * 2);
+      ctx.clip("evenodd");
+    } else {
+      ctx.clip();
+    }
+    if (el.color2) {
+      ctx.fillStyle = el.color2;
+      ctx.fillRect(0, 0, w, h);
+    }
+    if (pattern === "hazard") {
+      ctx.fillStyle = color;
+      const u = Math.max(3, (Number(el.size_mm) || 3) * pxPerMm);
+      const start = Math.floor(-h / (2 * u)) * 2 * u;
+      for (let x = start; x < w + h; x += u * 2) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + u, 0);
+        ctx.lineTo(x + u + h, h);
+        ctx.lineTo(x + h, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = strokeW;
+      const step = Math.max(4, (Number(el.size_mm) || 3) * pxPerMm);
+      const drawEdge = (vertical, opposite) => {
+        const len = vertical ? h : w;
+        const span = Math.max(1, len - bandPx);
+        const count = Math.max(1, Math.round(span / step));
+        ctx.beginPath();
+        for (let i = 0; i <= count * 2; i += 1) {
+          const along = bandPx / 2 + (span * i) / (count * 2);
+          let depth = bandPx * (i === 0 || i === count * 2 ? 0.5 : i % 2 === 0 ? 0.2 : 0.8);
+          if (opposite) depth = (vertical ? w : h) - depth;
+          const px = vertical ? depth : along;
+          const py = vertical ? along : depth;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      };
+      drawEdge(false, false);
+      drawEdge(false, true);
+      drawEdge(true, false);
+      drawEdge(true, true);
+    }
+    ctx.restore();
+    ctx.restore();
+    return;
+  }
+
+  if (pattern === "double-round") {
+    const gap = Math.max(strokeW * 2.2, unitPx * 0.55);
+    drawRoundedRectPath(ctx, pad, pad, Math.max(2, w - pad * 2), Math.max(2, h - pad * 2), radiusPx);
+    ctx.stroke();
+    if (w - (pad + gap) * 2 > 4 && h - (pad + gap) * 2 > 4) {
+      drawRoundedRectPath(
+        ctx,
+        pad + gap,
+        pad + gap,
+        w - (pad + gap) * 2,
+        h - (pad + gap) * 2,
+        Math.max(0, radiusPx - gap * 0.6)
+      );
+      ctx.stroke();
+    }
+  } else if (pattern === "stitch") {
+    const inset = pad + unitPx * 0.25;
+    ctx.setLineDash([Math.max(3, unitPx * 0.65), Math.max(2.5, unitPx * 0.45)]);
+    drawRoundedRectPath(ctx, inset, inset, Math.max(2, w - inset * 2), Math.max(2, h - inset * 2), radiusPx);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (pattern === "ticket") {
+    const notch = Math.max(unitPx * 0.9, Math.min(Math.min(w, h) * 0.28, radiusPx || unitPx * 1.1));
+    const x0 = pad;
+    const y0 = pad;
+    const x1 = w - pad;
+    const y1 = h - pad;
+    ctx.beginPath();
+    ctx.moveTo(x0 + notch, y0);
+    ctx.lineTo(x1 - notch, y0);
+    ctx.arc(x1, y0, notch, Math.PI, Math.PI / 2, true);
+    ctx.lineTo(x1, y1 - notch);
+    ctx.arc(x1, y1, notch, -Math.PI / 2, Math.PI, true);
+    ctx.lineTo(x0 + notch, y1);
+    ctx.arc(x0, y1, notch, 0, -Math.PI / 2, true);
+    ctx.lineTo(x0, y0 + notch);
+    ctx.arc(x0, y0, notch, Math.PI / 2, 0, true);
+    ctx.closePath();
+    ctx.stroke();
+    const inner = Math.max(strokeW * 2.5, notch * 0.55);
+    if (w - inner * 2 > 8 && h - inner * 2 > 8) {
+      ctx.save();
+      ctx.lineWidth = Math.max(1, strokeW * 0.7);
+      ctx.setLineDash([Math.max(2, unitPx * 0.45), Math.max(2, unitPx * 0.35)]);
+      ctx.strokeRect(inner, inner, w - inner * 2, h - inner * 2);
+      ctx.restore();
+    }
+  } else if (pattern === "scallop") {
+    const r = Math.max(3, unitPx * 0.5);
+    const x0 = pad + r;
+    const y0 = pad + r;
+    const x1 = w - pad - r;
+    const y1 = h - pad - r;
+    const bw = Math.max(2, x1 - x0);
+    const bh = Math.max(2, y1 - y0);
+    const nx = Math.max(2, Math.round(bw / (r * 2)));
+    const ny = Math.max(2, Math.round(bh / (r * 2)));
+    const rx = bw / (nx * 2);
+    const ry = bh / (ny * 2);
+    for (let i = 0; i < nx; i += 1) {
+      ctx.beginPath();
+      ctx.arc(x0 + (i * 2 + 1) * rx, y0, rx, Math.PI, 0, false);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x0 + (i * 2 + 1) * rx, y1, rx, 0, Math.PI, false);
+      ctx.stroke();
+    }
+    for (let i = 0; i < ny; i += 1) {
+      ctx.beginPath();
+      ctx.arc(x0, y0 + (i * 2 + 1) * ry, ry, Math.PI / 2, -Math.PI / 2, false);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x1, y0 + (i * 2 + 1) * ry, ry, -Math.PI / 2, Math.PI / 2, false);
+      ctx.stroke();
+    }
+  } else if (pattern === "wave") {
+    const amp = Math.max(1.5, unitPx * 0.32);
+    const x0 = pad + amp;
+    const y0 = pad + amp;
+    const x1 = w - pad - amp;
+    const y1 = h - pad - amp;
+    const drawWaveEdge = (ax, ay, bx, by) => {
+      const len = Math.hypot(bx - ax, by - ay);
+      const cycles = Math.max(2, Math.round(len / Math.max(4, unitPx)));
+      const steps = cycles * 12;
+      const ux = (bx - ax) / len;
+      const uy = (by - ay) / len;
+      const nx = -uy;
+      const ny = ux;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i += 1) {
+        const t = i / steps;
+        const off = Math.sin(t * cycles * Math.PI * 2) * amp;
+        const px = ax + (bx - ax) * t + nx * off;
+        const py = ay + (by - ay) * t + ny * off;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    };
+    drawWaveEdge(x0, y0, x1, y0);
+    drawWaveEdge(x1, y0, x1, y1);
+    drawWaveEdge(x1, y1, x0, y1);
+    drawWaveEdge(x0, y1, x0, y0);
+  } else {
+    // dots / hearts / stars / flowers：四边均匀排布、四角对齐
+    const r = Math.max(2, unitPx * 0.42);
+    const x0 = pad + r;
+    const y0 = pad + r;
+    const x1 = w - pad - r;
+    const y1 = h - pad - r;
+    const step = Math.max(r * 2.5, unitPx * 1.15);
+    const pts = distributeBorderPoints(x0, y0, x1, y1, step);
+    for (const [px, py] of pts) {
+      if (pattern === "dots") {
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(1.5, r * 0.65), 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pattern === "hearts") {
+        drawMockHeart(ctx, px, py, r * 0.95);
+      } else if (pattern === "stars") {
+        drawMockStar(ctx, px, py, r);
+      } else if (pattern === "flowers") {
+        drawMockFlower(ctx, px, py, r);
+      }
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawMockIcon(ctx, el, w, h) {
+  const name = el.name || "warning";
+  const color = el.color || "#000000";
+  const fill = el.fill || null;
+  const s = Math.max(8, Math.min(w, h));
+  const ox = (w - s) / 2;
+  const oy = (h - s) / 2;
+  const cx = ox + s / 2;
+  const cy = oy + s / 2;
+  const lw = Math.max(1.4, s * 0.06);
+
+  ctx.save();
+  ctx.lineWidth = lw;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+
+  if (name === "warning" || name === "electric" || name === "hot") {
+    ctx.beginPath();
+    ctx.moveTo(cx, oy + s * 0.08);
+    ctx.lineTo(ox + s * 0.92, oy + s * 0.88);
+    ctx.lineTo(ox + s * 0.08, oy + s * 0.88);
+    ctx.closePath();
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.font = `700 ${Math.max(8, Math.round(s * 0.42))}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(name === "warning" ? "!" : name === "electric" ? "⚡" : "♨", cx, oy + s * 0.62);
+  } else if (name === "prohibit" || name === "no-touch") {
+    const r = s * 0.42;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, s * 0.09);
+    ctx.stroke();
+    const d = r * 0.7;
+    ctx.beginPath();
+    ctx.moveTo(cx - d, cy - d);
+    ctx.lineTo(cx + d, cy + d);
+    ctx.stroke();
+  } else if (name === "exclamation" || name === "info") {
+    const r = s * 0.42;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.font = `700 ${Math.max(8, Math.round(s * 0.5))}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(name === "info" ? "i" : "!", cx, cy + s * 0.03);
+  } else if (name.startsWith("ghs") || name.startsWith("dg-")) {
+    ctx.beginPath();
+    ctx.moveTo(cx, oy + s * 0.06);
+    ctx.lineTo(ox + s * 0.94, cy);
+    ctx.lineTo(cx, oy + s * 0.94);
+    ctx.lineTo(ox + s * 0.06, cy);
+    ctx.closePath();
+    ctx.fillStyle = fill || "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, s * 0.08);
+    ctx.stroke();
+    ctx.fillStyle = "#000000";
+    ctx.font = `700 ${Math.max(7, Math.round(s * 0.2))}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(name.toUpperCase(), cx, cy);
+  } else {
+    const pad = s * 0.14;
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fillRect(ox + pad, oy + pad, s - pad * 2, s - pad * 2);
+    }
+    ctx.strokeStyle = color;
+    ctx.strokeRect(ox + pad, oy + pad, s - pad * 2, s - pad * 2);
+    ctx.fillStyle = color;
+    ctx.font = `600 ${Math.max(7, Math.round(s * 0.19))}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(name.slice(0, 6), cx, cy);
+  }
+  ctx.restore();
+}
+
 function checkMockPrintableWarnings(label, printer) {
   if (!printer || !label) return [];
   const p = MOCK_PRINTERS.find((item) => item.name === printer);
@@ -895,6 +1255,10 @@ export async function renderLabel({ label = null, template_id = null, variables 
         ctx.lineWidth = Math.max(1, (el.stroke_mm ?? 0.3) * pxPerMm);
         ctx.stroke();
       }
+    } else if (el.type === "frame") {
+      drawMockFrame(ctx, el, w, h, pxPerMm);
+    } else if (el.type === "icon") {
+      drawMockIcon(ctx, el, w, h);
     } else if (el.type === "text") {
       const rendered = substituteVars(el.text || "", variables, warnings);
       drawMockText(ctx, el, rendered, pxPerMm);

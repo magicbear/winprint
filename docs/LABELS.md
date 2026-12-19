@@ -55,7 +55,54 @@ WinPrint 的「标签」页（`/labels.html`）是一个按毫米排版的标签
 
 把内置模板改一改：`GET` 它的 label → 改元素 → `POST` 一份新模板（ID 由服务端生成）。
 
-## 3. 按自己的耗材添加内置模板
+## 3. 花边 `frame`、图标 `icon` 与「安全警示」分类
+
+除了文字、条码、二维码、图片、矩形和直线，`label.elements` 里还可以放两类装饰 / 图形元素（完整字段表见 [API.md 第 6.9、6.10 节](../API.md#6-标签模板-jsonlabel-完整字段)）。
+
+### 花边 / 警示纹 `frame`
+
+```json
+{ "id": "strip", "type": "frame", "pattern": "hazard", "x_mm": 8, "y_mm": 83, "w_mm": 84, "h_mm": 11,
+  "size_mm": 5.5, "stroke_mm": 0.4, "radius_mm": 0, "color": "#000000" }
+```
+
+- 花纹画在元素框**内侧**，不会超出 `x/y/w/h`，距标签边要求与其他元素相同；由服务端按设备 DPI 绘制，不依赖字体。
+- **必须放在 `elements` 最前面**，否则会压在文字上。
+- `size_mm`（2–8）是花纹单元大小：沿四边按边长均分、四角对齐，小标签用 2–2.5 mm，100×100 用 4–6 mm；文字与花朵之间再留 ≥1 mm。
+- `stroke_mm` 线宽、`radius_mm` 圆角（`ticket` / `double-round`）、`color` 主色、`color2` 间隔色（`hazard` / `chevron`，默认透明）。
+
+| `pattern` | 用途 |
+|---|---|
+| `scallop` / `wave` / `dots` / `stitch` | 可爱边框、缝线、虚线框 |
+| `hearts` / `stars` / `flowers` | 儿童、送礼、宝宝类模板的可爱花边 |
+| `ticket` / `double-round` | 票券缺角、双线圆角框 |
+| `hazard` | 45° 警示斜纹：`size_mm ≥ 短边/2` 时**整块填满**（顶部 / 底部警示条），否则是带宽 `size_mm` 的斜纹框 |
+| `chevron` | 折线（人字）纹，带宽规则同上 |
+
+> 踩坑：想做「实心斜纹条」时 `size_mm` 必须 ≥ 条高的一半，否则只会得到中间透明的上下两道光框。
+
+### 图标 `icon`
+
+```json
+{ "id": "sign_prohibit", "type": "icon", "name": "prohibit",
+  "x_mm": 28, "y_mm": 19, "w_mm": 44, "h_mm": 44, "color": "#000000", "fill": null }
+```
+
+- `name` 可选：一般警示（`warning`、`exclamation`、`electric`、`hot`、`info`、`fire`）；禁止类（`prohibit` 空圈斜杠、`no-touch`、`fish`、`cigarette`、`dog`、`food`、`camera`、`hand`、`walk`）；包装储运（`fragile`、`keep-dry`、`this-way-up`、`no-stack`、`no-trample`、`handle-with-care`）；GHS（`ghs01`–`ghs09`）；危险品运输（`dg-2.1`、`dg-3`、`dg-6.1`、`dg-8`、`dg-9`、`dg-9a`、`cargo-aircraft-only`、`lithium-battery`）。逐个含义见 API.md 的 6.10 表。
+- 「禁止吸烟 / 禁止钓鱼」用两层：下层放 `cigarette` / `fish`（`fill` 留空），上层同位置叠 `prohibit`。
+- `color` 是前景色：GHS 和 `dg-*` 里原来的红色 / 深色部分都映射成它，所以 `#000000` 就是黑框版（热敏机用）；`fill` 是底色，留空为透明，等于 `color` 时图形反白（黑底白图，适合做警示条上的图标）。
+- 图形按设备 DPI 重新采样，保持比例居中；GHS 象形图与 `dg-*` 来自公有领域素材，`lithium-battery` 和一般警示图标由程序绘制（来源见 `server/labels/icons/README.md`）。
+
+### 「安全警示」分类
+
+`BUILTIN_CATEGORIES` 的第一项就是 `安全警示`，内置模板里占比最大（警示牌、禁止钓鱼、配电箱、易碎 / 烫手 / 儿童勿碰、GHS 化学品、锂电池 UN 编号、第 9 类危险品等）。
+
+- 黑白 / 单色设备只用黑色：GHS 用 `color: "#000000"` 的黑框版，警示条用 `hazard` 整块斜纹。
+- 便携警示牌：`hazard` 斜纹条 + 黑底反白胶囊标题 + 大号 `icon` + 大字说明，是最通用的版式。
+- **GHS 化学品与锂电池 / 第 9 类危险品模板仅作家庭标识**：`ghs-chemical-100x100`、`lithium-un3481-100x100`、`dg-class9-100x100` 都是示意，黑白输出和自行缩放不代表合规；正式化学品标签须按 **GB 30000** 核对，运输标记须按 **IATA** 危险品规则和承运人要求核对。
+- 全部内置模板（含分类、尺寸、耗材、变量）见 [API.md 4A.7](../API.md#4a7-内置模板清单)，也可以直接 `GET /api/v1/labels/templates`。
+
+## 4. 按自己的耗材添加内置模板
 
 内置模板在 `server/labels/builtin/*.json`，服务启动时加载，**只读**；改文件后重启服务。格式与版式约束见 [server/labels/builtin/README.md](../server/labels/builtin/README.md)，要点：
 
@@ -70,23 +117,23 @@ WinPrint 的「标签」页（`/labels.html`）是一个按毫米排版的标签
 }
 ```
 
-- **文件名 = id**（小写字母、数字、`-`）；`category` 只能取 `BUILTIN_CATEGORIES` 里的值（食品、厨房、冰箱、药品、收纳、衣物、家电、线材、文件、绿植宠物、儿童、通用）。
+- **文件名 = id**（小写字母、数字、`-`）；`category` 只能取 `BUILTIN_CATEGORIES` 里的值（安全警示、食品、厨房、冰箱、药品、收纳、衣物、家电、线材、文件、绿植宠物、儿童、通用）。
 - `recommended_printers` 写 **型号**（`Deli DL-720C`、`EPSON TM-C3520 Ver2`、`EPSON LW-1000P(Network)` 这种），不是 Windows 队列名；列表接口会用驱动名/型号/队列名把它映射成 `recommended_printer_names`（你实际的队列名）。
 - `sample_variables` 必须覆盖模板里出现的**全部**变量，用贴近真实的示例值。
 - `description` 末尾写耗材，例如「（耗材：DL-750W 100×100 标签纸）」。
 - 内置模板**不要用 `image` 元素**（体积、可移植性）。
 - 验收：`tests/test_labels_builtin.py` 会对目录里每个文件做校验、边距检查和 mock 渲染。
 
-**加自己的打印机/耗材**：先量好边距（见第 5 节），再写模板。新机型需要放宽 `tests/test_labels_builtin.py` 里的耗材断言（它当前只认识上面三种标签机），或把测试改成按你的型号校验。
+**加自己的打印机/耗材**：先量好边距（见第 6 节），再写模板。新机型需要放宽 `tests/test_labels_builtin.py` 里的耗材断言（它当前只认识上面三种标签机），或把测试改成按你的型号校验。
 
-## 4. 条码可扫性与 DPI
+## 5. 条码可扫性与 DPI
 
 - 条码/二维码按**目标设备 DPI** 生成整数点阵：203 dpi 一个点约 0.125 mm，300 dpi 约 0.085 mm，180 dpi（LW 色带）约 0.141 mm。
 - 模块下限：其他码制 ≥ 0.169 mm 且 ≥ 2 设备点（203 dpi 时 0.25 mm）；EAN/UPC 强制静区和最小模块 0.264 mm、最小条高。空间不够时打印会报 `400 条码“id”过窄…` / `高度过小` / `二维码“id”尺寸过小`。
 - 经验：长数据用**二维码**；10 位以内数字用 Code128 更省宽度；EAN-13 至少给 39 mm 宽、条高 ≥ 22 mm。
 - 预览里的条码只是**布局参考**，渲染时会提示"仅为预览"；能否扫出来必须在目标打印机 + 扫码器/手机上实测（热敏纸黑度、色带对比度、覆膜都会影响）。
 
-## 5. 可打印边距实测方法
+## 6. 可打印边距实测方法
 
 标签坐标相对**纸张物理左上角**，打印机边距之外的内容会被裁切。不同驱动的边距差异很大，建议按下面的办法实测你自己的设备：
 
@@ -98,11 +145,11 @@ WinPrint 的「标签」页（`/labels.html`）是一个按毫米排版的标签
 
 参考（实测得到、内置模板按此设计）：热敏 203 dpi 小标签左右约 1.5 mm；LW-1000P 色带带宽方向 6/12/18/24 mm 分别 0.75/1/1.5/2 mm；TM-C3520 30 mm 连续纸按驱动能力。mock 后端是 A4 纸、约 4.2 mm 边距，所以小标签在 mock 上会报大量"超出可打印区域"警告，实机没有。
 
-## 6. 常见问题
+## 7. 常见问题
 
 | 现象 | 处理 |
 |---|---|
-| 打印出来文字被切 | 元素越界；按第 5 节重测边距，或缩小字号/开 `shrink_to_fit` |
+| 打印出来文字被切 | 元素越界；按第 6 节重测边距，或缩小字号/开 `shrink_to_fit` |
 | Windows 上报"自定义纸张范围" | 驱动不支持这个宽高；`GET /api/v1/printers/{name}/label-sizes` 看支持列表（色带机只支持固定带宽） |
 | 条码扫不出来 | 先提高设备 DPI 或加大宽度；预览可扫 ≠ 实机可扫 |
 | 中文变方块 | 缺字体：Windows 用微软雅黑/宋体/等线，Linux 需装 Noto CJK；换掉字体里没有的符号（如 `➜` → `→`） |

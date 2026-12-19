@@ -2,7 +2,7 @@
 
 **WinPrint is a self-hosted print server for Windows.** It lets phones, Macs and other devices on your LAN print through the Windows printer drivers already installed on one PC — upload photos or PDFs in the browser, or use AirPrint / IPP Everywhere discovery. It also includes a label editor with built-in templates and a small printing API.
 
-WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打印服务：手机、Mac、平板用浏览器上传照片或 PDF 选参数打印，或者通过 AirPrint / IPP 网关像用原生打印机一样发现它；再附一个标签编辑器（文字/条码/二维码/图片/线框）、35 个家庭场景内置模板和一套给脚本用的打印 API。服务端**不需要为每台客户端装驱动**——所有打印都走 Windows 上装好的驱动。
+WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打印服务：手机、Mac、平板用浏览器上传照片或 PDF 选参数打印，或者通过 AirPrint / IPP 网关像用原生打印机一样发现它；再附一个标签编辑器（文字/条码/二维码/图片/线框）、65 个家庭场景内置模板（含花边、警示图标与「安全警示」分类）和一套给脚本用的打印 API。服务端**不需要为每台客户端装驱动**——所有打印都走 Windows 上装好的驱动。
 
 ![手机打印、模板库和标签编辑器](docs/images/mobile-overview.png)
 
@@ -20,7 +20,8 @@ WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打
 - **驱动高级设置（PrintTicket）**：从驱动读取 `PrintCapabilities`，自动生成「无边距、质量/省墨、ICM、装订边、多合一…」等面板；驱动改写的值会在 `adjustments` 里回显。
 - **远程驱动对话框**：在浏览器里操作 Windows 驱动自己的对话框（点击、拖动、文字、滚轮、常用按键），保存/改名/删除预设，设为默认。
 - **AirPrint / IPP Everywhere 网关**：每台打印机一条稳定 IPP 队列，DNS-SD 广播主服务与 `_universal` / `_print` 子类型；`windows` / `upstream` 两种 relay 模式，支持向原生 IPP 设备透传 PDF / JPEG / URF / PWG Raster。
-- **标签编辑器与内置模板**：文字、条码（Code128 / EAN-13 / EAN-8 / UPC-A / Code39 / ITF）、二维码、图片、矩形、直线；按毫米坐标、网格吸附、图层；35 个家庭场景内置模板（食品、厨房、冰箱、药品、收纳、衣物、家电、线材、文件、绿植宠物、儿童、通用）。
+- **标签编辑器与内置模板**：文字、条码（Code128 / EAN-13 / EAN-8 / UPC-A / Code39 / ITF）、二维码、图片、矩形、直线，以及**花边 / 警示纹**和**警示图标**；按毫米坐标、网格吸附、图层。**65 个**家庭场景内置模板，按分类浏览：安全警示（14）、食品（10）、厨房（4）、冰箱（7）、药品（5）、收纳（6）、衣物（1）、家电（4）、线材（2）、文件（2）、绿植宠物（4）、儿童（3）、通用（3），其中不少模板另有「可爱版」（花边边框、胶囊徽章）。
+- **警示 / 安全元素**：`frame` 花边（扇贝、圆点、缝线、波浪、爱心、星星、小花、票券、双线圆角，以及 45° 警示斜纹 `hazard` / 折线 `chevron`；`size_mm ≥ 短边/2` 时变成整块警示条）；`icon` 图标选择器（一般警示、禁止、储运、GHS、危险品运输分组，点击即插入，图标库见下方说明）。
 - **打印 API**：`/api/v1/` 稳定接口（OpenAPI 文档、离线 `web/api.html`），支持一次性上传+打印、标签批量打印、`Idempotency-Key` 幂等重试、作业查询/取消。
 - **手机 App 式界面**：PWA manifest + 添加到主屏，手机全屏无地址栏，拖拽上传，iOS/Android 主题色自适应。
 
@@ -36,9 +37,15 @@ WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打
 
 ![桌面标签编辑器（暗色）](docs/images/desktop-label-editor.png)
 
+**图标选择器（GHS 多选 + 信号词）与安全警示模板**
+
+![图标选择器](docs/images/desktop-icon-picker.png)
+
+![安全警示模板](docs/images/templates-safety.png)
+
 <img src="docs/images/mobile-print.png" alt="手机打印预览" width="220"> <img src="docs/images/mobile-templates-printers.png" alt="选择标签打印机" width="220"> <img src="docs/images/mobile-templates.png" alt="手机模板库" width="220"> <img src="docs/images/mobile-label-editor.png" alt="手机标签编辑器" width="220">
 
-![35 个内置模板](docs/images/templates-overview.png)
+![65 个内置标签模板](docs/images/templates-overview.png)
 
 **打印 API**
 
@@ -94,6 +101,15 @@ mock 后端有两台假打印机（`Mock Color Duplex` / `Mock Mono`），"打�
 | [API.md](API.md) / [web/api.html](web/api.html) | 对外打印 API。`api.html` 可直接在浏览器打开，或用已部署服务的 `/api.html` |
 | [DESIGN.md](DESIGN.md) | 设计与接口约定（权威） |
 | [server/labels/builtin/README.md](server/labels/builtin/README.md) | 内置标签模板的格式与版式约束 |
+
+### 标签编辑器里的花边与图标
+
+- **图标选择器**：左侧「添加元素 → 图标」打开，按「警示 / 禁止 / 储运 / GHS / 危险品运输」分组浏览，点击缩略图直接插入到画布中央；选中图标后可随时换成别的图案。热敏 / 色带机上图标自动切到白底线稿或黑框版。
+- **禁止组合**：在「禁止」分组里点「禁止吸烟 / 禁止钓鱼 / 禁止触摸…」，会自动插入「内图 + 禁止圈斜杠」两个元素并**对齐成组**，拖动其中一个另一个跟随；也可以先放单个图案，再叠一个「禁止圈」。
+- **GHS 多选 + 信号词**：GHS 分组支持多选（按点选顺序编号），一键把 2–3 个象形图等距排成 1–2 行，尺寸按标签宽度自适应；同一栏可以快捷插入「危险」「警告」信号词。彩色机出红框版，热敏机出黑框版。
+- **警示条快捷按钮**：点「花边」后，左侧「警示条」一行有「黄黑 / 红白」两个快捷按钮，在标签底部插入整块斜纹条（热敏机自动黑白），再拖动 / 缩放即可。
+- **图标来源**：GHS 象形图来自 UNECE 公有领域图形，危险品运输（`dg-*`）来自 Wikimedia Commons 的公有领域文件；`lithium-battery` 与一般警示图标由本项目程序绘制。逐个来源与许可见 [`server/labels/icons/README.md`](server/labels/icons/README.md)。
+- **仅作家庭标识**：`ghs-chemical-100x100`、`lithium-un3481-100x100`、`dg-class9-100x100` 等 GHS / 锂电池模板只是家用示意（黑白打印），正式化学品标签须按 **GB 30000** 核对，运输标记须按 **IATA** 与承运人要求核对。
 
 ## 已知限制
 

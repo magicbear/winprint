@@ -15,7 +15,9 @@ from fontTools.ttLib import TTCollection, TTFont, TTLibError
 from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError
 from PIL import features
 
-from .models import Barcode, ImageElement, Line, QRCode, Rectangle, Text
+from .frame import draw_frame
+from .icon import draw_icon
+from .models import Barcode, Frame, Icon, ImageElement, Line, QRCode, Rectangle, Text
 from .paper import printable_warnings
 
 VARIABLE = re.compile(r"{{\s*([^{}]+?)\s*}}")
@@ -466,6 +468,10 @@ def render_label(label, variables=None, *, scale=None, dpi=None, image_loader=No
             ImageDraw.Draw(layer).rounded_rectangle(
                 (0, 0, w - 1, h - 1), radius=round(element.radius_mm * min(sx, sy)),
                 fill=element.fill, outline=element.stroke if stroke else None, width=stroke)
+        elif isinstance(element, Frame):
+            draw_frame(layer, element, sx, sy)
+        elif isinstance(element, Icon):
+            draw_icon(layer, element, sx, sy)
         if element.rotate:
             layer = layer.rotate(-element.rotate, expand=True)
         x = round((element.x_mm + element.w_mm / 2) * scale_x - layer.width / 2)

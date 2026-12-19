@@ -1,0 +1,121 @@
+{
+  "id": "lithium-un3481-100x100",
+  "category": "安全警示",
+  "description": "锂电池运输标记（黑白示意）：黑白斜纹框、电池起火图标、大字 UN 编号（默认 3481，可改 3480 / 3090 / 3091）与电话；仅示意，正式使用需按 IATA 危险品规则核对（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "un_number": "UN 3481",
+    "phone": "138 0000 0000"
+  },
+  "label": {
+    "version": 1,
+    "name": "锂电池 UN 编号 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "border",
+        "type": "frame",
+        "pattern": "hazard",
+        "x_mm": 4,
+        "y_mm": 4,
+        "w_mm": 92,
+        "h_mm": 92,
+        "size_mm": 3,
+        "stroke_mm": 0.4,
+        "radius_mm": 0,
+        "color": "#ffffff",
+        "color2": "#000000"
+      },
+      {
+        "id": "battery",
+        "type": "icon",
+        "name": "lithium-battery",
+        "x_mm": 29,
+        "y_mm": 10,
+        "w_mm": 42,
+        "h_mm": 36,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "un",
+        "type": "text",
+        "x_mm": 8,
+        "y_mm": 47.5,
+        "w_mm": 84,
+        "h_mm": 14,
+        "text": "{{un_number}}",
+        "font_size_pt": 34,
+        "color": "#000000",
+        "bold": true,
+        "font": "mono",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "caption",
+        "type": "text",
+        "x_mm": 8,
+        "y_mm": 62.5,
+        "w_mm": 84,
+        "h_mm": 6,
+        "text": "锂离子电池 · 内含电池",
+        "font_size_pt": 12,
+        "color": "#000000",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "phone",
+        "type": "text",
+        "x_mm": 8,
+        "y_mm": 69.5,
+        "w_mm": 84,
+        "h_mm": 6.5,
+        "text": "电话 {{phone}}",
+        "font_size_pt": 12.5,
+        "color": "#000000",
+        "bold": true,
+        "font": "mono",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "strip",
+        "type": "frame",
+        "pattern": "hazard",
+        "x_mm": 16,
+        "y_mm": 78,
+        "w_mm": 68,
+        "h_mm": 6,
+        "size_mm": 3.5,
+        "stroke_mm": 0.4,
+        "radius_mm": 0,
+        "color": "#000000",
+        "color2": null
+      },
+      {
+        "id": "disclaimer",
+        "type": "text",
+        "x_mm": 8,
+        "y_mm": 85.5,
+        "w_mm": 84,
+        "h_mm": 5.5,
+        "text": "黑白示意 · 正式标记按 IATA 核对",
+        "font_size_pt": 8.5,
+        "color": "#000000",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

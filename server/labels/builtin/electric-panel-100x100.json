@@ -1,0 +1,128 @@
+{
+  "id": "electric-panel-100x100",
+  "category": "安全警示",
+  "description": "配电箱警示：有电危险图标、大字“有电危险 请勿触摸”、责任人与电话，底部斜纹条，贴在配电箱盖与电表箱旁（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "owner": "物业值班室",
+    "phone": "138 0000 0000"
+  },
+  "label": {
+    "version": 1,
+    "name": "配电箱警示 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "strip_top",
+        "type": "frame",
+        "pattern": "hazard",
+        "x_mm": 8,
+        "y_mm": 6,
+        "w_mm": 84,
+        "h_mm": 10,
+        "size_mm": 5.0,
+        "stroke_mm": 0.4,
+        "radius_mm": 0,
+        "color": "#000000",
+        "color2": null
+      },
+      {
+        "id": "sign_electric",
+        "type": "icon",
+        "name": "electric",
+        "x_mm": 31,
+        "y_mm": 18,
+        "w_mm": 38,
+        "h_mm": 34,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 53,
+        "w_mm": 80,
+        "h_mm": 12,
+        "text": "有电危险",
+        "font_size_pt": 30,
+        "color": "#000000",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "sub",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 65,
+        "w_mm": 80,
+        "h_mm": 7,
+        "text": "请勿触摸 · 请勿湿手操作",
+        "font_size_pt": 13,
+        "color": "#000000",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "foot_line",
+        "type": "line",
+        "x_mm": 10,
+        "y_mm": 74.5,
+        "x2_mm": 90,
+        "y2_mm": 74.5,
+        "stroke_mm": 0.4,
+        "stroke": "#000000"
+      },
+      {
+        "id": "owner",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 76,
+        "w_mm": 80,
+        "h_mm": 6,
+        "text": "责任人：{{owner}}",
+        "font_size_pt": 11,
+        "color": "#000000",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "phone_box",
+        "type": "rect",
+        "x_mm": 14,
+        "y_mm": 83,
+        "w_mm": 72,
+        "h_mm": 11,
+        "stroke_mm": 0.6,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "phone",
+        "type": "text",
+        "x_mm": 15,
+        "y_mm": 83.8,
+        "w_mm": 70,
+        "h_mm": 9.4,
+        "text": "电话 {{phone}}",
+        "font_size_pt": 16,
+        "color": "#000000",
+        "bold": true,
+        "font": "mono",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@ installation (python -m playwright install chromium). A CJK font is required.
 Run from any directory: WINPRINT_BACKEND=mock python scripts/screenshots.py
 """
 
+import argparse
 import io
 import json
 import os
@@ -91,8 +92,8 @@ def font(size):
 def templates_overview(base):
     entries = fetch_json(base + "/api/labels/templates")
     entries = [item for item in entries if item.get("builtin")]
-    if len(entries) != 35:
-        raise RuntimeError(f"预期 35 个内置模板，实际 {len(entries)} 个")
+    if len(entries) != 65:
+        raise RuntimeError(f"预期 65 个内置模板，实际 {len(entries)} 个")
     groups = {}
     for item in entries:
         groups.setdefault(item["category"], []).append(item)
@@ -101,7 +102,7 @@ def templates_overview(base):
                       for items in groups.values())
     board = Image.new("RGB", (width, height), "#f2f5fa")
     draw = ImageDraw.Draw(board)
-    draw.text((35, 20), "35 个内置标签模板", font=font(31), fill="#162844")
+    draw.text((35, 20), "65 个内置标签模板", font=font(31), fill="#162844")
     y = 78
     for category, items in groups.items():
         draw.text((36, y), f"{category}  ·  {len(items)}", font=font(21), fill="#334d6b")
@@ -153,6 +154,10 @@ def mobile_overview():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="使用本地 mock 服务生成截图")
+    parser.add_argument("--desktop-label-editor-only", action="store_true",
+                        help="只生成桌面标签编辑器截图")
+    args = parser.parse_args()
     if os.environ.get("WINPRINT_BACKEND") != "mock":
         raise SystemExit("必须设置 WINPRINT_BACKEND=mock")
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -189,9 +194,10 @@ def main():
                         time.sleep(0.25)
                 else:
                     raise RuntimeError("mock 服务启动超时")
-                capture(base, sample)
-                templates_overview(base)
-                mobile_overview()
+                capture(base, sample, desktop_label_editor_only=args.desktop_label_editor_only)
+                if not args.desktop_label_editor_only:
+                    templates_overview(base)
+                    mobile_overview()
             finally:
                 server.terminate()
                 try:
@@ -201,7 +207,7 @@ def main():
                     server.wait()
 
 
-def capture(base, sample):
+def capture(base, sample, *, desktop_label_editor_only=False):
     origin = urlparse(base)
     with sync_playwright() as pw:
         executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
@@ -253,6 +259,9 @@ def capture(base, sample):
                 const replacements = [
                     [/Mock Color Duplex/g, '示例彩色打印机'],
                     [/Mock Mono/g, '示例标签打印机'],
+                    [/客厅打印机|大标签打印机/g, '大标签打印机'],
+                    [/书房标签打印机|桌游区打印机|阳台标签打印机|书房文件打印机|书房照片打印机/g, '示例标签打印机'],
+                    [/书房|阳台|桌游区|客厅/g, '示例'],
                     [/模拟打印机/g, '示例打印机'],
                     [/模拟虚拟打印机/g, '示例打印机'],
                     [/\\b(?:192\\.168\\.\\d{1,3}\\.\\d{1,3}|127\\.0\\.0\\.1)(?::\\d+)?\\b/g, 'printer.local:8000'],
@@ -268,10 +277,29 @@ def capture(base, sample):
             }""")
             page.wait_for_timeout(300)
             text = page.locator("body").inner_text()
-            if re.search(r"192[.]168[.]|S[5]732|Magic[Bb]ear|[\w.+-]+@[\w.-]+[.][A-Za-z]{2,}",
-                         text, re.IGNORECASE):
+            if re.search(r"192[.]168[.]|S[5]732|Magic[Bb]ear|客厅|书房|阳台|桌游区|"
+                         r"[\w.+-]+@[\w.-]+[.][A-Za-z]{2,}", text, re.IGNORECASE):
                 raise RuntimeError(f"{filename} 包含不应公开的文本")
             optimized(Image.open(io.BytesIO(page.screenshot())), OUTPUT / filename)
+
+        def capture_desktop_label_editor():
+            desktop = page_for(1440, 900, dark=True)
+            desktop.goto(base + "/labels.html#templates")
+            desktop.get_by_role("button", name="以此新建").first.wait_for(timeout=20000)
+            desktop.locator("#templateShowAllPrinters").check()
+            desktop.locator("#templateSearchInput").fill("冰箱食品")
+            desktop.wait_for_timeout(1000)
+            desktop.get_by_role("button", name="以此新建").first.click()
+            desktop.wait_for_function("location.hash === '#editor'")
+            desktop.locator('.app-nav-top [data-app-tab="labels"][aria-current="page"]').wait_for()
+            desktop.wait_for_timeout(1400)
+            clean_and_save(desktop, "desktop-label-editor.png")
+            desktop.close()
+
+        if desktop_label_editor_only:
+            capture_desktop_label_editor()
+            browser.close()
+            return
 
         mobile = page_for(390, 844, mobile=True)
         mobile.goto(base + "/index.html")
@@ -294,7 +322,7 @@ def capture(base, sample):
         mobile.locator("img[src^='blob:']").first.wait_for(timeout=20000)
         mobile.wait_for_timeout(1200)
         clean_and_save(mobile, "mobile-templates.png")
-        card = mobile.locator(".tpl-card").filter(has_text="冰箱食品")
+        card = mobile.locator('.tpl-card[data-tpl-id="builtin:fridge-food-50x40"]')
         if not card.count():
             raise RuntimeError("未找到指定内置食品模板")
         card.get_by_role("button", name="以此新建").click()
@@ -316,16 +344,46 @@ def capture(base, sample):
         clean_and_save(desktop, "desktop-advanced.png")
         desktop.close()
 
+        capture_desktop_label_editor()
+
+        # 图标选择器（GHS 分组，多选 + 信号词）
         desktop = page_for(1440, 900, dark=True)
         desktop.goto(base + "/labels.html#templates")
-        desktop.get_by_role("button", name="以此新建").first.wait_for(timeout=20000)
-        # The desktop list defaults to recommended templates; show the complete library.
         desktop.locator("#templateShowAllPrinters").check()
-        desktop.locator("#templateSearchInput").fill("冰箱食品")
-        desktop.wait_for_timeout(1000)
+        desktop.locator("#templateSearchInput").fill("GHS 化学品")
         desktop.get_by_role("button", name="以此新建").first.click()
-        desktop.wait_for_timeout(1400)
-        clean_and_save(desktop, "desktop-label-editor.png")
+        desktop.wait_for_function("location.hash === '#editor'")
+        desktop.locator('.palette-btn[data-add-type="icon"]').click()
+        desktop.locator("#iconPickerTabs .icon-picker-tab").first.wait_for(timeout=20000)
+        desktop.locator('#iconPickerTabs .icon-picker-tab[data-icon-group="ghs"]').click()
+        for icon_name in ("ghs02", "ghs05", "ghs07"):
+            desktop.locator(f'#iconPickerGrid .icon-picker-item[data-icon-name="{icon_name}"]').click()
+        desktop.locator('#iconPickerGrid img[src^="blob:"]').first.wait_for(timeout=20000)
+        desktop.locator('#iconPickerGrid img[class*="is-loading"]').first.wait_for(state="detached")
+        desktop.wait_for_timeout(400)
+        clean_and_save(desktop, "desktop-icon-picker.png")
+        desktop.close()
+
+        # 模板库：安全警示分类（含可爱花边 / 警示牌 / GHS 模板）
+        desktop = page_for(1440, 900)
+        # 预置筛选（打印机 / 分类 / 显示全部），刷新后直接进入模板浏览步骤
+        desktop.goto(base + "/labels.html#templates")
+        desktop.evaluate(
+            "([p, f]) => { localStorage.setItem('winprint_label_tpl_printer_v1', p);"
+            " localStorage.setItem('winprint_label_template_filters_v1', f); }",
+            [PRINTER, json.dumps({"showAllPrinters": True, "category": "安全警示",
+                                  "size": "all", "query": ""})])
+        desktop.reload()
+        desktop.locator("#templateShowAllPrinters").check()
+        desktop.locator(".tpl-card").first.wait_for(timeout=20000)
+        desktop.wait_for_timeout(2000)
+        # 模板库列表滚动到末尾，露出安全警示里其余模板卡片
+        desktop.evaluate("() => { const list = document.querySelector('#templateList');"
+                         " const card = list && list.querySelectorAll('.tpl-card')[5];"
+                         " if (card) card.scrollIntoView({block: 'end'});"
+                         " else if (list) list.scrollIntoView({block: 'end'}); }")
+        desktop.wait_for_timeout(1500)
+        clean_and_save(desktop, "templates-safety.png")
         desktop.close()
 
         desktop = page_for(1440, 900)

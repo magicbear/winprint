@@ -99,9 +99,10 @@ if (mount) {
   document.getElementById("moreRefreshPrinters")?.addEventListener("click", refreshMorePrinters);
 
   function updateView() {
-    let active = isLabels ? (location.hash === "#templates" ? "templates" : "labels") : isApi ? "more" : "print";
-    if (isIndex && ["#jobs", "#more"].includes(location.hash)) {
-      active = location.hash.slice(1);
+    const hash = location.hash.trim().toLowerCase();
+    let active = isLabels ? (hash === "#templates" ? "templates" : "labels") : isApi ? "more" : "print";
+    if (isIndex && ["#jobs", "#more"].includes(hash)) {
+      active = hash.slice(1);
     }
     document.body.dataset.appView = active;
     for (const link of document.querySelectorAll("[data-app-tab]")) {

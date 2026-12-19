@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from server.app import create_app
 from server.backends.mock import MONO_NAME
 from server.config import Config
-from server.labels.models import BuiltinTemplate
+from server.labels.models import BuiltinTemplate, Label
 from server.labels.render import VARIABLE
 from server.labels.store import TemplateStore
 
@@ -16,6 +16,31 @@ from server.labels.store import TemplateStore
 # LW-1000P 色带宽 → 带宽方向每边可打印下限（mm，2026-12-19 实机测得）
 LW_TAPE_MARGIN = {6: 0.75, 12: 1.0, 18: 1.5, 24: 2.0}
 BUILTIN_DIR = Path(__file__).resolve().parents[1] / "server" / "labels" / "builtin"
+
+
+def element_bounds(element):
+    if element.type == "line":
+        half = element.stroke_mm / 2
+        return (min(element.x_mm, element.x2_mm) - half,
+                min(element.y_mm, element.y2_mm) - half,
+                max(element.x_mm, element.x2_mm) + half,
+                max(element.y_mm, element.y2_mm) + half)
+    width, height = ((element.h_mm, element.w_mm) if element.rotate in (90, 270)
+                     else (element.w_mm, element.h_mm))
+    left = element.x_mm + (element.w_mm - width) / 2
+    top = element.y_mm + (element.h_mm - height) / 2
+    return left, top, left + width, top + height
+
+
+@pytest.mark.parametrize(("rotate", "bounds"), [
+    (0, (5, 6, 25, 16)), (90, (10, 1, 20, 21)),
+])
+def test_builtin_frame_bounds(rotate, bounds):
+    label = Label.model_validate({"name": "frame", "width_mm": 40, "height_mm": 30,
+                                  "elements": [{"id": "border", "type": "frame",
+                                                "x_mm": 5, "y_mm": 6, "w_mm": 20, "h_mm": 10,
+                                                "rotate": rotate, "pattern": "dots"}]})
+    assert element_bounds(label.elements[0]) == bounds
 
 
 @pytest.fixture(scope="module")
@@ -55,18 +80,7 @@ def test_builtin_library_contents(path, builtin_client):
         assert element.type != "image", f"{path.name}: 不允许内置图片"
         if element.type == "text":
             assert element.font_size_pt >= 6, f"{path.name}: {element.id} 字号小于 6pt"
-        if element.type == "line":
-            half = element.stroke_mm / 2
-            left = min(element.x_mm, element.x2_mm) - half
-            right = max(element.x_mm, element.x2_mm) + half
-            top = min(element.y_mm, element.y2_mm) - half
-            bottom = max(element.y_mm, element.y2_mm) + half
-        else:
-            width, height = ((element.h_mm, element.w_mm) if element.rotate in (90, 270)
-                             else (element.w_mm, element.h_mm))
-            left = element.x_mm + (element.w_mm - width) / 2
-            top = element.y_mm + (element.h_mm - height) / 2
-            right, bottom = left + width, top + height
+        left, top, right, bottom = element_bounds(element)
         required = 3 if element.type in ("barcode", "qrcode") else 2
         tape = LW_TAPE_MARGIN.get(short) if lw else None
         horizontal = tape if tape is not None and label_w <= label_h else required
@@ -149,10 +163,10 @@ def test_builtin_recommendations_resolve_renamed_queues(tmp_path, monkeypatch):
     from server.backends.mock import MockBackend
 
     queues = [
-        ("桌游区打印机", "Deli DL-720C"),
-        ("客厅打印机", "Deli DL-750W"),
-        ("书房标签打印机", "EPSON TM-C3520 Ver2"),
-        ("阳台标签打印机", "EPSON LW-1000P(Network)"),
+        ("小标签打印机", "Deli DL-720C"),
+        ("大标签打印机", "Deli DL-750W"),
+        ("彩色标签打印机", "EPSON TM-C3520 Ver2"),
+        ("色带标签打印机", "EPSON LW-1000P(Network)"),
     ]
     monkeypatch.setattr(MockBackend, "printers", lambda self: [
         {"name": name, "driver": driver, "default": False, "status": "ready"}

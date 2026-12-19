@@ -1,0 +1,189 @@
+{
+  "id": "ghs-chemical-100x100",
+  "category": "安全警示",
+  "description": "GHS 化学品标识（黑白版）：产品名、信号词“危险”、2–3 个 GHS 象形图（默认易燃 / 腐蚀 / 刺激性，可在编辑器更换）、H 危险说明与 P 防范说明、联系方式；仅作家庭标识，正式化学品标签需按 GB 30000 核对（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "product": "示例：75% 乙醇酒精",
+    "hazard": "H225 高度易燃液体和蒸气",
+    "precaution": "P210 远离热源；P280 戴防护手套护目",
+    "contact": "家庭药箱 · 138 0000 0000"
+  },
+  "label": {
+    "version": 1,
+    "name": "GHS 化学品标签 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 3,
+        "y_mm": 3,
+        "w_mm": 94,
+        "h_mm": 94,
+        "stroke_mm": 0.5,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1.5
+      },
+      {
+        "id": "product",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 5,
+        "w_mm": 88,
+        "h_mm": 9.5,
+        "text": "{{product}}",
+        "font_size_pt": 15,
+        "color": "#000000",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "signal_box",
+        "type": "rect",
+        "x_mm": 22,
+        "y_mm": 15.5,
+        "w_mm": 56,
+        "h_mm": 11,
+        "stroke_mm": 0.8,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "signal",
+        "type": "text",
+        "x_mm": 23,
+        "y_mm": 16,
+        "w_mm": 54,
+        "h_mm": 10,
+        "text": "危险",
+        "font_size_pt": 20,
+        "color": "#000000",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "p1",
+        "type": "icon",
+        "name": "ghs02",
+        "x_mm": 8,
+        "y_mm": 28,
+        "w_mm": 26,
+        "h_mm": 26,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "p2",
+        "type": "icon",
+        "name": "ghs05",
+        "x_mm": 37,
+        "y_mm": 28,
+        "w_mm": 26,
+        "h_mm": 26,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "p3",
+        "type": "icon",
+        "name": "ghs07",
+        "x_mm": 66,
+        "y_mm": 28,
+        "w_mm": 26,
+        "h_mm": 26,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "h_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 56.5,
+        "x2_mm": 94,
+        "y2_mm": 56.5,
+        "stroke_mm": 0.4,
+        "stroke": "#000000"
+      },
+      {
+        "id": "h_text",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 58,
+        "w_mm": 88,
+        "h_mm": 8,
+        "text": "{{hazard}}",
+        "font_size_pt": 11,
+        "color": "#000000",
+        "valign": "middle",
+        "wrap": false,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "p_text",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 66.5,
+        "w_mm": 88,
+        "h_mm": 12,
+        "text": "{{precaution}}",
+        "font_size_pt": 10,
+        "color": "#000000",
+        "valign": "top",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "foot_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 80.5,
+        "x2_mm": 94,
+        "y2_mm": 80.5,
+        "stroke_mm": 0.4,
+        "stroke": "#000000"
+      },
+      {
+        "id": "contact",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 82,
+        "w_mm": 88,
+        "h_mm": 6.5,
+        "text": "{{contact}}",
+        "font_size_pt": 10,
+        "color": "#000000",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "disclaimer",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 88.5,
+        "w_mm": 88,
+        "h_mm": 5,
+        "text": "黑白示意 · 正式标签按 GB 30000",
+        "font_size_pt": 8,
+        "color": "#000000",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

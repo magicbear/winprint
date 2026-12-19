@@ -1,0 +1,110 @@
+{
+  "id": "warning-sign-100x100",
+  "category": "安全警示",
+  "description": "通用警示牌：黑底反白“警告 WARNING”胶囊、居中禁止图标（默认禁止吸烟，可换 message）、大字说明，底部黑白斜纹条；热敏机单色输出（耗材：DL-750W 100×100 热敏标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "message": "此处禁止吸烟"
+  },
+  "label": {
+    "version": 1,
+    "name": "警示牌 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "head_capsule",
+        "type": "rect",
+        "x_mm": 8,
+        "y_mm": 5,
+        "w_mm": 84,
+        "h_mm": 15,
+        "stroke_mm": 0,
+        "stroke": "#000000",
+        "fill": "#000000",
+        "radius_mm": 7.5
+      },
+      {
+        "id": "head",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 5,
+        "w_mm": 80,
+        "h_mm": 15,
+        "text": "警告  WARNING",
+        "font_size_pt": 20,
+        "color": "#ffffff",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "sign_cigarette",
+        "type": "icon",
+        "name": "cigarette",
+        "x_mm": 31,
+        "y_mm": 22,
+        "w_mm": 38,
+        "h_mm": 38,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "sign_prohibit",
+        "type": "icon",
+        "name": "prohibit",
+        "x_mm": 28,
+        "y_mm": 19,
+        "w_mm": 44,
+        "h_mm": 44,
+        "color": "#000000",
+        "fill": null
+      },
+      {
+        "id": "message",
+        "type": "text",
+        "x_mm": 10,
+        "y_mm": 65,
+        "w_mm": 80,
+        "h_mm": 13,
+        "text": "{{message}}",
+        "font_size_pt": 24,
+        "color": "#000000",
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "foot_line",
+        "type": "line",
+        "x_mm": 10,
+        "y_mm": 80.5,
+        "x2_mm": 90,
+        "y2_mm": 80.5,
+        "stroke_mm": 0.6,
+        "stroke": "#000000"
+      },
+      {
+        "id": "strip",
+        "type": "frame",
+        "pattern": "hazard",
+        "x_mm": 8,
+        "y_mm": 83,
+        "w_mm": 84,
+        "h_mm": 11,
+        "size_mm": 5.5,
+        "stroke_mm": 0.4,
+        "radius_mm": 0,
+        "color": "#000000",
+        "color2": null
+      }
+    ]
+  }
+}

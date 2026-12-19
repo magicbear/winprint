@@ -1,10 +1,10 @@
 {
   "id": "cable-flag-lw-12x60",
   "category": "线材",
-  "description": "线缆旗形标签：左右两端各印一份相同文字，中间折线绕线对折粘贴后双面皆正向可读，如“客厅HDMI”“书房路由器”（耗材：LW-1000P 12mm 色带）",
+  "description": "线缆旗形标签：左右两端各印一份相同文字，中间折线绕线对折粘贴后双面皆正向可读，如“HDMI-1”“路由器 WAN”（耗材：LW-1000P 12mm 色带）",
   "recommended_printers": ["EPSON LW-1000P(Network)"],
   "sample_variables": {
-    "cable_id": "客厅HDMI"
+    "cable_id": "HDMI-1"
   },
   "label": {
     "version": 1,

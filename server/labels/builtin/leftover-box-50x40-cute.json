@@ -1,0 +1,98 @@
+{
+  "id": "leftover-box-50x40-cute",
+  "category": "冰箱",
+  "description": "可爱版剩菜保鲜盒标签：缝线花边，内容、放入日期与建议吃完天数（胶囊框），冰箱冷藏一目了然（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "content": "番茄炒蛋",
+    "stored": "2026-12-19",
+    "days": "2"
+  },
+  "label": {
+    "version": 1,
+    "name": "剩菜保鲜盒（可爱版）",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "border",
+        "type": "frame",
+        "x_mm": 2.5,
+        "y_mm": 2.5,
+        "w_mm": 45,
+        "h_mm": 35,
+        "pattern": "stitch",
+        "size_mm": 2.25,
+        "stroke_mm": 0.3,
+        "color": "#000000",
+        "radius_mm": 0
+      },
+      {
+        "id": "content",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 4.5,
+        "w_mm": 38,
+        "h_mm": 8,
+        "text": "{{content}}",
+        "font_size_pt": 13,
+        "bold": true,
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 13,
+        "x2_mm": 44,
+        "y2_mm": 13,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "stored",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 14,
+        "w_mm": 38,
+        "h_mm": 5.5,
+        "text": "放入日期：{{stored}}",
+        "font_size_pt": 8.5,
+        "valign": "middle"
+      },
+      {
+        "id": "hint_box",
+        "type": "rect",
+        "x_mm": 6,
+        "y_mm": 21,
+        "w_mm": 38,
+        "h_mm": 13.5,
+        "stroke_mm": 0.4,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 6
+      },
+      {
+        "id": "hint",
+        "type": "text",
+        "x_mm": 7,
+        "y_mm": 21.8,
+        "w_mm": 36,
+        "h_mm": 11.8,
+        "text": "请在 {{days}} 天内吃完",
+        "font_size_pt": 13,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  },
+  "name": "剩菜保鲜盒（可爱版）"
+}
