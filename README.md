@@ -4,6 +4,8 @@
 
 WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打印服务：手机、Mac、平板用浏览器上传照片或 PDF 选参数打印，或者通过 AirPrint / IPP 网关像用原生打印机一样发现它；再附一个标签编辑器（文字/条码/二维码/图片/线框）、35 个家庭场景内置模板和一套给脚本用的打印 API。服务端**不需要为每台客户端装驱动**——所有打印都走 Windows 上装好的驱动。
 
+![手机打印、模板库和标签编辑器](docs/images/mobile-overview.png)
+
 ## 为什么做
 
 - **Mac / Android 用不了 Windows 驱动。** 很多打印机（特别是 Epson 的 A3 喷墨、带无边距/照片纸/特殊纸盒的机器）在 Windows 上驱动最全，到了 Mac / Android 只剩通用 PPD 或干脆没有。WinPrint 让这些设备通过网页借用 Windows 驱动：纸张、纸盒、双面、彩色、分辨率、驱动私有选项都在服务端按 DEVMODE 设置。
@@ -24,16 +26,23 @@ WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打
 
 ## 截图
 
-<!-- TODO(截图): 放到 docs/images/ 后启用 -->
-<!--
-![文档打印页面](docs/images/web-print.png)
-![打印机与高级设置](docs/images/web-settings.png)
-![标签编辑器](docs/images/labels.png)
-![远程驱动对话框](docs/images/driver-dialog.png)
-![iPhone AirPrint 选纸](docs/images/airprint.png)
--->
+**文档预览与打印设置**
 
-> TODO：截图待补（`docs/images/` 目录已预留，文件名见上面的注释）。
+![桌面打印和预览](docs/images/desktop-print.png)
+
+![驱动高级设置](docs/images/desktop-advanced.png)
+
+**标签编辑与模板库**
+
+![桌面标签编辑器（暗色）](docs/images/desktop-label-editor.png)
+
+<img src="docs/images/mobile-print.png" alt="手机打印预览" width="220"> <img src="docs/images/mobile-templates-printers.png" alt="选择标签打印机" width="220"> <img src="docs/images/mobile-templates.png" alt="手机模板库" width="220"> <img src="docs/images/mobile-label-editor.png" alt="手机标签编辑器" width="220">
+
+![35 个内置模板](docs/images/templates-overview.png)
+
+**打印 API**
+
+![API 文档](docs/images/api-docs.png)
 
 ## 快速开始
 
