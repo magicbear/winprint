@@ -2,7 +2,7 @@
 
 **WinPrint is a self-hosted print server for Windows.** It lets phones, Macs and other devices on your LAN print through the Windows printer drivers already installed on one PC — upload photos or PDFs in the browser, or use AirPrint / IPP Everywhere discovery. It also includes a label editor with built-in templates and a small printing API.
 
-WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打印服务：手机、Mac、平板用浏览器上传照片或 PDF 选参数打印，或者通过 AirPrint / IPP 网关像用原生打印机一样发现它；再附一个标签编辑器（文字/条码/二维码/图片/线框）、65 个家庭场景内置模板（含花边、警示图标与「安全警示」分类）和一套给脚本用的打印 API。服务端**不需要为每台客户端装驱动**——所有打印都走 Windows 上装好的驱动。
+WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打印服务：手机、Mac、平板用浏览器上传照片或 PDF 选参数打印，或者通过 AirPrint / IPP 网关像用原生打印机一样发现它；再附一个标签编辑器（文字/条码/二维码/图片/线框）、67 个家庭场景内置模板（含花边、警示图标与「安全警示」分类）和一套给脚本用的打印 API。服务端**不需要为每台客户端装驱动**——所有打印都走 Windows 上装好的驱动。
 
 ![手机打印、模板库和标签编辑器](docs/images/mobile-overview.png)
 
@@ -20,7 +20,7 @@ WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打
 - **驱动高级设置（PrintTicket）**：从驱动读取 `PrintCapabilities`，自动生成「无边距、质量/省墨、ICM、装订边、多合一…」等面板；驱动改写的值会在 `adjustments` 里回显。
 - **远程驱动对话框**：在浏览器里操作 Windows 驱动自己的对话框（点击、拖动、文字、滚轮、常用按键），保存/改名/删除预设，设为默认。
 - **AirPrint / IPP Everywhere 网关**：每台打印机一条稳定 IPP 队列，DNS-SD 广播主服务与 `_universal` / `_print` 子类型；`windows` / `upstream` 两种 relay 模式，支持向原生 IPP 设备透传 PDF / JPEG / URF / PWG Raster。
-- **标签编辑器与内置模板**：文字、条码（Code128 / EAN-13 / EAN-8 / UPC-A / Code39 / ITF）、二维码、图片、矩形、直线，以及**花边 / 警示纹**和**警示图标**；按毫米坐标、网格吸附、图层。**65 个**家庭场景内置模板，按分类浏览：安全警示（14）、食品（10）、厨房（4）、冰箱（7）、药品（5）、收纳（6）、衣物（1）、家电（4）、线材（2）、文件（2）、绿植宠物（4）、儿童（3）、通用（3），其中不少模板另有「可爱版」（花边边框、胶囊徽章）。
+- **标签编辑器与内置模板**：文字、条码（Code128 / EAN-13 / EAN-8 / UPC-A / Code39 / ITF）、二维码、图片、矩形、直线，以及**花边 / 警示纹**和**警示图标**；按毫米坐标、网格吸附、图层。**67 个**家庭场景内置模板，按分类浏览：安全警示（14）、食品（10）、厨房（4）、冰箱（7）、药品（5）、收纳（6）、衣物（1）、家电（4）、线材（2）、文件（2）、绿植宠物（4）、儿童（3）、通用（5），其中不少模板另有「可爱版」（花边边框、胶囊徽章）。
 - **警示 / 安全元素**：`frame` 花边（扇贝、圆点、缝线、波浪、爱心、星星、小花、票券、双线圆角，以及 45° 警示斜纹 `hazard` / 折线 `chevron`；`size_mm ≥ 短边/2` 时变成整块警示条）；`icon` 图标选择器（一般警示、禁止、储运、GHS、危险品运输分组，点击即插入，图标库见下方说明）。
 - **打印 API**：`/api/v1/` 稳定接口（OpenAPI 文档、离线 `web/api.html`），支持一次性上传+打印、标签批量打印、`Idempotency-Key` 幂等重试、作业查询/取消。
 - **手机 App 式界面**：PWA manifest + 添加到主屏，手机全屏无地址栏，拖拽上传，iOS/Android 主题色自适应。
@@ -45,7 +45,7 @@ WinPrint 是一个跑在你家里/办公室 **Windows 机器**上的局域网打
 
 <img src="docs/images/mobile-print.png" alt="手机打印预览" width="220"> <img src="docs/images/mobile-templates-printers.png" alt="选择标签打印机" width="220"> <img src="docs/images/mobile-templates.png" alt="手机模板库" width="220"> <img src="docs/images/mobile-label-editor.png" alt="手机标签编辑器" width="220">
 
-![65 个内置标签模板](docs/images/templates-overview.png)
+![67 个内置标签模板](docs/images/templates-overview.png)
 
 **打印 API**
 

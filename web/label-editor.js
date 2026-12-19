@@ -19,6 +19,7 @@ import {
   updateTemplate,
   uploadImageFile,
 } from "./label-api.js";
+import { LabelHistory, createSnapshot } from "./label-history.js";
 
 const DRAFT_STORAGE_KEY = "winprint_label_editor_draft_v1";
 const PRINTER_STORAGE_KEY = "winprint_label_editor_printer_v1";
@@ -515,6 +516,8 @@ const dom = {
   labelNameInput: $("labelNameInput"),
   builtinReadonlyBadge: $("builtinReadonlyBadge"),
   canvasSizeBadge: $("canvasSizeBadge"),
+  undoBtn: $("undoBtn"),
+  redoBtn: $("redoBtn"),
   gridSnapGroup: $("gridSnapGroup"),
   zoomOutBtn: $("zoomOutBtn"),
   zoomFitBtn: $("zoomFitBtn"),
@@ -616,6 +619,8 @@ function getErrMsg(err) {
 
 // ==================== 本地草稿持久化 ====================
 
+let draftSaveFailed = false;
+
 function saveDraft() {
   state.lastPrintRetry = null;
   try {
@@ -625,12 +630,16 @@ function saveDraft() {
       templateBuiltin: state.templateBuiltin,
       activeRecommendedPrinters: state.activeRecommendedPrinters,
       activeRecommendedPrinterNames: state.activeRecommendedPrinterNames,
+      dirty: state.dirty,
+      groups: serializeElementGroups(),
+      aspectLocks: serializeAspectLocks(),
       variables: state.variables,
       dataMode: state.dataMode,
       batchText: state.batchText,
       savedAt: Date.now(),
     };
     window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+    draftSaveFailed = false;
     if (dom.draftNotice) {
       dom.draftNotice.classList.remove("hidden");
       const now = new Date();
@@ -639,9 +648,156 @@ function saveDraft() {
       const ss = String(now.getSeconds()).padStart(2, "0");
       dom.draftNoticeText.textContent = `草稿已自动保存 · ${hh}:${mm}:${ss}`;
     }
-  } catch {
-    // ignore quota error
+  } catch (err) {
+    if (dom.draftNotice && dom.draftNoticeText) {
+      dom.draftNotice.classList.remove("hidden");
+      dom.draftNoticeText.textContent = "草稿保存失败，请检查浏览器存储空间或权限";
+    }
+    if (!draftSaveFailed) {
+      draftSaveFailed = true;
+      console.error("保存标签草稿失败", err);
+      showToast("草稿保存失败，请检查浏览器存储空间或权限", "error");
+    }
   }
+}
+
+// ==================== 复原 / 重做历史管理 ====================
+
+const labelHistory = new LabelHistory({ maxSteps: 100 });
+let pendingHistoryMerge = null;
+let historyGeneration = 0;
+let historyMemoryWarningShown = false;
+
+function serializeElementGroups() {
+  const seen = new Set();
+  const out = [];
+  const validIds = new Set(state.label.elements.map((el) => el.id));
+  for (const groupSet of state.elementGroups.values()) {
+    if (seen.has(groupSet)) continue;
+    seen.add(groupSet);
+    const ids = [...groupSet].filter((id) => validIds.has(id));
+    if (ids.length >= 2) out.push(ids);
+  }
+  return out;
+}
+
+function restoreElementGroups(groups) {
+  state.elementGroups.clear();
+  if (!Array.isArray(groups)) return;
+  const validIds = new Set(state.label.elements.map((el) => el.id));
+  for (const ids of groups) {
+    if (Array.isArray(ids)) {
+      linkElementGroup([...new Set(ids.filter((id) => validIds.has(id)))]);
+    }
+  }
+}
+
+function serializeAspectLocks() {
+  const out = {};
+  for (const [id, locked] of state.iconAspectLocks.entries()) {
+    out[id] = Boolean(locked);
+  }
+  return out;
+}
+
+function restoreAspectLocks(locks) {
+  state.iconAspectLocks.clear();
+  if (!locks || typeof locks !== "object") return;
+  const validIds = new Set(state.label.elements.filter((el) => el.type === "icon").map((el) => el.id));
+  for (const [id, locked] of Object.entries(locks)) {
+    if (validIds.has(id)) state.iconAspectLocks.set(id, Boolean(locked));
+  }
+}
+
+function captureEditorSnapshot() {
+  return createSnapshot({
+    label: state.label,
+    selectedId: state.selectedId,
+    groups: serializeElementGroups(),
+    aspectLocks: serializeAspectLocks(),
+    variables: state.variables,
+    dataMode: state.dataMode,
+    batchText: state.batchText,
+  });
+}
+
+function updateHistoryButtons() {
+  const canUndo = labelHistory.canUndo();
+  const canRedo = labelHistory.canRedo();
+  if (dom.undoBtn) {
+    dom.undoBtn.disabled = !canUndo;
+    dom.undoBtn.title = canUndo
+      ? `复原 (${labelHistory.undoCount()} 步可退，Ctrl/Cmd+Z)`
+      : "复原 (Ctrl/Cmd+Z)";
+  }
+  if (dom.redoBtn) {
+    dom.redoBtn.disabled = !canRedo;
+    dom.redoBtn.title = canRedo
+      ? `重做 (${labelHistory.redoCount()} 步可前进，Ctrl/Cmd+Shift+Z / Ctrl+Y)`
+      : "重做 (Ctrl/Cmd+Shift+Z / Ctrl+Y)";
+  }
+}
+
+function resetHistory({ saved = true } = {}) {
+  historyGeneration += 1;
+  historyMemoryWarningShown = false;
+  labelHistory.reset(captureEditorSnapshot(), { saved });
+  updateHistoryButtons();
+}
+
+function recordHistory({ mergeKey = null, mergeWindowMs = 0 } = {}) {
+  const result = labelHistory.push(captureEditorSnapshot(), { mergeKey, mergeWindowMs });
+  if (result.trimmedForMemory && !historyMemoryWarningShown) {
+    historyMemoryWarningShown = true;
+    showToast("历史记录因内容较大已缩短", "info");
+  }
+  state.dirty = !labelHistory.isAtSavedPoint();
+  updateHistoryButtons();
+}
+
+function commitHistoryMerge() {
+  labelHistory.commitMerge();
+}
+
+function withHistoryMergeKey(mergeKey, mergeWindowMs, fn) {
+  const prev = pendingHistoryMerge;
+  pendingHistoryMerge = mergeKey ? { mergeKey, mergeWindowMs } : null;
+  try {
+    return fn();
+  } finally {
+    pendingHistoryMerge = prev;
+  }
+}
+
+function applyEditorSnapshot(snap) {
+  if (!snap) return;
+  state.label = snap.label;
+  state.variables = { ...(snap.variables || {}) };
+  state.batchText = snap.batchText;
+  restoreElementGroups(snap.groups);
+  restoreAspectLocks(snap.aspectLocks);
+  state.selectedId =
+    snap.selectedId && state.label.elements.some((el) => el.id === snap.selectedId)
+      ? snap.selectedId
+      : null;
+  state.dirty = !labelHistory.isAtSavedPoint();
+  setDataMode(snap.dataMode);
+  syncAllUI({ rebuildProps: true, triggerRender: true, immediateRender: true });
+  updateHistoryButtons();
+}
+
+function performUndo() {
+  const snap = labelHistory.undo();
+  if (!snap) return false;
+  applyEditorSnapshot(snap);
+  return true;
+}
+
+function performRedo() {
+  const snap = labelHistory.redo();
+  if (!snap) return false;
+  applyEditorSnapshot(snap);
+  return true;
 }
 
 function restoreDraftIfAny() {
@@ -652,8 +808,11 @@ function restoreDraftIfAny() {
     if (parsed && parsed.label && Array.isArray(parsed.label.elements)) {
       state.label = normalizeLabel(parsed.label);
       rebuildDetectedGroups();
+      if (Array.isArray(parsed.groups)) restoreElementGroups(parsed.groups);
+      if (parsed.aspectLocks && typeof parsed.aspectLocks === "object") restoreAspectLocks(parsed.aspectLocks);
       state.templateId = parsed.templateId || null;
       state.templateBuiltin = Boolean(parsed.templateBuiltin);
+      state.dirty = typeof parsed.dirty === "boolean" ? parsed.dirty : true;
       state.activeRecommendedPrinters = Array.isArray(parsed.activeRecommendedPrinters)
         ? parsed.activeRecommendedPrinters
         : [];
@@ -811,7 +970,7 @@ function normalizeLabel(raw) {
   const elements = Array.isArray(raw?.elements) ? raw.elements.map((el) => ({ ...el })) : [];
   return {
     version: 1,
-    name: String(raw?.name || "未命名标签").slice(0, 80),
+    name: String(raw?.name ?? "未命名标签").slice(0, 80),
     width_mm: roundMm(width),
     height_mm: roundMm(height),
     dpi,
@@ -1294,6 +1453,7 @@ function insertSingleIcon(name, { closePicker = true } = {}) {
   state.dirty = true;
   if (closePicker) closeIconPicker();
   focusPropsPaneAfterInsert();
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
   showToast(`已插入图标：${getIconLabel(safeName)}`, "success");
 }
@@ -1344,6 +1504,7 @@ function insertProhibitionGroup(innerName) {
   state.dirty = true;
   closeIconPicker();
   focusPropsPaneAfterInsert();
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
   showToast(`已插入「${getIconLabel(safeInner)}」禁止组合并对齐成组`, "success");
 }
@@ -1402,6 +1563,7 @@ function insertGhsBatch(names) {
   state.dirty = true;
   closeIconPicker();
   focusPropsPaneAfterInsert();
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
   showToast(
     `已插入 ${created.length} 个 GHS 象形图（${rows.length} 行，${size}×${size} mm${isMono ? "，黑框版" : ""}）`,
@@ -1445,6 +1607,7 @@ function insertSignalWord(word) {
   state.dirty = true;
   closeIconPicker();
   focusPropsPaneAfterInsert();
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
   showToast(`已插入信号词「${text}」`, "success");
 }
@@ -1494,6 +1657,7 @@ function insertHazardStrip(preset = "yellow-black") {
   state.selectedId = el.id;
   state.dirty = true;
   focusPropsPaneAfterInsert();
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
   showToast(
     isMono ? "已插入底边警示条（热敏/色带机自动黑白斜纹）" : `已插入底边${presetLabel}警示条`,
@@ -1516,12 +1680,15 @@ function addElement(type) {
   state.selectedId = el.id;
   state.dirty = true;
   focusPropsPaneAfterInsert();
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
 }
 
 function selectElement(id) {
   if (state.selectedId === id) return;
   state.selectedId = id;
+  const current = labelHistory.stack[labelHistory.index];
+  if (current) current.selectedId = id;
   renderLayers();
   renderCanvasOverlay();
   renderPropertiesForm();
@@ -1537,6 +1704,7 @@ function deleteSelectedElement() {
   state.label.elements.splice(idx, 1);
   state.selectedId = null;
   state.dirty = true;
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
 }
 
@@ -1564,6 +1732,7 @@ function duplicateSelectedElement() {
     linkElementGroup(newIds);
     state.selectedId = nextSelected || newIds[newIds.length - 1];
     state.dirty = true;
+    recordHistory();
     syncAllUI({ rebuildProps: true, triggerRender: true });
     return;
   }
@@ -1583,6 +1752,7 @@ function duplicateSelectedElement() {
   if (copy.type === "icon") setIconAspectLocked(copy.id, isIconAspectLocked(el.id));
   state.selectedId = copy.id;
   state.dirty = true;
+  recordHistory();
   syncAllUI({ rebuildProps: true, triggerRender: true });
 }
 
@@ -1594,6 +1764,7 @@ function moveSelectedLayer(delta) {
   const [item] = state.label.elements.splice(idx, 1);
   state.label.elements.splice(target, 0, item);
   state.dirty = true;
+  recordHistory();
   syncAllUI({ rebuildProps: false, triggerRender: true });
 }
 
@@ -1611,6 +1782,7 @@ function nudgeSelected(dx, dy) {
     syncGroupGeometryFrom(el);
   }
   state.dirty = true;
+  recordHistory({ mergeKey: `nudge:${el.id}`, mergeWindowMs: 500 });
   renderCanvasOverlay();
   syncGeometryInputsInPropsForm(el);
   updateSelectionButtonsAndCoords();
@@ -1851,6 +2023,8 @@ function startDrag(ev, el, mode) {
 
   const wasSelected = state.selectedId === el.id;
   state.selectedId = el.id;
+  const current = labelHistory.stack[labelHistory.index];
+  if (current) current.selectedId = el.id;
   if (!wasSelected) {
     renderLayers();
     renderPropertiesForm();
@@ -1887,6 +2061,7 @@ function onPointerMove(ev) {
   if (Math.abs(dxMm) > 0.05 || Math.abs(dyMm) > 0.05) {
     drag.moved = true;
   }
+  if (!drag.moved) return;
 
   const step = ev.altKey ? 0 : state.gridStep;
   const lw = state.label.width_mm;
@@ -1974,6 +2149,7 @@ function onPointerUp(ev) {
 
   if (drag.moved) {
     state.dirty = true;
+    recordHistory();
     saveDraft();
     scheduleRender();
   }
@@ -2985,8 +3161,12 @@ function makeNumberInput(value, { min = 0, max = 300, step = 0.5, dataKey = "" }
   input.addEventListener("input", () => {
     const num = Number.parseFloat(input.value);
     if (!Number.isFinite(num)) return;
-    onChange(clamp(roundMm(num), min, max));
+    withHistoryMergeKey(`num:${state.selectedId || ""}:${dataKey || min}`, 1200, () => {
+      onChange(clamp(roundMm(num), min, max));
+    });
   });
+  input.addEventListener("change", commitHistoryMerge);
+  input.addEventListener("blur", commitHistoryMerge);
   return input;
 }
 
@@ -3041,20 +3221,28 @@ function makeColorControl(value, onChange) {
 
   swatch.addEventListener("input", () => {
     text.value = swatch.value;
-    onChange(swatch.value);
+    withHistoryMergeKey(`color:${state.selectedId || ""}`, 1200, () => {
+      onChange(swatch.value);
+    });
   });
+  swatch.addEventListener("change", commitHistoryMerge);
   text.addEventListener("change", () => {
     const clean = normalizeHexColor(text.value, swatch.value || "#000000");
     text.value = clean;
     swatch.value = clean;
     onChange(clean);
+    commitHistoryMerge();
   });
+  text.addEventListener("blur", commitHistoryMerge);
   row.append(swatch, text);
   return row;
 }
 
-function onElementMutated({ refreshVars = false, refreshLayers = false } = {}) {
+function onElementMutated({ refreshVars = false, refreshLayers = false, skipHistory = false } = {}) {
   state.dirty = true;
+  if (!skipHistory) {
+    recordHistory(pendingHistoryMerge || {});
+  }
   renderCanvasOverlay();
   updateSelectionButtonsAndCoords();
   if (refreshLayers) renderLayers();
@@ -3146,6 +3334,9 @@ function renderPropertiesForm() {
     lockCb.checked = isIconAspectLocked(el.id);
     lockCb.addEventListener("change", () => {
       setIconAspectLocked(el.id, lockCb.checked);
+      commitHistoryMerge();
+      recordHistory();
+      saveDraft();
     });
     lockLabel.append(lockCb, document.createTextNode("锁定宽高比例（拖动缩放 / 改宽高同步）"));
     lockRow.appendChild(lockLabel);
@@ -3188,8 +3379,12 @@ function renderPropertiesForm() {
     ta.placeholder = "输入文字，支持 {{变量名}}";
     ta.addEventListener("input", () => {
       el.text = ta.value;
-      onElementMutated({ refreshVars: true, refreshLayers: true });
+      withHistoryMergeKey(`text:${el.id}`, 1200, () => {
+        onElementMutated({ refreshVars: true, refreshLayers: true });
+      });
     });
+    ta.addEventListener("change", commitHistoryMerge);
+    ta.addEventListener("blur", commitHistoryMerge);
     dom.propsForm.appendChild(makeFormGroup("文字内容", ta, "支持 {{变量}}"));
 
     const rowFont = document.createElement("div");
@@ -3211,7 +3406,7 @@ function renderPropertiesForm() {
     });
 
     rowFont.append(
-      makeFormGroup("字号 (pt)", makeNumberInput(el.font_size_pt || 12, { min: 4, max: 144, step: 0.5 }, (v) => { el.font_size_pt = v; onElementMutated(); })),
+      makeFormGroup("字号 (pt)", makeNumberInput(el.font_size_pt || 12, { min: 4, max: 144, step: 0.5, dataKey: "font_size_pt" }, (v) => { el.font_size_pt = v; onElementMutated(); })),
       makeFormGroup("字体族", fontSel)
     );
     dom.propsForm.appendChild(rowFont);
@@ -3292,8 +3487,12 @@ function renderPropertiesForm() {
     dataInput.placeholder = "例如 {{sku}} 或 6901234567892";
     dataInput.addEventListener("input", () => {
       el.data = dataInput.value;
-      onElementMutated({ refreshVars: true, refreshLayers: true });
+      withHistoryMergeKey(`barcode:${el.id}`, 1200, () => {
+        onElementMutated({ refreshVars: true, refreshLayers: true });
+      });
     });
+    dataInput.addEventListener("change", commitHistoryMerge);
+    dataInput.addEventListener("blur", commitHistoryMerge);
     dom.propsForm.appendChild(makeFormGroup("条码数据", dataInput, "支持 {{变量}}"));
 
     dom.propsForm.appendChild(
@@ -3310,8 +3509,12 @@ function renderPropertiesForm() {
     dataInput.placeholder = "例如 https://example.com/{{sku}}";
     dataInput.addEventListener("input", () => {
       el.data = dataInput.value;
-      onElementMutated({ refreshVars: true, refreshLayers: true });
+      withHistoryMergeKey(`qr:${el.id}`, 1200, () => {
+        onElementMutated({ refreshVars: true, refreshLayers: true });
+      });
     });
+    dataInput.addEventListener("change", commitHistoryMerge);
+    dataInput.addEventListener("blur", commitHistoryMerge);
     dom.propsForm.appendChild(makeFormGroup("二维码内容", dataInput, "支持 {{变量}}"));
 
     dom.propsForm.appendChild(
@@ -3610,7 +3813,9 @@ function renderPropertiesForm() {
       ungroupBtn.textContent = "解组";
       ungroupBtn.addEventListener("click", () => {
         unlinkElementGroup(el.id);
+        recordHistory();
         renderPropertiesForm();
+        saveDraft();
         showToast("已解除图标成组", "info");
       });
       grpBtns.append(switchPeerBtn, ungroupBtn);
@@ -3789,9 +3994,12 @@ function renderVariablesPanel() {
     input.placeholder = `输入 {{${name}}} 的值`;
     input.addEventListener("input", () => {
       state.variables[name] = input.value;
+      recordHistory({ mergeKey: `var:${name}`, mergeWindowMs: 1200 });
       saveDraft();
       scheduleRender();
     });
+    input.addEventListener("change", commitHistoryMerge);
+    input.addEventListener("blur", commitHistoryMerge);
     dom.singleVarsForm.appendChild(makeFormGroup(`{{${name}}}`, input));
   }
 
@@ -4266,10 +4474,17 @@ async function loadTemplates() {
 }
 
 async function openTemplateById(id, { asNew = false } = {}) {
+  if (state.dirty && !window.confirm("载入模板将替换当前未保存的编辑，确定继续吗？")) return;
+  const generation = historyGeneration;
+  const previousSnapshot = labelHistory.stack[labelHistory.index];
   try {
     const summary = state.templates.find((item) => item.id === id) || { id };
     const res = await getTemplateCached(summary);
     if (!res || !res.label) throw new Error("模板内容为空");
+    if (generation !== historyGeneration || previousSnapshot !== labelHistory.stack[labelHistory.index]) {
+      showToast("编辑内容已变化，未切换模板", "info");
+      return;
+    }
 
     const isBuiltin = Boolean(res.builtin || summary.builtin);
     const recommendedPrinters =
@@ -4319,6 +4534,7 @@ async function openTemplateById(id, { asNew = false } = {}) {
     state.activeRecommendedPrinters = [...recommendedPrinters];
     state.activeRecommendedPrinterNames = recommendedPrinterNames ? [...recommendedPrinterNames] : null;
     state.recommendBannerDismissed = false;
+    resetHistory({ saved: !asNew });
     syncBuiltinUIState();
     updatePrinterRecommendBanner();
     syncAllUI({ rebuildProps: true, triggerRender: true, immediateRender: true });
@@ -4368,11 +4584,23 @@ async function handleSaveTemplate(forceSaveAs = false) {
     if (!input || !input.trim()) return;
     state.label.name = input.trim().slice(0, 80);
     dom.labelNameInput.value = state.label.name;
+    recordHistory();
+    commitHistoryMerge();
+    saveDraft();
+    const savedSnapshot = labelHistory.stack[labelHistory.index];
+    const generation = historyGeneration;
     try {
       const created = await createTemplate(buildStrictLabelPayload(state.label));
+      if (generation !== historyGeneration) {
+        await loadTemplates();
+        showToast("模板已保存，当前编辑器已切换", "success");
+        return;
+      }
       state.templateId = created?.id || null;
       state.templateBuiltin = false;
-      state.dirty = false;
+      labelHistory.markSaved(savedSnapshot);
+      state.dirty = !labelHistory.isAtSavedPoint();
+      updateHistoryButtons();
       syncBuiltinUIState();
       saveDraft();
       await loadTemplates();
@@ -4383,14 +4611,24 @@ async function handleSaveTemplate(forceSaveAs = false) {
     return;
   }
 
+  commitHistoryMerge();
+  const savedSnapshot = labelHistory.stack[labelHistory.index];
+  const generation = historyGeneration;
   try {
     await updateTemplate(state.templateId, buildStrictLabelPayload(state.label));
-    state.dirty = false;
+    if (generation !== historyGeneration) {
+      await loadTemplates();
+      showToast("模板已保存，当前编辑器已切换", "success");
+      return;
+    }
+    labelHistory.markSaved(savedSnapshot);
+    state.dirty = !labelHistory.isAtSavedPoint();
+    updateHistoryButtons();
     saveDraft();
     await loadTemplates();
     showToast(`已更新模板“${state.label.name}”`, "success");
   } catch (err) {
-    if (err instanceof ApiError && (err.status === 404 || err.status === 403)) {
+    if (generation === historyGeneration && err instanceof ApiError && (err.status === 404 || err.status === 403)) {
       state.templateId = null;
       state.templateBuiltin = false;
       syncBuiltinUIState();
@@ -5289,6 +5527,8 @@ function renderIconPickerGrid() {
           replaceEl.color = style.color;
           replaceEl.fill = style.fill;
         }
+        state.dirty = true;
+        recordHistory();
         closeIconPicker();
         syncAllUI({ rebuildProps: true, triggerRender: true });
         showToast(`已切换为：${getIconLabel(item.name)}`, "success");
@@ -5375,8 +5615,15 @@ function bindEvents() {
   dom.labelNameInput.addEventListener("input", () => {
     state.label.name = dom.labelNameInput.value.slice(0, 80);
     state.dirty = true;
+    recordHistory({ mergeKey: "label:name", mergeWindowMs: 1200 });
     saveDraft();
   });
+  dom.labelNameInput.addEventListener("change", commitHistoryMerge);
+  dom.labelNameInput.addEventListener("blur", commitHistoryMerge);
+
+  // 复原 / 重做按钮
+  dom.undoBtn?.addEventListener("click", () => performUndo());
+  dom.redoBtn?.addEventListener("click", () => performRedo());
 
   // 网格对齐切换
   dom.gridSnapGroup.addEventListener("click", (ev) => {
@@ -5442,15 +5689,22 @@ function bindEvents() {
   // 变量模式与 CSV 输入
   dom.dataModeGroup.addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-data-mode]");
-    if (btn) setDataMode(btn.dataset.dataMode);
+    if (btn && btn.dataset.dataMode !== state.dataMode) {
+      setDataMode(btn.dataset.dataMode);
+      recordHistory();
+      saveDraft();
+    }
   });
   dom.batchCsvInput.addEventListener("input", () => {
     state.batchText = dom.batchCsvInput.value;
     state.batchIndex = 0;
+    recordHistory({ mergeKey: "batch:text", mergeWindowMs: 1200 });
     renderVariablesPanel();
     saveDraft();
     scheduleRender();
   });
+  dom.batchCsvInput.addEventListener("change", commitHistoryMerge);
+  dom.batchCsvInput.addEventListener("blur", commitHistoryMerge);
   dom.fillSampleCsvBtn.addEventListener("click", () => {
     const vars = extractVariables(state.label);
     const cols = vars.length ? vars : ["name", "price", "sku"];
@@ -5465,6 +5719,7 @@ function bindEvents() {
     );
     state.batchText = [cols.join(","), sampleRow1.join(","), sampleRow2.join(","), sampleRow3.join(",")].join("\n");
     state.batchIndex = 0;
+    recordHistory();
     renderVariablesPanel();
     saveDraft();
     scheduleRender(true);
@@ -5472,6 +5727,7 @@ function bindEvents() {
   dom.clearCsvBtn.addEventListener("click", () => {
     state.batchText = "";
     state.batchIndex = 0;
+    recordHistory();
     renderVariablesPanel();
     saveDraft();
     scheduleRender(true);
@@ -5489,6 +5745,7 @@ function bindEvents() {
     state.recommendBannerDismissed = false;
     state.selectedId = state.label.elements[0]?.id || null;
     state.dirty = false;
+    resetHistory({ saved: true });
     syncBuiltinUIState();
     updatePrinterRecommendBanner();
     syncAllUI({ rebuildProps: true, triggerRender: true, immediateRender: true });
@@ -5552,6 +5809,7 @@ function bindEvents() {
     state.label.width_mm = roundMm(clamp(Number(item.width_mm) || 50, 1, 3276.7));
     state.label.height_mm = roundMm(clamp(Number(item.height_mm) || 30, 1, 3276.7));
     state.dirty = true;
+    recordHistory();
     syncAllUI({ rebuildProps: true, triggerRender: true, immediateRender: true });
   });
 
@@ -5568,6 +5826,7 @@ function bindEvents() {
       dom.labelHeightInput.value = String(state.label.height_mm);
     }
     state.dirty = true;
+    recordHistory();
     syncLabelSizeSelectToCurrent();
     updateCanvasShellSize();
     renderCanvasOverlay();
@@ -5580,6 +5839,7 @@ function bindEvents() {
   dom.labelDpiSelect.addEventListener("change", () => {
     state.label.dpi = Math.round(Number(dom.labelDpiSelect.value) || 300);
     state.dirty = true;
+    recordHistory();
     updateCanvasShellSize();
     saveDraft();
     scheduleRender();
@@ -5589,16 +5849,19 @@ function bindEvents() {
     state.label.background = normalizeHexColor(dom.labelBgInput.value, "#ffffff");
     dom.labelBgText.value = state.label.background;
     state.dirty = true;
+    recordHistory({ mergeKey: "label:bg", mergeWindowMs: 1200 });
     updateCanvasShellSize();
     saveDraft();
     scheduleRender();
   });
+  dom.labelBgInput.addEventListener("change", commitHistoryMerge);
   dom.labelBgText.addEventListener("change", () => {
     const val = normalizeHexColor(dom.labelBgText.value, "#ffffff");
     state.label.background = val;
     dom.labelBgText.value = val;
     dom.labelBgInput.value = val;
     state.dirty = true;
+    recordHistory();
     updateCanvasShellSize();
     saveDraft();
     scheduleRender();
@@ -5640,22 +5903,29 @@ function bindEvents() {
     if (!file || !elId) return;
     const el = state.label.elements.find((item) => item.id === elId && item.type === "image");
     if (!el) return;
+    const generation = historyGeneration;
+    const previousSrc = el.src;
 
     try {
+      let src;
       if (state.imageEmbedSmall && file.size <= INLINE_IMAGE_MAX_BYTES) {
-        const dataUri = await new Promise((resolve, reject) => {
+        src = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result || ""));
           reader.onerror = () => reject(new Error("读取图片失败"));
           reader.readAsDataURL(file);
         });
-        el.src = dataUri;
-        showToast("已内嵌小图到标签模板", "success");
       } else {
         const uploaded = await uploadImageFile(file);
-        el.src = uploaded.file_id;
-        showToast(`图片已上传（${uploaded.file_id}）`, "success");
+        src = uploaded.file_id;
       }
+      const current = state.label.elements.find((item) => item.id === elId && item.type === "image");
+      if (generation !== historyGeneration || !current || current.src !== previousSrc) {
+        showToast("图片已读取，但目标元素已改变，未应用图片", "info");
+        return;
+      }
+      current.src = src;
+      showToast(src.startsWith("data:") ? "已内嵌小图到标签模板" : `图片已上传（${src}）`, "success");
       renderPropertiesForm();
       onElementMutated({ refreshLayers: true });
     } catch (err) {
@@ -5708,12 +5978,23 @@ function bindEvents() {
     }
 
     const active = document.activeElement;
-    const isTyping =
-      active &&
-      (active.tagName === "INPUT" ||
-        active.tagName === "TEXTAREA" ||
-        active.tagName === "SELECT" ||
-        active.isContentEditable);
+    const isTyping = active &&
+      (["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName) || active.isContentEditable);
+
+    const lowerKey = ev.key.toLowerCase();
+    if (!isTyping) {
+      if (mod && !ev.shiftKey && lowerKey === "z") {
+        ev.preventDefault();
+        performUndo();
+        return;
+      }
+      if ((mod && ev.shiftKey && lowerKey === "z") || (ev.ctrlKey && !ev.metaKey && lowerKey === "y")) {
+        ev.preventDefault();
+        performRedo();
+        return;
+      }
+    }
+
     if (isTyping) return;
 
     if (mod && ev.key.toLowerCase() === "d") {
@@ -5772,6 +6053,7 @@ async function init() {
   }
 
   dom.workspace.dataset.activeMobileTab = state.activeMobileTab;
+  resetHistory({ saved: !state.dirty });
   syncBuiltinUIState();
   applyLabelView({ fromNavigation: false });
   bindEvents();

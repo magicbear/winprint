@@ -296,6 +296,23 @@
           </div>
 
           <div class="canvas-tools-row">
+            <div class="tool-group undo-tool-group" aria-label="复原与重做">
+              <button type="button" id="undoBtn" class="btn btn-secondary btn-xs history-btn" title="复原 (Ctrl/Cmd+Z)" aria-label="复原" disabled>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 14 4 9 9 4" />
+                  <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+                </svg>
+                <span>复原</span>
+              </button>
+              <button type="button" id="redoBtn" class="btn btn-secondary btn-xs history-btn" title="重做 (Ctrl/Cmd+Shift+Z / Ctrl+Y)" aria-label="重做" disabled>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 14 20 9 15 4" />
+                  <path d="M4 20v-7a4 4 0 0 1 4-4h12" />
+                </svg>
+                <span>重做</span>
+              </button>
+            </div>
+
             <div class="tool-group" aria-label="网格对齐">
               <span class="tool-label">网格</span>
               <div class="segmented segmented-sm" id="gridSnapGroup" role="radiogroup" aria-label="网格对齐步长">

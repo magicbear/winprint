@@ -15,7 +15,7 @@
 | 两套鉴权独立 | Web 口令 `WINPRINT_PASSWORD` 保护网页与内部 `/api/*`；API 令牌 `WINPRINT_API_TOKEN` 只保护 `/api/v1/*`。只配令牌时，未设网页口令的客户端仍能通过网页/内部接口打印；只配网页口令时 `/api/v1/*` 仍开放。两者都要保护时需同时配置 |
 | 错误格式 | 统一 `{ "detail": "中文可读信息" }` + 4xx/5xx；参数不合法为 `422 {"detail": "请求参数缺失或无效（字段路径）"}`。标签批量部分失败时 502/409 响应还会附带 `batch_id`、`job_ids`、`items` 等字段（见 4.4） |
 | 幂等重试 | `POST /api/v1/labels/print` 支持 `Idempotency-Key` 请求头，网络中断后可安全重试（见 4.4） |
-| 标签模板 | `GET/POST /api/v1/labels/templates`、`GET/PUT/DELETE /api/v1/labels/templates/{id}`；65 个家庭场景内置模板（`builtin:<文件名>`，只读）见 4A 节 |
+| 标签模板 | `GET/POST /api/v1/labels/templates`、`GET/PUT/DELETE /api/v1/labels/templates/{id}`；67 个家庭场景内置模板（`builtin:<文件名>`，只读）见 4A 节 |
 | 打印机过滤 | 默认只列实体打印机；OneNote / XPS / Print to PDF / Fax 等虚拟队列不出现在列表，直接调用其名称返回 `404`（`WINPRINT_SHOW_VIRTUAL_PRINTERS=1` 可恢复） |
 
 ### 1.1 对外接口与网页内部接口
@@ -435,7 +435,7 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 
 ### 4A.7 内置模板清单
 
-共 **65** 个家庭场景模板，`id` 即 `builtin:<文件名>`；尺寸为 label 的 `width_mm × height_mm`（以 JSON 为准），变量列即 `sample_variables` 的键；**推荐型号**列为型号标识，实际队列名请取列表接口的 `recommended_printer_names`（例如 `Deli DL-720C` → 队列 `标签打印机`）。按 `BUILTIN_CATEGORIES`（安全警示 → 食品 → 厨房 → 冰箱 → 药品 → 收纳 → 衣物 → 家电 → 线材 → 文件 → 绿植宠物 → 儿童 → 通用）分组；带「可爱版」的模板在原版基础上加了 `frame` 花边。
+共 **67** 个家庭场景模板，`id` 即 `builtin:<文件名>`；尺寸为 label 的 `width_mm × height_mm`（以 JSON 为准），变量列即 `sample_variables` 的键；**推荐型号**列为型号标识，实际队列名请取列表接口的 `recommended_printer_names`（例如 `Deli DL-720C` → 队列 `标签打印机`）。按 `BUILTIN_CATEGORIES`（安全警示 → 食品 → 厨房 → 冰箱 → 药品 → 收纳 → 衣物 → 家电 → 线材 → 文件 → 绿植宠物 → 儿童 → 通用）分组；带「可爱版」的模板在原版基础上加了 `frame` 花边。
 
 **内置模板对应的耗材**（尺寸与边距从内置模板的实测值整理）：
 
@@ -513,6 +513,8 @@ curl -s -X POST http://printer.local:8000/api/v1/labels/render \
 | `kids-name-30x50-cute` | 儿童名字贴（可爱版） 30×50 | 30 × 50 | 儿童 | TM-C3520 30 mm × 50 mm 连续纸 | EPSON TM-C3520 Ver2 | `name` `class` `phone` |
 | `name-sticker-lw-12x40` | 文具名字贴 12×40 | 40 × 12 | 儿童 | LW-1000P 12 mm 色带 | EPSON LW-1000P(Network) | `name` `class` |
 | `return-address-50x40` | 家庭寄件地址 50×40 | 50 × 40 | 通用 | DL-720C 50×40 标签纸 | Deli DL-720C | `sender` `phone` `address` |
+| `send-parcel-100x100` | 寄件安排卡 100×100 | 100 × 100 | 通用 | DL-750W 100×100 标签纸 | Deli DL-750W | `recipient` `phone` `address` `pickup_code` `courier` `note` |
+| `send-parcel-50x40` | 寄件安排卡 50×40 | 50 × 40 | 通用 | DL-720C 50×40 标签纸 | Deli DL-720C | `recipient` `phone` `address` `pickup_code` `courier` `note` |
 | `shipping-100x100` | 寄快递面单 100×100 | 100 × 100 | 通用 | DL-750W 100×100 标签纸 | Deli DL-750W | `recipient` `phone` `address` `sender` `sender_phone` `sender_address` `item` `note` `tracking` |
 | `wifi-qr-50x40` | 访客 Wi-Fi 50×40 | 50 × 40 | 通用 | DL-720C 50×40 标签纸 | Deli DL-720C | `ssid` `password` `wifi_url` |
 

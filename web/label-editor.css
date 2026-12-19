@@ -940,6 +940,23 @@
   gap: 4px;
 }
 
+.undo-tool-group {
+  gap: 4px;
+}
+
+.history-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.history-btn .icon-xs {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
 .tool-label {
   font-size: var(--text-xs);
   color: var(--text-muted);
