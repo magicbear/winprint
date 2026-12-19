@@ -569,6 +569,7 @@ const dom = {
   labelCustomRangeHint: $("labelCustomRangeHint"),
   labelWidthInput: $("labelWidthInput"),
   labelHeightInput: $("labelHeightInput"),
+  swapLabelSizeBtn: $("swapLabelSizeBtn"),
   labelDpiSelect: $("labelDpiSelect"),
   labelBgInput: $("labelBgInput"),
   labelBgText: $("labelBgText"),
@@ -4261,27 +4262,66 @@ async function onPrinterChanged(printerName) {
 
 function getDimensionBounds() {
   const r = state.customSizeRange;
+  // 设备可能允许横向摆放（如色带机 6–36 宽 × 10–2300 长）：宽/高输入框
+  // 各自用放宽后的范围，是否合法在 fitsCustomRange 里按直放 / 旋转判断。
   if (r) {
+    const min = Math.min(r.min_width_mm, r.min_height_mm);
+    const max = Math.max(r.max_width_mm, r.max_height_mm);
     return {
       minW: r.min_width_mm,
       maxW: r.max_width_mm,
       minH: r.min_height_mm,
       maxH: r.max_height_mm,
+      min,
+      max,
     };
   }
-  return { minW: 5, maxW: 300, minH: 5, maxH: 300 };
+  return { minW: 5, maxW: 300, minH: 5, maxH: 300, min: 5, max: 300 };
+}
+
+// 与 doesTemplateFitPrinterSizes 相同的判定：先直放，再旋转 90°。
+function fitsCustomRange(w, h, range = state.customSizeRange) {
+  if (!range) return true;
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return false;
+  const eps = 0.01;
+  const fitDirect =
+    w >= range.min_width_mm - eps &&
+    w <= range.max_width_mm + eps &&
+    h >= range.min_height_mm - eps &&
+    h <= range.max_height_mm + eps;
+  const fitRotated =
+    h >= range.min_width_mm - eps &&
+    h <= range.max_width_mm + eps &&
+    w >= range.min_height_mm - eps &&
+    w <= range.max_height_mm + eps;
+  return fitDirect || fitRotated;
+}
+
+// 都不在范围内时，把 (w, h) 收进直放范围，返回提示文字。
+function clampSizeToCustomRange(w, h, range = state.customSizeRange) {
+  if (!range) return { w, h, note: "" };
+  const cw = roundMm(clamp(w, range.min_width_mm, range.max_width_mm));
+  const ch = roundMm(clamp(h, range.min_height_mm, range.max_height_mm));
+  const note = `标签尺寸需在自定义 ${range.min_width_mm}–${range.max_width_mm} × ` +
+    `${range.min_height_mm}–${range.max_height_mm} mm 内（可横向摆放）`;
+  return { w: cw, h: ch, note };
 }
 
 function renderLabelSizesSelect() {
   const bounds = getDimensionBounds();
-  dom.labelWidthInput.min = String(bounds.minW);
-  dom.labelWidthInput.max = String(bounds.maxW);
-  dom.labelHeightInput.min = String(bounds.minH);
-  dom.labelHeightInput.max = String(bounds.maxH);
+  const broad = state.customSizeRange
+    ? `自定义 ${bounds.minW}–${bounds.maxW} × ${bounds.minH}–${bounds.maxH} mm（可横向：宽高互换，服务端按设备进纸方向旋转）`
+    : "";
+  for (const input of [dom.labelWidthInput, dom.labelHeightInput]) {
+    if (!input) continue;
+    input.min = String(bounds.min);
+    input.max = String(bounds.max);
+    if (broad) input.title = broad;
+  }
 
   if (state.customSizeRange) {
     const r = state.customSizeRange;
-    dom.labelCustomRangeHint.textContent = `自定义 ${r.min_width_mm}–${r.max_width_mm} × ${r.min_height_mm}–${r.max_height_mm} mm`;
+    dom.labelCustomRangeHint.textContent = broad;
     dom.labelCustomRangeHint.classList.remove("hidden");
   } else {
     dom.labelCustomRangeHint.textContent = "";
@@ -5793,20 +5833,7 @@ function bindEvents() {
     syncAllUI({ rebuildProps: true, triggerRender: true, immediateRender: true });
   });
 
-  const onSizeInput = () => {
-    const bounds = getDimensionBounds();
-    const w = Number.parseFloat(dom.labelWidthInput.value);
-    const h = Number.parseFloat(dom.labelHeightInput.value);
-    if (Number.isFinite(w)) {
-      state.label.width_mm = roundMm(clamp(w, bounds.minW, bounds.maxW));
-      dom.labelWidthInput.value = String(state.label.width_mm);
-    }
-    if (Number.isFinite(h)) {
-      state.label.height_mm = roundMm(clamp(h, bounds.minH, bounds.maxH));
-      dom.labelHeightInput.value = String(state.label.height_mm);
-    }
-    state.dirty = true;
-    recordHistory();
+  const refreshSizeViews = () => {
     syncLabelSizeSelectToCurrent();
     updateCanvasShellSize();
     renderCanvasOverlay();
@@ -5814,8 +5841,44 @@ function bindEvents() {
     saveDraft();
     scheduleRender();
   };
+
+  const onSizeInput = () => {
+    const bounds = getDimensionBounds();
+    const typedW = Number.parseFloat(dom.labelWidthInput.value);
+    const typedH = Number.parseFloat(dom.labelHeightInput.value);
+    let w = Number.isFinite(typedW) ? roundMm(clamp(typedW, bounds.min, bounds.max)) : state.label.width_mm;
+    let h = Number.isFinite(typedH) ? roundMm(clamp(typedH, bounds.min, bounds.max)) : state.label.height_mm;
+    if (!fitsCustomRange(w, h)) {
+      const clamped = clampSizeToCustomRange(w, h);
+      w = clamped.w;
+      h = clamped.h;
+      if (clamped.note) showToast(clamped.note, "error");
+    }
+    state.label.width_mm = w;
+    state.label.height_mm = h;
+    dom.labelWidthInput.value = String(w);
+    dom.labelHeightInput.value = String(h);
+    state.dirty = true;
+    recordHistory();
+    refreshSizeViews();
+  };
   dom.labelWidthInput.addEventListener("change", onSizeInput);
   dom.labelHeightInput.addEventListener("change", onSizeInput);
+
+  // 横竖互换：元素坐标不动，越界交给预览警告
+  dom.swapLabelSizeBtn?.addEventListener("click", () => {
+    const w = state.label.width_mm;
+    const h = state.label.height_mm;
+    if (!(w > 0 && h > 0) || Math.abs(w - h) < 0.01) return;
+    state.label.width_mm = roundMm(h);
+    state.label.height_mm = roundMm(w);
+    dom.labelWidthInput.value = String(state.label.width_mm);
+    dom.labelHeightInput.value = String(state.label.height_mm);
+    state.dirty = true;
+    recordHistory();
+    refreshSizeViews();
+    showToast(`已互换为 ${state.label.width_mm}×${state.label.height_mm} mm`, "success");
+  });
   dom.labelDpiSelect.addEventListener("change", () => {
     state.label.dpi = Math.round(Number(dom.labelDpiSelect.value) || 300);
     state.dirty = true;

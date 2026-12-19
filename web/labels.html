@@ -471,7 +471,10 @@
           <div class="form-row-3">
             <div class="form-group">
               <label for="labelWidthInput" class="form-label">宽 (mm)</label>
-              <input id="labelWidthInput" type="number" inputmode="decimal" min="5" max="300" step="0.5" value="50" class="form-control" />
+              <div class="size-input-row">
+                <input id="labelWidthInput" type="number" inputmode="decimal" min="5" max="300" step="0.5" value="50" class="form-control" />
+                <button type="button" id="swapLabelSizeBtn" class="btn btn-ghost btn-xs size-swap-btn" title="横竖互换：交换宽和高" aria-label="横竖互换（交换宽和高）">⇄</button>
+              </div>
             </div>
             <div class="form-group">
               <label for="labelHeightInput" class="form-label">高 (mm)</label>
