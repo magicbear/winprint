@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="WinPrint" />
+  <meta name="theme-color" content="#f1f4f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)" />
+  <title>WinPrint — 标签编辑器</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./jobs.css" />
+  <link rel="stylesheet" href="./label-editor.css" />
+  <link rel="stylesheet" href="./nav.css" />
+</head>
+<body class="label-page">
+  <!-- 顶部导航 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="./" class="brand-home-link" aria-label="返回文档打印">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+              <line x1="7" y1="7" x2="7.01" y2="7" />
+            </svg>
+          </span>
+        </a>
+        <div class="brand-text">
+          <h1>WinPrint</h1>
+          <span class="brand-sub">标签编辑器</span>
+        </div>
+        <span id="labelMockBadge" class="badge badge-warn hidden">Mock 模式</span>
+      </div>
+
+      <nav class="segmented segmented-sm" aria-label="功能模式">
+        <a href="./" id="navDocLink" class="seg-btn" style="text-decoration:none">文档</a>
+        <a href="./labels.html" id="navLabelLink" class="seg-btn active" aria-current="page" style="text-decoration:none">标签</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="newTemplateBtn" class="btn btn-ghost btn-sm" title="新建空白标签">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <line x1="9" y1="15" x2="15" y2="15" />
+          </svg>
+          <span class="hide-sm">新建</span>
+        </button>
+        <button type="button" id="saveTemplateBtn" class="btn btn-secondary btn-sm" title="保存模板 (Ctrl/Cmd+S)">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+            <polyline points="17 21 17 13 7 13 7 21" />
+            <polyline points="7 3 7 8 15 8" />
+          </svg>
+          <span id="saveTemplateBtnLabel" class="hide-xs">保存</span>
+        </button>
+        <button type="button" id="headerPrintBtn" class="btn btn-primary btn-sm hide-mobile-btn" title="打印标签 (Ctrl/Cmd+P)">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>打印</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主工作区（桌面三栏 / 手机画布+标签页表单） -->
+  <main class="label-workspace" id="labelWorkspace">
+    <!-- 左栏：元素工具栏 + 图层 + 模板 -->
+    <aside class="label-left-pane" id="leftPane" data-mobile-pane="elements">
+      <!-- 1. 元素工具栏 -->
+      <section class="card label-card" id="paletteCard" aria-labelledby="paletteTitle">
+        <div class="card-header">
+          <h2 id="paletteTitle" class="card-title">添加元素</h2>
+          <span class="text-xs text-muted">点击插入</span>
+        </div>
+        <div class="element-palette" id="elementPalette">
+          <button type="button" class="palette-btn" data-add-type="text">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 7 4 4 20 4 20 7" />
+              <line x1="9" y1="20" x2="15" y2="20" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+            <span>文字</span>
+          </button>
+          <button type="button" class="palette-btn" data-add-type="barcode">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14" />
+            </svg>
+            <span>条码</span>
+          </button>
+          <button type="button" class="palette-btn" data-add-type="qrcode">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2" />
+            </svg>
+            <span>二维码</span>
+          </button>
+          <button type="button" class="palette-btn" data-add-type="image">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>图片</span>
+          </button>
+          <button type="button" class="palette-btn" data-add-type="rect">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+            </svg>
+            <span>矩形</span>
+          </button>
+          <button type="button" class="palette-btn" data-add-type="line">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="20" x2="20" y2="4" />
+            </svg>
+            <span>直线</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 图层列表 -->
+      <section class="card label-card" id="layersCard" aria-labelledby="layersTitle">
+        <div class="card-header">
+          <h2 id="layersTitle" class="card-title">图层</h2>
+          <span id="layerCountBadge" class="badge badge-neutral">0</span>
+        </div>
+        <ul id="layerList" class="layer-list" aria-label="元素图层列表"></ul>
+        <div id="layerEmpty" class="label-empty-hint hidden">暂无元素，请从上方点击添加</div>
+      </section>
+
+      <!-- 2.5 手机编辑器内跳转到独立模板库视图（避免与 #templates 重复） -->
+      <section class="card label-card mobile-tpl-jump-card" id="mobileTemplatesJumpCard" aria-label="模板库入口">
+        <div class="mobile-tpl-jump-inner">
+          <div class="mobile-tpl-jump-text">
+            <strong>模板库</strong>
+            <span>浏览当前打印机可用模板或新建副本</span>
+          </div>
+          <a href="#templates" id="mobileOpenTemplatesLink" class="btn btn-secondary btn-sm">打开模板库</a>
+        </div>
+      </section>
+
+      <!-- 3. 模板库（手机端 #templates 两步：选打印机 → 浏览该机模板；桌面端直出模板库） -->
+      <section class="card label-card template-library-card" id="templateLibraryCard" aria-labelledby="templatesTitle">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 id="templatesTitle" class="card-title">模板库</h2>
+            <span id="templateCountBadge" class="badge badge-neutral">0</span>
+          </div>
+          <div class="inline-actions">
+            <button type="button" id="saveAsTemplateBtn" class="btn btn-ghost btn-xs">另存为</button>
+            <button type="button" id="refreshTemplatesBtn" class="btn btn-ghost btn-xs">刷新</button>
+          </div>
+        </div>
+
+        <!-- 第一步（手机 #templates）：先选标签打印机 -->
+        <div id="tplPrinterStep" class="tpl-printer-step" aria-label="选择标签打印机">
+          <div class="tpl-step-intro">
+            <div class="tpl-step-title">先选择标签打印机</div>
+            <div class="tpl-step-sub">按所选打印机耗材展示匹配模板，选定模板后自动同步到编辑器</div>
+          </div>
+          <div id="tplLabelPrintersGrid" class="tpl-printer-cards" role="list" aria-label="标签打印机列表"></div>
+          <div id="tplNoLabelPrintersHint" class="label-empty-hint hidden">未检测到专用标签打印机</div>
+          <details id="tplOtherPrintersWrap" class="tpl-other-printers hidden">
+            <summary id="tplOtherPrintersSummary">其他打印机</summary>
+            <div id="tplOtherPrintersGrid" class="tpl-printer-cards" role="list"></div>
+          </details>
+          <div class="tpl-step-footer">
+            <button type="button" id="tplBrowseAllBtn" class="btn btn-ghost btn-sm tpl-browse-all-btn">
+              浏览全部打印机的模板
+            </button>
+          </div>
+        </div>
+
+        <!-- 第二步（手机 #templates）/ 桌面常驻：当前打印机的模板库 -->
+        <div id="tplBrowseStep" class="tpl-browse-step">
+          <div id="tplSelectedPrinterBar" class="tpl-selected-printer-bar" aria-label="当前打印机与切换">
+            <button type="button" id="tplBackToPrintersBtn" class="btn btn-secondary btn-xs tpl-back-btn">
+              ← 换打印机
+            </button>
+            <div class="tpl-selected-printer-info">
+              <span id="tplSelectedPrinterName" class="tpl-selected-printer-name">当前打印机</span>
+              <span id="tplSelectedPrinterStatus" class="status-badge status-unknown hidden"></span>
+            </div>
+          </div>
+          <div id="draftNotice" class="draft-pill hidden">
+            <span class="draft-dot" aria-hidden="true"></span>
+            <span id="draftNoticeText">已自动保存草稿</span>
+          </div>
+          <div class="tpl-search-wrap">
+            <svg class="tpl-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="templateSearchInput"
+              type="search"
+              class="form-control tpl-search-input"
+              placeholder="搜索模板、用途或推荐打印机…"
+              aria-label="搜索模板库"
+              autocomplete="off"
+            />
+            <button type="button" id="templateSearchClear" class="tpl-search-clear hidden" aria-label="清空搜索">×</button>
+          </div>
+          <div class="tpl-filter-row" aria-label="尺寸与打印机范围筛选">
+            <div class="tpl-filter-field">
+              <select
+                id="templateSizeFilter"
+                class="form-control tpl-filter-select"
+                aria-label="按尺寸筛选"
+                title="按当前打印机支持的尺寸筛选"
+              >
+                <option value="all">全部尺寸</option>
+              </select>
+            </div>
+            <label class="tpl-show-all-toggle" for="templateShowAllPrinters" title="默认仅显示当前所选打印机可打印的模板">
+              <input type="checkbox" id="templateShowAllPrinters" />
+              <span>显示全部打印机的模板</span>
+            </label>
+          </div>
+          <div id="templateCategoryBar" class="tpl-category-bar" role="tablist" aria-label="模板分类筛选"></div>
+          <div id="templateFilterStatus" class="tpl-filter-status hidden" aria-live="polite">
+            <span id="templateFilterCountText" class="tpl-filter-count-text"></span>
+            <button type="button" id="templateClearFiltersInlineBtn" class="tpl-clear-link hidden">清除筛选</button>
+          </div>
+          <div id="templateList" class="template-gallery" aria-label="模板库列表"></div>
+          <div id="templateEmpty" class="label-empty-hint tpl-empty-state hidden">
+            <span id="templateEmptyText">未找到匹配的模板</span>
+            <div class="tpl-empty-actions">
+              <button type="button" id="templateClearFiltersBtn" class="btn btn-secondary btn-xs hidden">清除筛选</button>
+              <button type="button" id="templateEmptyShowAllBtn" class="btn btn-ghost btn-xs hidden">浏览全部打印机的模板</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 中栏：实时渲染画布 + 叠加选择框 -->
+    <section class="label-center-pane" id="centerPane" aria-label="标签画布">
+      <div class="card canvas-card">
+        <!-- 顶部画布工具栏 -->
+        <div class="canvas-toolbar">
+          <div class="canvas-name-wrap">
+            <input
+              id="labelNameInput"
+              type="text"
+              class="form-control canvas-name-input"
+              aria-label="标签名称"
+              placeholder="输入标签名称"
+              maxlength="80"
+            />
+            <span id="builtinReadonlyBadge" class="badge badge-primary hidden" title="内置模板不可覆盖，保存时将另存为新模板">内置 · 只读</span>
+            <span id="canvasSizeBadge" class="badge badge-neutral">50×30 mm · 300 DPI</span>
+          </div>
+
+          <div class="canvas-tools-row">
+            <div class="tool-group" aria-label="网格对齐">
+              <span class="tool-label">网格</span>
+              <div class="segmented segmented-sm" id="gridSnapGroup" role="radiogroup" aria-label="网格对齐步长">
+                <button type="button" class="seg-btn" data-grid="0" aria-pressed="false">关</button>
+                <button type="button" class="seg-btn active" data-grid="0.5" aria-pressed="true">0.5mm</button>
+                <button type="button" class="seg-btn" data-grid="1" aria-pressed="false">1mm</button>
+              </div>
+            </div>
+
+            <div class="tool-group" aria-label="画布缩放">
+              <button type="button" id="zoomOutBtn" class="btn btn-secondary btn-xs" aria-label="缩小画布">−</button>
+              <button type="button" id="zoomFitBtn" class="btn btn-secondary btn-xs" title="适应画布">适应</button>
+              <button type="button" id="zoomInBtn" class="btn btn-secondary btn-xs" aria-label="放大画布">+</button>
+            </div>
+
+            <div class="tool-group" id="selectionActions" aria-label="选中元素操作">
+              <button type="button" id="layerUpBtn" class="btn btn-ghost btn-xs" title="上移一层" disabled>上移</button>
+              <button type="button" id="layerDownBtn" class="btn btn-ghost btn-xs" title="下移一层" disabled>下移</button>
+              <button type="button" id="duplicateElBtn" class="btn btn-ghost btn-xs" title="复制 (Ctrl+D)" disabled>复制</button>
+              <button type="button" id="deleteElBtn" class="btn btn-danger-ghost btn-xs" title="删除 (Delete)" disabled>删除</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 渲染告警条（来自 X-Label-Warnings：裁切/缺字/溢出/未提供变量等） -->
+        <div id="renderWarningsBanner" class="label-warn-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- 推荐打印机轻提示（仅提示，不强制切换） -->
+        <div id="printerRecommendBanner" class="label-info-banner hidden" role="status" aria-live="polite">
+          <span id="printerRecommendText" class="label-info-banner-text"></span>
+          <button type="button" id="printerRecommendDismiss" class="label-info-banner-close" aria-label="关闭提示">×</button>
+        </div>
+
+        <!-- 画布舞台 -->
+        <div class="canvas-stage" id="canvasStage">
+          <div class="label-paper-shell" id="labelPaperShell">
+            <img id="labelRenderImg" class="label-render-img" alt="服务端渲染标签预览" draggable="false" />
+            <div id="canvasGridOverlay" class="canvas-grid-overlay" aria-hidden="true"></div>
+            <div id="canvasOverlay" class="canvas-overlay" tabindex="0" aria-label="标签元素编辑叠加层"></div>
+            <div id="renderSpinner" class="canvas-render-badge hidden" aria-live="polite">
+              <span class="spinner-xs" aria-hidden="true"></span>
+              <span>渲染中…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部状态与批量预览导航 -->
+        <div class="canvas-statusbar">
+          <span id="selectionCoords" class="text-xs text-muted">提示：点选元素拖动/缩放，方向键微调（Shift 加大步长）</span>
+          <div id="batchPreviewNav" class="batch-nav hidden">
+            <button type="button" id="batchPrevBtn" class="btn btn-secondary btn-xs">上一条</button>
+            <span id="batchNavIndicator" class="batch-nav-text">第 1 / 1 条</span>
+            <button type="button" id="batchNextBtn" class="btn btn-secondary btn-xs">下一条</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手机端分区切换栏（仅 <1080px 显示） -->
+      <nav class="mobile-editor-tabs" id="mobileEditorTabs" aria-label="编辑面板切换">
+        <button type="button" class="mobile-tab-btn active" data-mobile-tab="props">属性</button>
+        <button type="button" class="mobile-tab-btn" data-mobile-tab="elements">
+          <span class="mobile-elements-label">元素/图层</span>
+          <span class="tablet-elements-label">元素/模板</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-mobile-tab="vars">变量/批量</button>
+        <button type="button" class="mobile-tab-btn" data-mobile-tab="print">尺寸/打印</button>
+      </nav>
+    </section>
+
+    <!-- 右栏：属性 / 变量与批量 / 标签尺寸与打印 -->
+    <aside class="label-right-pane" id="rightPane">
+      <div class="card inspector-card">
+        <div class="segmented inspector-tabs" id="inspectorTabs" role="tablist" aria-label="检查器标签页">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-tab="props">属性</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="vars">
+            变量<span id="varCountPill" class="tab-pill hidden">0</span>
+          </button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="print">尺寸与打印</button>
+        </div>
+
+        <!-- Tab 1: 元素属性 -->
+        <div id="tabProps" class="inspector-panel" data-mobile-pane="props">
+          <div id="propsEmpty" class="props-empty">
+            <p class="props-empty-title">未选中元素</p>
+            <p class="props-empty-sub">在画布或图层列表中点击元素以编辑位置、字号、条码、二维码或样式。</p>
+          </div>
+          <div id="propsForm" class="props-form hidden"></div>
+        </div>
+
+        <!-- Tab 2: 变量与批量 -->
+        <div id="tabVars" class="inspector-panel hidden" data-mobile-pane="vars">
+          <div class="form-group">
+            <span class="form-label">数据模式</span>
+            <div class="segmented segmented-sm" id="dataModeGroup" role="radiogroup" aria-label="变量输入模式">
+              <button type="button" class="seg-btn active" data-data-mode="single" aria-pressed="true">单张变量</button>
+              <button type="button" class="seg-btn" data-data-mode="batch" aria-pressed="false">批量 CSV/TSV</button>
+            </div>
+          </div>
+
+          <div id="singleVarsSection">
+            <div id="singleVarsEmpty" class="label-empty-hint">
+              在文字、条码或二维码中输入 <code>{{变量名}}</code> 后，此处将自动生成表单。
+            </div>
+            <div id="singleVarsForm" class="vars-form"></div>
+          </div>
+
+          <div id="batchVarsSection" class="hidden">
+            <div class="label-row">
+              <label for="batchCsvInput" class="form-label">粘贴 CSV 或 TSV（首行为表头）</label>
+              <div class="inline-actions">
+                <button type="button" id="fillSampleCsvBtn" class="btn btn-ghost btn-xs">示例</button>
+                <button type="button" id="clearCsvBtn" class="btn btn-ghost btn-xs">清空</button>
+              </div>
+            </div>
+            <textarea
+              id="batchCsvInput"
+              class="form-control batch-textarea"
+              rows="6"
+              placeholder="name,price,sku&#10;无线鼠标,89.00,MS-1001&#10;机械键盘,299.00,KB-2048"
+              spellcheck="false"
+            ></textarea>
+            <div id="batchSummary" class="batch-summary text-xs text-muted">尚未解析到批量记录</div>
+            <div id="batchPreviewTableWrap" class="batch-table-wrap hidden"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: 尺寸与打印 -->
+        <div id="tabPrint" class="inspector-panel hidden" data-mobile-pane="print">
+          <!-- 打印机 -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="labelPrinterSelect" class="form-label">标签打印机</label>
+              <button type="button" id="refreshLabelPrintersBtn" class="btn btn-ghost btn-xs">刷新</button>
+            </div>
+            <select id="labelPrinterSelect" class="form-control">
+              <option value="">正在加载打印机…</option>
+            </select>
+            <div id="labelPrinterMeta" class="printer-meta hidden">
+              <span id="labelPrinterStatus" class="status-badge"></span>
+              <span id="labelPrinterKindBadge" class="badge badge-neutral"></span>
+              <span id="labelPrinterExtra" class="text-xs text-muted"></span>
+            </div>
+          </div>
+
+          <!-- 标签尺寸 -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="labelSizePresetSelect" class="form-label">纸张 / 标签尺寸</label>
+              <span id="labelCustomRangeHint" class="field-hint hidden"></span>
+            </div>
+            <select id="labelSizePresetSelect" class="form-control">
+              <option value="custom">自定义尺寸</option>
+            </select>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="labelWidthInput" class="form-label">宽 (mm)</label>
+              <input id="labelWidthInput" type="number" inputmode="decimal" min="5" max="300" step="0.5" value="50" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="labelHeightInput" class="form-label">高 (mm)</label>
+              <input id="labelHeightInput" type="number" inputmode="decimal" min="5" max="300" step="0.5" value="30" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="labelDpiSelect" class="form-label">DPI</label>
+              <select id="labelDpiSelect" class="form-control">
+                <option value="203">203</option>
+                <option value="300" selected>300</option>
+                <option value="360">360</option>
+                <option value="600">600</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="labelBgInput" class="form-label">标签底色</label>
+              <div class="color-input-row">
+                <input id="labelBgInput" type="color" value="#ffffff" class="color-swatch" aria-label="选择标签背景颜色" />
+                <input id="labelBgText" type="text" value="#ffffff" class="form-control" maxlength="16" aria-label="背景颜色十六进制值" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">打印色彩</span>
+              <div class="segmented" id="labelColorGroup" role="radiogroup" aria-label="打印色彩">
+                <button type="button" class="seg-btn active" data-color="color" aria-pressed="true">彩色</button>
+                <button type="button" class="seg-btn" data-color="mono" aria-pressed="false">黑白</button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- 份数与可选驱动预设 -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="labelCopiesInput" class="form-label">每张份数</label>
+              <div class="stepper">
+                <button type="button" id="labelCopiesDec" class="stepper-btn" aria-label="减少份数">−</button>
+                <input id="labelCopiesInput" type="number" inputmode="numeric" min="1" max="10" value="1" class="stepper-input" />
+                <button type="button" id="labelCopiesInc" class="stepper-btn" aria-label="增加份数">+</button>
+              </div>
+            </div>
+
+            <div class="form-group" id="labelPresetGroup" hidden>
+              <label for="labelPresetSelect" class="form-label">驱动预设</label>
+              <select id="labelPresetSelect" class="form-control">
+                <option value="">使用队列默认</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 打印汇总与按钮 -->
+          <div class="label-print-box">
+            <div id="desktopPrintMismatch" class="print-mismatch-banner hidden" role="alert"></div>
+            <div id="labelPrintSummary" class="print-summary-text">将打印 1 张标签（1 份）</div>
+            <button type="button" id="printLabelBtn" class="btn btn-primary btn-lg btn-block">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>打印标签</span>
+            </button>
+          </div>
+
+          <!-- 打印结果、参数调整与部分失败详情 -->
+          <div id="printResultCard" class="print-result-card hidden" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 手机端底部固定打印栏 -->
+  <div class="mobile-print-bar" id="labelMobilePrintBar">
+    <div class="mobile-bar-info">
+      <div id="mobileLabelSummary" class="mobile-bar-summary">50×30 mm · 1 张</div>
+      <div id="mobileLabelPrinter" class="mobile-bar-printer">正在加载打印机…</div>
+      <div id="mobilePrintMismatch" class="mobile-bar-mismatch hidden" role="alert"></div>
+    </div>
+    <button type="button" id="mobilePrintLabelBtn" class="btn btn-primary mobile-print-btn">
+      打印标签
+    </button>
+  </div>
+
+  <!-- 隐藏的图片上传 input -->
+  <input id="labelImageFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" class="sr-only" />
+
+  <!-- 口令登录弹窗（遇 401 弹出） -->
+  <div id="loginModal" class="modal login-modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <h2 id="loginTitle" class="modal-title">需要访问口令</h2>
+      <p class="modal-desc">此打印服务已开启访问保护，请输入口令继续使用。</p>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginPasswordInput" class="form-label">访问口令</label>
+          <input
+            id="loginPasswordInput"
+            type="password"
+            class="form-control"
+            placeholder="请输入口令"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <p id="loginError" class="field-error hidden" role="alert"></p>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">登录</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 容器（复用 jobs.css 样式） -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="appNav"></div>
+  <script type="module" src="./label-editor.js"></script>
+  <script type="module" src="./nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "id": "leftover-box-50x40",
+  "category": "冰箱",
+  "description": "剩菜保鲜盒标签：内容、放入日期与建议吃完天数，冰箱冷藏一目了然（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "content": "番茄炒蛋",
+    "stored": "2026-12-19",
+    "days": "2"
+  },
+  "label": {
+    "version": 1,
+    "name": "剩菜保鲜盒 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "content",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 43,
+        "h_mm": 8,
+        "text": "{{content}}",
+        "font_size_pt": 13,
+        "bold": true,
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 11.5,
+        "x2_mm": 46.5,
+        "y2_mm": 11.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "stored",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 12.5,
+        "w_mm": 43,
+        "h_mm": 5.5,
+        "text": "放入日期：{{stored}}",
+        "font_size_pt": 8.5,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "hint_box",
+        "type": "rect",
+        "x_mm": 3.5,
+        "y_mm": 19.5,
+        "w_mm": 43,
+        "h_mm": 15,
+        "stroke_mm": 0.4,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1.5
+      },
+      {
+        "id": "hint",
+        "type": "text",
+        "x_mm": 5,
+        "y_mm": 20.5,
+        "w_mm": 40,
+        "h_mm": 13,
+        "text": "请在 {{days}} 天内吃完",
+        "font_size_pt": 13,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

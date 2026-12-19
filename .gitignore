@@ -1,0 +1,17 @@
+# 运行时数据（上传、预览、模板、批次、日志、mock 输出）
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本地部署记录（真实 IP、队列名、网络情况）
+docs/local/
+
+# 内部评审记录
+REVIEW-*.md
+
+# 日志
+*.log

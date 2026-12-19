@@ -1,0 +1,108 @@
+{
+  "id": "filter-reminder-50x40",
+  "category": "家电",
+  "description": "滤芯 / 电池更换提醒：设备、上次更换与下次更换日期，贴净水器或电器侧面（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "device": "净水器 PP 滤芯",
+    "replaced": "2026-12-19",
+    "next": "2027-06-19"
+  },
+  "label": {
+    "version": 1,
+    "name": "滤芯更换提醒 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 25,
+        "h_mm": 5,
+        "text": "更换提醒",
+        "font_size_pt": 8,
+        "color": "#333333",
+        "valign": "middle"
+      },
+      {
+        "id": "device",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 8,
+        "w_mm": 43,
+        "h_mm": 8,
+        "text": "{{device}}",
+        "font_size_pt": 12,
+        "bold": true,
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 16.5,
+        "x2_mm": 46.5,
+        "y2_mm": 16.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "replaced",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 17.5,
+        "w_mm": 43,
+        "h_mm": 5.5,
+        "text": "更换：{{replaced}}",
+        "font_size_pt": 8.5,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "next_label",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 23.5,
+        "w_mm": 18,
+        "h_mm": 5,
+        "text": "下次更换",
+        "font_size_pt": 8,
+        "valign": "middle"
+      },
+      {
+        "id": "next",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 29,
+        "w_mm": 43,
+        "h_mm": 7,
+        "text": "{{next}}",
+        "font_size_pt": 14,
+        "bold": true,
+        "font": "mono",
+        "align": "center",
+        "valign": "middle"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cable-mini-lw-6x30",
+  "category": "线材",
+  "description": "细线小标：6mm 窄带只印一个词（如“光猫”“路由”），适合充电线、耳机线、细网线绕圈粘贴（耗材：LW-1000P 6mm 色带）",
+  "recommended_printers": ["EPSON LW-1000P(Network)"],
+  "sample_variables": {
+    "tag": "光猫"
+  },
+  "label": {
+    "version": 1,
+    "name": "细线小标 6×30",
+    "width_mm": 30,
+    "height_mm": 6,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "tag",
+        "type": "text",
+        "x_mm": 2,
+        "y_mm": 0.75,
+        "w_mm": 26,
+        "h_mm": 4.5,
+        "rotate": 0,
+        "text": "{{tag}}",
+        "font_size_pt": 11,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

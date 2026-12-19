@@ -1,0 +1,539 @@
+/* WinPrint Web — 作业列表 / 状态徽章 / Toast 与横幅提示（全部使用 theme.css 设计令牌） */
+
+/* ==================== 状态徽章（打印机 + 作业共用） ==================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* 成功 / 就绪 / 已完成 */
+.status-ready,
+.status-done {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+/* 进行中 / 忙碌 */
+.status-busy,
+.status-spooling,
+.status-printing {
+  background: var(--info-soft);
+  color: var(--info);
+  border-color: var(--info-border);
+}
+
+/* 警告 / 暂停 */
+.status-paused {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+
+/* 错误 / 离线 */
+.status-error,
+.status-offline {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+/* 中性 / 未知 / 已取消 */
+.status-unknown,
+.status-cancelled {
+  background: var(--neutral-soft);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+/* 进行中状态的圆点脉冲 */
+.status-busy::before,
+.status-spooling::before,
+.status-printing::before {
+  animation: jobs-dot-pulse 1.4s ease-in-out infinite;
+}
+
+/* 打印机状态徽章所在的元信息行保持紧凑 */
+.printer-meta .status-badge {
+  margin-top: 1px;
+}
+
+/* ==================== 作业列表卡片 ==================== */
+
+.jobs-card .card-header {
+  margin-bottom: var(--space-3);
+}
+
+.jobs-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.polling-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--info);
+  box-shadow: 0 0 0 3px var(--info-soft);
+  animation: jobs-dot-pulse 1.4s ease-in-out infinite;
+}
+
+.jobs-empty {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.jobs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* 作业行：卡片化 + 左侧状态色条（通过 :has 读取内部徽章状态，无需改 JS/DOM） */
+.job-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--space-3) + 4px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  overflow: hidden;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.job-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--border-strong);
+}
+
+.job-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.job-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.job-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  min-width: 0;
+}
+
+.job-filename {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.job-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
+  line-height: var(--leading-normal);
+}
+
+.job-error {
+  margin-top: var(--space-2);
+  padding: 6px 9px;
+  border-radius: var(--radius-xs);
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.job-actions {
+  flex-shrink: 0;
+  align-self: center;
+  display: flex;
+  align-items: center;
+}
+
+/* 取消按钮：危险色描边 */
+.job-actions .btn-danger-ghost {
+  border: 1px solid var(--danger-border);
+  background: transparent;
+  color: var(--danger);
+  border-radius: var(--radius-sm);
+  min-height: 30px;
+  padding: 5px 11px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.job-actions .btn-danger-ghost:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.job-actions .btn-danger-ghost:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.job-actions .btn-danger-ghost:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.job-actions .btn-danger-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 按作业状态着色（:has 选择内部由 app.js 生成的状态徽章） */
+.job-item:has(.status-printing)::before,
+.job-item:has(.status-spooling)::before,
+.job-item:has(.status-busy)::before {
+  background: var(--info);
+}
+
+.job-item:has(.status-done)::before,
+.job-item:has(.status-ready)::before {
+  background: var(--success);
+}
+
+.job-item:has(.status-error)::before,
+.job-item:has(.status-offline)::before {
+  background: var(--danger);
+}
+
+.job-item:has(.status-paused)::before {
+  background: var(--warn);
+}
+
+.job-item:has(.status-cancelled)::before,
+.job-item:has(.status-unknown)::before {
+  background: var(--text-muted);
+  opacity: 0.55;
+}
+
+/* 进行中作业：柔和主色底 + 底部流动条纹进度带 */
+.job-item:has(.status-printing),
+.job-item:has(.status-spooling) {
+  background: color-mix(in srgb, var(--info-soft) 45%, var(--surface-2));
+  border-color: var(--info-border);
+}
+
+.job-item:has(.status-printing)::after,
+.job-item:has(.status-spooling)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--info) 0,
+    var(--info) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  background-size: 16.97px 100%;
+  opacity: 0.55;
+  animation: jobs-stripes 0.9s linear infinite;
+}
+
+.job-item:has(.status-done),
+.job-item:has(.status-cancelled),
+.job-item:has(.status-error) {
+  color: var(--text-secondary);
+}
+
+.job-item:has(.status-error) .job-filename {
+  color: var(--text-secondary);
+}
+
+/* ==================== 横幅与内联提示 ==================== */
+
+.inline-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--info-soft);
+  border: 1px solid var(--info-border);
+  color: var(--info);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  margin-bottom: var(--space-3);
+}
+
+/* 读取打印机能力时的加载圆点 */
+#capsLoadingBanner::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  flex-shrink: 0;
+  animation: jobs-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  padding: 6px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+}
+
+/* 高级设置自动调整说明（警告横幅） */
+.adv-adjust-banner {
+  margin-bottom: var(--space-3);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  border-left: 3px solid var(--warn);
+  color: var(--warn);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.adv-adjust-banner-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-1);
+}
+
+.adv-adjust-list {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 2px;
+}
+
+.adv-adjust-note {
+  margin-top: var(--space-1);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  color: var(--warn);
+}
+
+/* ==================== Toast 提示 ==================== */
+
+/* 手机：浮在底部固定打印条上方，不遮挡 */
+.toast-container {
+  position: fixed;
+  left: var(--space-3);
+  right: var(--space-3);
+  top: auto;
+  bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px) + var(--space-3));
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 420px;
+  padding: 11px 14px 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--info);
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: jobs-toast-in var(--duration-normal) var(--ease-out);
+}
+
+.toast > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 类型图标（伪元素，无需改 JS 生成的 DOM） */
+.toast::before {
+  content: "i";
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.toast-info {
+  border-left-color: var(--info);
+}
+
+.toast-info::before {
+  content: "i";
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.toast-success {
+  border-left-color: var(--success);
+}
+
+.toast-success::before {
+  content: "✓";
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.toast-error {
+  border-left-color: var(--danger);
+}
+
+.toast-error::before {
+  content: "!";
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* 桌面：右下角堆叠 */
+@media (min-width: 920px) {
+  .toast-container {
+    left: auto;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    align-items: flex-end;
+  }
+
+  .toast {
+    width: auto;
+    min-width: 280px;
+    max-width: 380px;
+  }
+}
+
+/* ==================== 动画 ==================== */
+
+@keyframes jobs-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes jobs-stripes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 16.97px 0;
+  }
+}
+
+@keyframes jobs-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 尊重系统“减少动态效果”设置 */
+@media (prefers-reduced-motion: reduce) {
+  .polling-dot,
+  .status-busy::before,
+  .status-spooling::before,
+  .status-printing::before,
+  #capsLoadingBanner::before,
+  .job-item:has(.status-printing)::after,
+  .job-item:has(.status-spooling)::after {
+    animation: none;
+  }
+
+  .job-item:has(.status-printing)::after,
+  .job-item:has(.status-spooling)::after {
+    opacity: 0.45;
+  }
+
+  .toast {
+    animation: none;
+  }
+}

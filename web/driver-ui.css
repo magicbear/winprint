@@ -1,0 +1,597 @@
+/* WinPrint Web — 登录/通用模态框、驱动预设面板、远程驱动 <dialog> 外观
+ * 令牌来自 ./theme.css，规范见 ./UI-GUIDE.md 3.11。
+ * DOM 契约（不可改）：app.js / driver-ui.js 依赖的 id、data-action="open|rename|default|remove"、
+ * 以及 JS 动态写入的 figure.driver-window 类名；显隐由 .hidden 类与原生 hidden 属性驱动。
+ * 选择器策略：全部使用 .driver-*/.login-modal 类与结构选择器，不依赖 id，不触碰 #driverPresetPanel 的 display。 */
+
+/* ============================================================
+   1. 登录 / 通用模态框
+   style.css 的 .modal 基座仍负责 position/inset/flex 与 .lightbox-modal 覆写，
+   因此这里一律限定在 .login-modal 内，避免后加载的文件误伤 Lightbox。
+   ============================================================ */
+
+.login-modal {
+  z-index: var(--z-modal);
+  padding: var(--space-4);
+  background: var(--backdrop);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: loginOverlayIn var(--duration-fast) var(--ease-out);
+}
+
+/* 登录框没有 JS 滚动锁，这里用纯 CSS 补齐（不支持 :has() 的浏览器自动忽略） */
+body:has(.login-modal:not(.hidden)) {
+  overflow: hidden;
+}
+
+.login-modal .modal-card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-6);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  animation: loginCardIn var(--duration-slow) var(--ease-spring);
+}
+
+.login-modal .modal-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.login-modal .modal-desc {
+  margin: 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+.login-modal .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+/* 外层已用 gap 控制节奏，取消 .form-group 的默认下边距避免叠加 */
+.login-modal .login-form .form-group {
+  margin-bottom: 0;
+}
+
+.login-modal .field-error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+}
+
+.login-modal .login-form .btn {
+  margin-top: var(--space-1);
+}
+
+@keyframes loginOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   2. 驱动预设面板（嵌在设置卡片内的分组区）
+   ============================================================ */
+
+.driver-presets {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.driver-presets > .form-label {
+  margin-bottom: 0;
+}
+
+.driver-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* 文案在「设为默认 ⇄ 取消默认」之间变化，按钮宽度须随内容弹性伸缩 */
+.driver-actions button {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.driver-actions button[data-action="open"] {
+  flex: 1 1 100%;
+}
+
+/* 无 class="btn" 时的兜底外观（有共享 .btn 时由 style.css 负责） */
+.driver-actions button:not(.btn),
+.driver-text-input button:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.driver-actions button:not(.btn):hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.driver-actions button:not(.btn):disabled,
+.driver-text-input button:not(.btn):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 主操作：主色软底（UI-GUIDE 3.11） */
+/* 选择器带上 button 使特异性 ≥ 上方 :not(.btn) 兜底，否则变体色会被兜底覆盖 */
+.driver-actions button[data-action="open"] {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.driver-actions button[data-action="open"]:hover:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+/* 删除：危险色，仅在悬停/聚焦时着色，避免面板常驻红色 */
+.driver-actions button[data-action="remove"] {
+  color: var(--text-secondary);
+}
+
+.driver-actions button[data-action="remove"]:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+}
+
+/* 面板内联状态行：常态为空（textContent = ""）时完全不占位 */
+.driver-presets [role="status"] {
+  padding-top: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border);
+  overflow-wrap: anywhere;
+}
+
+.driver-presets [role="status"]:empty {
+  display: none;
+}
+
+/* ============================================================
+   3. 远程驱动 <dialog>：顶栏 + 状态条 + 窗口卡片区 + 底部输入栏
+   原生 showModal() 位于 Top Layer，会话内提示一律渲染在对话框内部。
+   ============================================================ */
+
+/* 关键：作者样式的 display 会无条件压过 UA 的 dialog:not([open]){display:none}，
+   因此布局性 display 只能挂在 [open] 上，并显式兜底关闭态，否则关闭后最后一帧画面
+   会以普通块元素留在文档流里（实测曾把文档高度从 912px 顶到 1484px）。 */
+.driver-dialog:not([open]) {
+  display: none !important; /* 与 theme.css 的 [hidden]{display:none!important} 同一手法：让此类回归无法被别处重新引入 */
+}
+
+.driver-dialog {
+  width: min(95vw, 980px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  font-family: inherit;
+  animation: driverDialogIn var(--duration-slow) var(--ease-out);
+}
+
+.driver-dialog[open] {
+  display: flex;
+}
+
+.driver-dialog::backdrop {
+  background: var(--backdrop);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: loginOverlayIn var(--duration-normal) var(--ease-out);
+}
+
+/* 顶栏：标题取自 aria-label，右侧 Esc 提示；纯 CSS，不新增 DOM */
+.driver-dialog::before {
+  content: attr(aria-label);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: var(--space-3) calc(var(--space-10) + var(--space-6)) var(--space-3) var(--space-5);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  /* 左侧会话进行中小圆点（令牌着色的径向渐变，画在 padding 区内不压文字） */
+  background-image: radial-gradient(
+      circle at var(--space-3) 50%,
+      var(--primary-border) 0,
+      var(--primary-border) 5px,
+      transparent 5.5px
+    ),
+    radial-gradient(circle at var(--space-3) 50%, var(--primary) 0, var(--primary) 3px, transparent 3.5px);
+}
+
+.driver-dialog::after {
+  content: "Esc 关闭";
+  position: absolute;
+  top: 0;
+  right: var(--space-4);
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+
+/* 会话状态条（#driverStatus）：空内容时不占位 */
+.driver-dialog > [role="status"] {
+  flex: 0 0 auto;
+  margin: var(--space-4) var(--space-5) 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.driver-dialog > [role="status"]::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-right: var(--space-2);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--warn);
+  background: var(--warn-border);
+  border-radius: var(--radius-full);
+  vertical-align: -2px;
+}
+
+.driver-dialog > [role="status"]:empty {
+  display: none;
+}
+
+/* 窗口卡片区：自身滚动，顶栏/状态条/输入栏保持固定 */
+.driver-windows {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-canvas);
+}
+
+/* 尚无窗口时的柔和占位（文案由状态条负责，这里只给画框） */
+.driver-windows:empty::before {
+  content: "";
+  grid-column: 1 / -1;
+  min-height: 180px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+/* 每扇远端 Windows 窗口一张卡片 */
+.driver-window {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  animation: driverWindowIn var(--duration-normal) var(--ease-out);
+}
+
+.driver-window:hover {
+  border-color: var(--border-strong);
+}
+
+/* 选中态无类名可用：鼠标点选只触发 :focus，键盘导航才触发 :focus-visible。
+   卡片描边跟随 :focus-within 表达「当前接收输入的窗口」，强焦点环仅键盘态出现。 */
+.driver-window:focus-within {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--primary-border);
+}
+
+.driver-window figcaption {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.driver-window figcaption::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+}
+
+.driver-window canvas {
+  display: block;
+  width: auto;
+  max-width: calc(100% - var(--space-6)); /* 留出 2×space-3 外边距，避免溢出卡片 */
+  height: auto;
+  margin: var(--space-3) auto;
+  background: var(--bg-canvas);
+  border-radius: var(--radius-sm);
+  cursor: crosshair;
+  outline-offset: var(--focus-ring-offset);
+}
+
+.driver-window canvas:focus-visible {
+  outline: 2px solid var(--primary);
+  box-shadow: none; /* 覆盖全局 focus-ring，避免与 outline 叠成双环 */
+}
+
+/* driver-ui.js 会写 canvas.hidden = !has_frame 与 canvas.inert = !enabled。
+   这里显式重申 hidden，避免本文件的 display:block 在未来缺少全局兜底时把画面顶回来。 */
+.driver-window canvas[hidden] {
+  display: none !important;
+}
+
+.driver-window canvas[inert] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 「驱动打开了外部程序」的卡片没有 canvas，只有 figcaption + 关闭按钮 */
+.driver-window > .btn {
+  align-self: flex-start;
+  margin: var(--space-3);
+}
+
+.driver-window:not(:has(canvas)) {
+  background: var(--surface);
+  border-style: dashed;
+}
+
+.driver-window:not(:has(canvas)) figcaption {
+  border-bottom: none;
+  background: transparent;
+  white-space: normal;
+}
+
+/* 底部文字输入栏 */
+.driver-text-input {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+}
+
+.driver-text-input input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 11px;
+  font-family: inherit;
+  font-size: 16px; /* 与 .form-control 一致，防 iOS Safari 自动缩放 */
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.driver-text-input input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.driver-text-input input:focus,
+.driver-text-input input:focus-visible {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.driver-text-input input::placeholder {
+  color: var(--text-muted);
+}
+
+/* 发送＝主操作，关闭＝次操作（无 .btn 时的兜底变体着色） */
+.driver-text-input button:not(.btn):first-of-type {
+  color: var(--primary-text);
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-primary);
+}
+
+.driver-text-input button:not(.btn):first-of-type:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.driver-text-input button:not(.btn):last-of-type:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+}
+
+@keyframes driverDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes driverWindowIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   4. 响应式与动效偏好
+   ============================================================ */
+
+/* 手机：远程会话改为整屏画布，最大化远端可读性 */
+@media (max-width: 600px) {
+  .driver-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+
+  /* 顶栏保持 space-5 左内距，否则小圆点会压住标题；右侧无实体键盘，隐藏 Esc 提示 */
+  .driver-dialog::before {
+    padding-right: var(--space-5);
+  }
+
+  .driver-dialog::after {
+    content: none;
+  }
+
+  .driver-dialog > [role="status"] {
+    margin: var(--space-3) var(--space-4) 0;
+  }
+
+  .driver-windows {
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+
+  /* 手机屏宽有限：远端画面铺满卡片再缩放，保证可读性 */
+  .driver-window canvas {
+    width: 100%;
+  }
+
+  .driver-text-input {
+    padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 输入框独占一行，两个按钮均分第二行 */
+  .driver-text-input input {
+    flex: 1 1 100%;
+  }
+
+  .driver-text-input button {
+    flex: 1 1 0;
+  }
+
+  .login-modal .modal-card {
+    padding: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-modal,
+  .login-modal .modal-card,
+  .driver-dialog,
+  .driver-dialog::backdrop,
+  .driver-window {
+    animation: none !important;
+  }
+
+  .login-modal .modal-card,
+  .driver-window {
+    transition: none !important;
+  }
+}

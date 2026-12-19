@@ -1,0 +1,78 @@
+{
+  "id": "medicine-lw-18x50",
+  "category": "药品",
+  "description": "药品色带标签：药名、开封日期、有效期三行，防水耐磨贴在药盒或分装药瓶侧面（耗材：LW-1000P 18mm 色带）",
+  "recommended_printers": ["EPSON LW-1000P(Network)"],
+  "sample_variables": {
+    "name": "小儿布洛芬混悬液",
+    "opened": "2026-11-20",
+    "expiry": "2027-05"
+  },
+  "label": {
+    "version": 1,
+    "name": "药品色带标签 18×50",
+    "width_mm": 50,
+    "height_mm": 18,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 2,
+        "y_mm": 1.5,
+        "w_mm": 46,
+        "h_mm": 5.8,
+        "rotate": 0,
+        "text": "{{name}}",
+        "font_size_pt": 11,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "opened",
+        "type": "text",
+        "x_mm": 2,
+        "y_mm": 7.7,
+        "w_mm": 46,
+        "h_mm": 4.2,
+        "rotate": 0,
+        "text": "开封 {{opened}}",
+        "font_size_pt": 8,
+        "bold": false,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "expiry",
+        "type": "text",
+        "x_mm": 2,
+        "y_mm": 12.2,
+        "w_mm": 46,
+        "h_mm": 4.2,
+        "rotate": 0,
+        "text": "效期 {{expiry}}",
+        "font_size_pt": 8,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

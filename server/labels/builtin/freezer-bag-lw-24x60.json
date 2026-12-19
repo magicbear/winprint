@@ -1,0 +1,83 @@
+{
+  "id": "freezer-bag-lw-24x60",
+  "category": "冰箱",
+  "description": "冷冻分装标签：品名、份量与冷冻日期，24 mm 色带贴在冷冻袋上（耗材：LW-1000P 24 mm 色带）",
+  "recommended_printers": [
+    "EPSON LW-1000P(Network)"
+  ],
+  "sample_variables": {
+    "name": "手打牛肉丸",
+    "portion": "约 500 g / 2 人份",
+    "frozen": "2026-12-19"
+  },
+  "label": {
+    "version": 1,
+    "name": "冷冻分装 24×60",
+    "width_mm": 60,
+    "height_mm": 24,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 56,
+        "h_mm": 20,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 53,
+        "h_mm": 5.5,
+        "text": "{{name}}",
+        "font_size_pt": 10,
+        "bold": true,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 9,
+        "x2_mm": 56.5,
+        "y2_mm": 9,
+        "stroke_mm": 0.2,
+        "stroke": "#000000"
+      },
+      {
+        "id": "portion",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 9.5,
+        "w_mm": 53,
+        "h_mm": 5,
+        "text": "份量：{{portion}}",
+        "font_size_pt": 7.5,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "frozen",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 15,
+        "w_mm": 53,
+        "h_mm": 5,
+        "text": "冷冻日期：{{frozen}}",
+        "font_size_pt": 8,
+        "bold": true,
+        "font": "mono",
+        "valign": "middle"
+      }
+    ]
+  }
+}

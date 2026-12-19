@@ -1,0 +1,211 @@
+{
+  "id": "food-label-100x100",
+  "category": "食品",
+  "description": "自制食品标签完整版：品名大字、配料、净含量、生产日期、保质期、储存条件与制作人，远看也清楚（耗材：DL-750W 100×100 标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "name": "自制草莓果酱",
+    "ingredients": "草莓、白砂糖、柠檬汁",
+    "net_weight": "280 g",
+    "made": "2026-12-19",
+    "shelf_life": "冷藏 30 天",
+    "storage": "开封后冷藏，用干净勺子取用",
+    "maker": "妈妈"
+  },
+  "label": {
+    "version": 1,
+    "name": "自制食品 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 4,
+        "y_mm": 4,
+        "w_mm": 92,
+        "h_mm": 92,
+        "stroke_mm": 0.5,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 6,
+        "w_mm": 88,
+        "h_mm": 18,
+        "text": "{{name}}",
+        "font_size_pt": 30,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 25,
+        "x2_mm": 94,
+        "y2_mm": 25,
+        "stroke_mm": 0.5,
+        "stroke": "#000000"
+      },
+      {
+        "id": "net",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 26.5,
+        "w_mm": 88,
+        "h_mm": 9,
+        "text": "净含量 {{net_weight}}",
+        "font_size_pt": 15,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "ingredients_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 37,
+        "w_mm": 20,
+        "h_mm": 8,
+        "text": "配料",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "top"
+      },
+      {
+        "id": "ingredients",
+        "type": "text",
+        "x_mm": 26,
+        "y_mm": 37,
+        "w_mm": 68,
+        "h_mm": 14,
+        "text": "{{ingredients}}",
+        "font_size_pt": 12.5,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line1",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 52.5,
+        "x2_mm": 94,
+        "y2_mm": 52.5,
+        "stroke_mm": 0.3,
+        "stroke": "#000000"
+      },
+      {
+        "id": "made_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 54.5,
+        "w_mm": 20,
+        "h_mm": 8.5,
+        "text": "生产日期",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "made",
+        "type": "text",
+        "x_mm": 26,
+        "y_mm": 54.5,
+        "w_mm": 68,
+        "h_mm": 8.5,
+        "text": "{{made}}",
+        "font_size_pt": 14,
+        "bold": true,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "shelf_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 64,
+        "w_mm": 20,
+        "h_mm": 8.5,
+        "text": "保质期",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "shelf_life",
+        "type": "text",
+        "x_mm": 26,
+        "y_mm": 64,
+        "w_mm": 68,
+        "h_mm": 8.5,
+        "text": "{{shelf_life}}",
+        "font_size_pt": 14,
+        "bold": true,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line2",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 74.5,
+        "x2_mm": 94,
+        "y2_mm": 74.5,
+        "stroke_mm": 0.3,
+        "stroke": "#000000"
+      },
+      {
+        "id": "storage_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 76.5,
+        "w_mm": 20,
+        "h_mm": 9,
+        "text": "储存条件",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "top"
+      },
+      {
+        "id": "storage",
+        "type": "text",
+        "x_mm": 26,
+        "y_mm": 76.5,
+        "w_mm": 68,
+        "h_mm": 10,
+        "text": "{{storage}}",
+        "font_size_pt": 11.5,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "maker",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 87,
+        "w_mm": 87,
+        "h_mm": 6.5,
+        "text": "制作人：{{maker}}",
+        "font_size_pt": 11,
+        "align": "right",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

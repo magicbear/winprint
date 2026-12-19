@@ -1,0 +1,132 @@
+{
+  "id": "fridge-food-50x40",
+  "category": "冰箱",
+  "description": "冰箱食品标签：品名、放入日期、建议食用前与备注，贴保鲜盒或包装上备忘（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "name": "红烧排骨",
+    "stored": "2026-12-19",
+    "best_before": "2026-12-22",
+    "note": "微波加热 2 分钟"
+  },
+  "label": {
+    "version": 1,
+    "name": "冰箱食品 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 43,
+        "h_mm": 7,
+        "text": "{{name}}",
+        "font_size_pt": 11,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 10.5,
+        "x2_mm": 46.5,
+        "y2_mm": 10.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "stored_label",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 11,
+        "w_mm": 14,
+        "h_mm": 5,
+        "text": "放入日期",
+        "font_size_pt": 7.5,
+        "valign": "middle"
+      },
+      {
+        "id": "stored",
+        "type": "text",
+        "x_mm": 17.5,
+        "y_mm": 11,
+        "w_mm": 29,
+        "h_mm": 5,
+        "text": "{{stored}}",
+        "font_size_pt": 8,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "best_label",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 16.5,
+        "w_mm": 14,
+        "h_mm": 5,
+        "text": "建议食用前",
+        "font_size_pt": 7.5,
+        "valign": "middle"
+      },
+      {
+        "id": "best_before",
+        "type": "text",
+        "x_mm": 17.5,
+        "y_mm": 16.5,
+        "w_mm": 29,
+        "h_mm": 5,
+        "text": "{{best_before}}",
+        "font_size_pt": 8,
+        "bold": true,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 22,
+        "x2_mm": 46.5,
+        "y2_mm": 22,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "note",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 22.5,
+        "w_mm": 43,
+        "h_mm": 14,
+        "text": "备注：{{note}}",
+        "font_size_pt": 8,
+        "color": "#333333",
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

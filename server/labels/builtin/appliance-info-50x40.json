@@ -1,0 +1,123 @@
+{
+  "id": "appliance-info-50x40",
+  "category": "家电",
+  "description": "家电信息标签：品牌型号、购买日期、保修到期、售后电话与说明书/保修二维码（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "brand": "美的",
+    "model": "MB-FB40 电饭煲",
+    "bought": "2026-03-08",
+    "warranty": "2028-03-07",
+    "service": "400-889-9315",
+    "manual_url": "https://example.com/manual/MB-FB40"
+  },
+  "label": {
+    "version": 1,
+    "name": "家电信息 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "brand_model",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 31,
+        "h_mm": 6,
+        "text": "{{brand}} {{model}}",
+        "font_size_pt": 9,
+        "bold": true,
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "qr",
+        "type": "qrcode",
+        "x_mm": 35,
+        "y_mm": 3.5,
+        "w_mm": 11,
+        "h_mm": 11,
+        "data": "{{manual_url}}",
+        "ecc": "M"
+      },
+      {
+        "id": "bought",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 9.5,
+        "w_mm": 31,
+        "h_mm": 4.5,
+        "text": "购买：{{bought}}",
+        "font_size_pt": 7.5,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "warranty",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 14.5,
+        "w_mm": 31,
+        "h_mm": 4.5,
+        "text": "保修至：{{warranty}}",
+        "font_size_pt": 8,
+        "bold": true,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "service",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 19.5,
+        "w_mm": 31,
+        "h_mm": 4.5,
+        "text": "售后：{{service}}",
+        "font_size_pt": 8.5,
+        "bold": true,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 25.5,
+        "x2_mm": 46.5,
+        "y2_mm": 25.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "hint",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 26,
+        "w_mm": 43,
+        "h_mm": 10,
+        "text": "扫码看说明书 / 保修凭证收好",
+        "font_size_pt": 9,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "clothes-box-50x40",
+  "category": "衣物",
+  "description": "衣物换季收纳标签：季节、成员、尺码与内容，换季收纳袋/箱专用（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "season": "冬季",
+    "member": "爸爸",
+    "size": "L / 170",
+    "items": "羽绒服、厚毛衣、围巾手套"
+  },
+  "label": {
+    "version": 1,
+    "name": "衣物换季收纳 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "season_member",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 43,
+        "h_mm": 7,
+        "text": "{{season}} · {{member}}",
+        "font_size_pt": 12,
+        "bold": true,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "size",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 10.5,
+        "w_mm": 43,
+        "h_mm": 5,
+        "text": "尺码：{{size}}",
+        "font_size_pt": 8.5,
+        "bold": true,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 16,
+        "x2_mm": 46.5,
+        "y2_mm": 16,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "items_label",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 16.5,
+        "w_mm": 43,
+        "h_mm": 4.5,
+        "text": "内容",
+        "font_size_pt": 7.5,
+        "color": "#333333",
+        "valign": "middle"
+      },
+      {
+        "id": "items",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 21,
+        "w_mm": 43,
+        "h_mm": 15,
+        "text": "{{items}}",
+        "font_size_pt": 9,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

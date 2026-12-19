@@ -1,0 +1,61 @@
+{
+  "id": "drawer-lw-18x60",
+  "category": "收纳",
+  "description": "抽屉 / 收纳格标签：物品名称与所在位置，18 mm 色带（耗材：LW-1000P 18 mm 色带）",
+  "recommended_printers": [
+    "EPSON LW-1000P(Network)"
+  ],
+  "sample_variables": {
+    "name": "五金工具",
+    "location": "工具箱第 2 格"
+  },
+  "label": {
+    "version": 1,
+    "name": "抽屉收纳格 18×60",
+    "width_mm": 60,
+    "height_mm": 18,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 1.5,
+        "w_mm": 56,
+        "h_mm": 15,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 2.5,
+        "w_mm": 53,
+        "h_mm": 7.5,
+        "text": "{{name}}",
+        "font_size_pt": 12,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "location",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 10,
+        "w_mm": 53,
+        "h_mm": 5,
+        "text": "{{location}}",
+        "font_size_pt": 7.5,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

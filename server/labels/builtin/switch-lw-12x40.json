@@ -1,0 +1,38 @@
+{
+  "id": "switch-lw-12x40",
+  "category": "家电",
+  "description": "开关/插座/电闸标签：位置用途大字一行，贴在开关面板下方或配电箱回路旁（耗材：LW-1000P 12mm 色带）",
+  "recommended_printers": ["EPSON LW-1000P(Network)"],
+  "sample_variables": {
+    "purpose": "客厅主灯"
+  },
+  "label": {
+    "version": 1,
+    "name": "开关标签 12×40",
+    "width_mm": 40,
+    "height_mm": 12,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "purpose",
+        "type": "text",
+        "x_mm": 2,
+        "y_mm": 1,
+        "w_mm": 36,
+        "h_mm": 10,
+        "rotate": 0,
+        "text": "{{purpose}}",
+        "font_size_pt": 21,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

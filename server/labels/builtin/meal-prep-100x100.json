@@ -1,0 +1,179 @@
+{
+  "id": "meal-prep-100x100",
+  "category": "食品",
+  "description": "备餐 / 便当标签：菜名、日期、加热方式与时间、热量与蛋白质，早上看一眼就知道怎么热（耗材：DL-750W 100×100 标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "dish": "鸡胸肉糙米饭",
+    "date": "2026-12-19",
+    "heat": "微波高火 2 分 30 秒",
+    "calories": "480 kcal",
+    "protein": "42 g"
+  },
+  "label": {
+    "version": 1,
+    "name": "备餐便当 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 4,
+        "y_mm": 4,
+        "w_mm": 92,
+        "h_mm": 92,
+        "stroke_mm": 0.5,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "dish",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 6,
+        "w_mm": 88,
+        "h_mm": 22,
+        "text": "{{dish}}",
+        "font_size_pt": 28,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "date",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 29,
+        "w_mm": 88,
+        "h_mm": 9,
+        "text": "{{date}}",
+        "font_size_pt": 15,
+        "bold": true,
+        "font": "mono",
+        "align": "center",
+        "valign": "middle"
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 39,
+        "x2_mm": 94,
+        "y2_mm": 39,
+        "stroke_mm": 0.5,
+        "stroke": "#000000"
+      },
+      {
+        "id": "heat_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 41,
+        "w_mm": 88,
+        "h_mm": 7,
+        "text": "加热方式",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "heat_box",
+        "type": "rect",
+        "x_mm": 6,
+        "y_mm": 49,
+        "w_mm": 88,
+        "h_mm": 20,
+        "stroke_mm": 0.6,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "heat",
+        "type": "text",
+        "x_mm": 7,
+        "y_mm": 50,
+        "w_mm": 86,
+        "h_mm": 18,
+        "text": "{{heat}}",
+        "font_size_pt": 20,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 72,
+        "x2_mm": 94,
+        "y2_mm": 72,
+        "stroke_mm": 0.3,
+        "stroke": "#000000"
+      },
+      {
+        "id": "cal_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 74,
+        "w_mm": 30,
+        "h_mm": 10,
+        "text": "热量",
+        "font_size_pt": 12,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "calories",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 83,
+        "w_mm": 42,
+        "h_mm": 14,
+        "text": "{{calories}}",
+        "font_size_pt": 20,
+        "bold": true,
+        "font": "mono",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "pro_label",
+        "type": "text",
+        "x_mm": 52,
+        "y_mm": 74,
+        "w_mm": 42,
+        "h_mm": 10,
+        "text": "蛋白质",
+        "font_size_pt": 12,
+        "bold": true,
+        "valign": "middle",
+        "align": "right"
+      },
+      {
+        "id": "protein",
+        "type": "text",
+        "x_mm": 48,
+        "y_mm": 83,
+        "w_mm": 46,
+        "h_mm": 14,
+        "text": "{{protein}}",
+        "font_size_pt": 20,
+        "bold": true,
+        "font": "mono",
+        "align": "right",
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

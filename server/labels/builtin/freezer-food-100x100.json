@@ -1,0 +1,175 @@
+{
+  "id": "freezer-food-100x100",
+  "category": "冰箱",
+  "description": "冷冻食材标签：品名大字、份量、冷冻日期、最佳食用前（大字粗体）与解冻方式（耗材：DL-750W 100×100 标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "name": "手工猪肉饺子",
+    "portion": "30 个 / 约 600 g",
+    "frozen": "2026-12-19",
+    "best_before": "2027-03-19",
+    "thaw": "冷藏室解冻 6 小时，勿反复冷冻"
+  },
+  "label": {
+    "version": 1,
+    "name": "冷冻食材 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 4,
+        "y_mm": 4,
+        "w_mm": 92,
+        "h_mm": 92,
+        "stroke_mm": 0.5,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 6,
+        "w_mm": 88,
+        "h_mm": 20,
+        "text": "{{name}}",
+        "font_size_pt": 32,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "portion",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 27,
+        "w_mm": 88,
+        "h_mm": 9,
+        "text": "{{portion}}",
+        "font_size_pt": 15,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 37.5,
+        "x2_mm": 94,
+        "y2_mm": 37.5,
+        "stroke_mm": 0.5,
+        "stroke": "#000000"
+      },
+      {
+        "id": "frozen_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 39,
+        "w_mm": 28,
+        "h_mm": 8.5,
+        "text": "冷冻日期",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "frozen",
+        "type": "text",
+        "x_mm": 34,
+        "y_mm": 39,
+        "w_mm": 60,
+        "h_mm": 8.5,
+        "text": "{{frozen}}",
+        "font_size_pt": 14,
+        "bold": true,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "best_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 49,
+        "w_mm": 88,
+        "h_mm": 8,
+        "text": "最佳食用前",
+        "font_size_pt": 12,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "best_box",
+        "type": "rect",
+        "x_mm": 6,
+        "y_mm": 57.5,
+        "w_mm": 88,
+        "h_mm": 20,
+        "stroke_mm": 0.8,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "best_before",
+        "type": "text",
+        "x_mm": 7,
+        "y_mm": 58.5,
+        "w_mm": 86,
+        "h_mm": 18,
+        "text": "{{best_before}}",
+        "font_size_pt": 28,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "font": "mono",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 80,
+        "x2_mm": 94,
+        "y2_mm": 80,
+        "stroke_mm": 0.3,
+        "stroke": "#000000"
+      },
+      {
+        "id": "thaw_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 82,
+        "w_mm": 18,
+        "h_mm": 12,
+        "text": "解冻",
+        "font_size_pt": 11.5,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "thaw",
+        "type": "text",
+        "x_mm": 24,
+        "y_mm": 82,
+        "w_mm": 70,
+        "h_mm": 12,
+        "text": "{{thaw}}",
+        "font_size_pt": 12,
+        "wrap": true,
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

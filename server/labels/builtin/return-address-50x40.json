@@ -1,0 +1,107 @@
+{
+  "id": "return-address-50x40",
+  "category": "通用",
+  "description": "家庭寄件 / 退货地址标签：寄件人、电话与地址，退货包裹或快递单附页（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "sender": "李明",
+    "phone": "138 0000 1234",
+    "address": "上海市徐汇区漕溪北路 88 号 3 号楼 601 室"
+  },
+  "label": {
+    "version": 1,
+    "name": "家庭寄件地址 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 43,
+        "h_mm": 5,
+        "text": "寄件人",
+        "font_size_pt": 8,
+        "color": "#333333",
+        "valign": "middle"
+      },
+      {
+        "id": "sender",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 8,
+        "w_mm": 26,
+        "h_mm": 8,
+        "text": "{{sender}}",
+        "font_size_pt": 12,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "phone",
+        "type": "text",
+        "x_mm": 29,
+        "y_mm": 8,
+        "w_mm": 17.5,
+        "h_mm": 8,
+        "text": "{{phone}}",
+        "font_size_pt": 9,
+        "align": "right",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 16.5,
+        "x2_mm": 46.5,
+        "y2_mm": 16.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "address_label",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 17,
+        "w_mm": 43,
+        "h_mm": 4.5,
+        "text": "地址",
+        "font_size_pt": 7.5,
+        "color": "#333333",
+        "valign": "middle"
+      },
+      {
+        "id": "address",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 21.5,
+        "w_mm": 43,
+        "h_mm": 15,
+        "text": "{{address}}",
+        "font_size_pt": 9.5,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

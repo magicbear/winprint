@@ -1,0 +1,41 @@
+{
+  "id": "warehouse-location-100x50",
+  "category": "仓储",
+  "description": "库位标签：库区-货架-层-位超大字、库位码 Code128 与方向提示，适合 100×50 热敏纸。",
+  "recommended_printers": ["Deli DL-720C"],
+  "sample_variables": {
+    "zone": "A",
+    "rack": "03",
+    "level": "02",
+    "slot": "15",
+    "location_code": "A-03-02-15",
+    "direction": "左转 · 第 3 排 · 朝向通道 2"
+  },
+  "label": {
+    "version": 1,
+    "name": "库位标签 100×50",
+    "width_mm": 100,
+    "height_mm": 50,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      { "id": "frame", "type": "rect", "x_mm": 3, "y_mm": 3, "w_mm": 94, "h_mm": 44,
+        "stroke_mm": 0.8, "stroke": "#000000", "fill": null, "radius_mm": 1 },
+      { "id": "head", "type": "text", "x_mm": 5, "y_mm": 4, "w_mm": 40, "h_mm": 4.5,
+        "text": "库位编号", "font_size_pt": 7, "valign": "middle" },
+      { "id": "direction", "type": "text", "x_mm": 44, "y_mm": 4, "w_mm": 51, "h_mm": 4.5,
+        "text": "→ {{direction}}", "font_size_pt": 7, "align": "right", "valign": "middle",
+        "shrink_to_fit": true },
+      { "id": "location", "type": "text", "x_mm": 5, "y_mm": 8.5, "w_mm": 90, "h_mm": 14,
+        "text": "{{zone}}-{{rack}}-{{level}}-{{slot}}", "font_size_pt": 40, "bold": true,
+        "font": "mono", "align": "center", "valign": "middle", "shrink_to_fit": true },
+      { "id": "divider", "type": "line", "x_mm": 3, "y_mm": 24, "x2_mm": 97, "y2_mm": 24,
+        "stroke_mm": 0.4, "stroke": "#000000" },
+      { "id": "parts", "type": "text", "x_mm": 5, "y_mm": 25, "w_mm": 90, "h_mm": 5,
+        "text": "库区 {{zone}} / 货架 {{rack}} / 层 {{level}} / 位 {{slot}}", "font_size_pt": 7.5,
+        "valign": "middle", "shrink_to_fit": true },
+      { "id": "location_bar", "type": "barcode", "x_mm": 22, "y_mm": 31, "w_mm": 56, "h_mm": 14,
+        "symbology": "code128", "data": "{{location_code}}", "show_text": true }
+    ]
+  }
+}

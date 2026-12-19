@@ -1,0 +1,161 @@
+{
+  "id": "baby-food-100x100",
+  "category": "食品",
+  "description": "宝宝辅食标签：月龄、食材、过敏原提示（醒目框）、制作时间与 24 小时内食用提醒（耗材：DL-750W 100×100 标签纸）",
+  "recommended_printers": [
+    "Deli DL-750W"
+  ],
+  "sample_variables": {
+    "month": "8 月龄",
+    "ingredients": "南瓜、高铁米粉、蛋黄 1/4",
+    "allergens": "含蛋类、小麦",
+    "made": "2026-12-19 11:30"
+  },
+  "label": {
+    "version": 1,
+    "name": "宝宝辅食 100×100",
+    "width_mm": 100,
+    "height_mm": 100,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 4,
+        "y_mm": 4,
+        "w_mm": 92,
+        "h_mm": 92,
+        "stroke_mm": 0.5,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 6,
+        "w_mm": 88,
+        "h_mm": 9,
+        "text": "宝宝辅食 · {{month}}",
+        "font_size_pt": 18,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 6,
+        "y_mm": 16.5,
+        "x2_mm": 94,
+        "y2_mm": 16.5,
+        "stroke_mm": 0.5,
+        "stroke": "#000000"
+      },
+      {
+        "id": "ing_label",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 18,
+        "w_mm": 88,
+        "h_mm": 7,
+        "text": "食材",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle"
+      },
+      {
+        "id": "ingredients",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 25,
+        "w_mm": 88,
+        "h_mm": 16,
+        "text": "{{ingredients}}",
+        "font_size_pt": 16,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "allergen_box",
+        "type": "rect",
+        "x_mm": 6,
+        "y_mm": 43,
+        "w_mm": 88,
+        "h_mm": 19,
+        "stroke_mm": 1.2,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "allergen_label",
+        "type": "text",
+        "x_mm": 7,
+        "y_mm": 44,
+        "w_mm": 86,
+        "h_mm": 6,
+        "text": "过敏原提示",
+        "font_size_pt": 10,
+        "bold": true,
+        "align": "center",
+        "valign": "middle"
+      },
+      {
+        "id": "allergens",
+        "type": "text",
+        "x_mm": 7,
+        "y_mm": 50,
+        "w_mm": 86,
+        "h_mm": 11,
+        "text": "{{allergens}}",
+        "font_size_pt": 18,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "made",
+        "type": "text",
+        "x_mm": 6,
+        "y_mm": 64.5,
+        "w_mm": 88,
+        "h_mm": 8,
+        "text": "制作时间：{{made}}",
+        "font_size_pt": 12,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "hint_box",
+        "type": "rect",
+        "x_mm": 6,
+        "y_mm": 75,
+        "w_mm": 88,
+        "h_mm": 17,
+        "stroke_mm": 0.7,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 2
+      },
+      {
+        "id": "hint",
+        "type": "text",
+        "x_mm": 7,
+        "y_mm": 76,
+        "w_mm": 86,
+        "h_mm": 15,
+        "text": "请在 24 小时内食用",
+        "font_size_pt": 20,
+        "bold": true,
+        "align": "center",
+        "valign": "middle"
+      }
+    ]
+  }
+}

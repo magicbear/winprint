@@ -1,0 +1,299 @@
+/* Print preview */
+.preview-card {
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.preview-header {
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.preview-title-group,
+.preview-toolbar {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.preview-toolbar .checkbox-chip {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.preview-toolbar .segmented {
+  padding: var(--space-1);
+  gap: var(--space-1);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.preview-toolbar .seg-btn {
+  min-height: 28px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+}
+
+.preview-toolbar .seg-btn.active {
+  color: var(--primary);
+  background: var(--surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.preview-toolbar :is(button, input):focus-visible,
+.preview-pager .btn:focus-visible,
+.lightbox-modal button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.preview-pager {
+  gap: var(--space-2);
+  padding: var(--space-1);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.preview-pager .btn {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+}
+
+.pager-indicator {
+  min-width: 88px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-viewport {
+  min-height: 320px;
+  max-height: 70vh;
+  padding: var(--space-5);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--bg-canvas-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.preview-state {
+  width: min(100%, 380px);
+  padding: var(--space-8) var(--space-5);
+  gap: var(--space-2);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.preview-state .icon-xl {
+  width: 64px;
+  height: 64px;
+  padding: var(--space-3);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-lg);
+}
+
+.preview-state-title {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
+.preview-state-sub {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.preview-error-msg {
+  margin: 0 0 var(--space-2);
+  color: var(--danger);
+  font-size: var(--text-base);
+}
+
+.preview-pages,
+.preview-pages.multi-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.preview-page-card,
+.preview-pages.multi-grid .preview-page-card {
+  width: 100%;
+  max-width: 480px;
+  gap: var(--space-2);
+}
+
+.preview-sheet {
+  background: #ffffff;
+  border-radius: var(--radius-xs);
+  outline: 1px solid var(--border-subtle);
+  box-shadow: var(--sheet-shadow);
+}
+
+.preview-sheet:hover {
+  box-shadow: var(--sheet-shadow-hover);
+}
+
+.printable-box {
+  border: 1px dashed var(--printable-stroke);
+  border-radius: 0;
+}
+
+.preview-sheet:hover .printable-box {
+  background: transparent;
+}
+
+.preview-page-caption {
+  padding: var(--space-1) var(--space-3);
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-xs);
+}
+
+.preview-loading {
+  gap: var(--space-3);
+  color: var(--text);
+  background: var(--surface-glass);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.preview-loading .spinner {
+  border-color: var(--border-strong);
+  border-top-color: var(--primary);
+  animation-duration: 0.9s;
+}
+
+.preview-legend {
+  gap: var(--space-1);
+  color: var(--text-muted);
+  line-height: var(--leading-normal);
+}
+
+/* Enlarged preview */
+.lightbox-modal {
+  z-index: var(--z-modal);
+  background: var(--backdrop-strong);
+}
+
+.lightbox-topbar {
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  color: #ffffff;
+  background: var(--backdrop-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.lightbox-controls {
+  gap: var(--space-1);
+}
+
+.lightbox-controls .btn-dark,
+.lightbox-nav {
+  color: #ffffff;
+  background: color-mix(in srgb, var(--primary-text) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary-text) 24%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.lightbox-controls .btn-dark:hover:not(:disabled),
+.lightbox-nav:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary-text) 24%, transparent);
+}
+
+.lightbox-nav {
+  background: var(--backdrop-strong);
+}
+
+.lightbox-nav:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--backdrop-strong) 75%, var(--primary));
+}
+
+.lightbox-stage {
+  padding: var(--space-6) var(--space-10);
+  overscroll-behavior: contain;
+}
+
+.lightbox-sheet-wrap {
+  flex: none;
+}
+
+.lightbox-sheet {
+  background: #ffffff;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--sheet-shadow);
+}
+
+.lightbox-nav {
+  width: 40px;
+  height: 56px;
+  font-size: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.lightbox-nav:disabled {
+  opacity: 0.35;
+}
+
+.lightbox-prev {
+  left: var(--space-2);
+}
+
+.lightbox-next {
+  right: var(--space-2);
+}
+
+@media (min-width: 960px) {
+  .preview-viewport {
+    max-height: none;
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .preview-viewport {
+    padding: var(--space-3);
+  }
+
+  .lightbox-topbar {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .lightbox-title {
+    font-size: var(--text-xs);
+  }
+
+  .lightbox-stage {
+    padding: var(--space-5) var(--space-8);
+  }
+
+  .lightbox-nav {
+    width: 36px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-loading .spinner {
+    animation: none;
+  }
+}

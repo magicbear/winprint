@@ -1,0 +1,38 @@
+{
+  "id": "spice-jar-lw-12x40",
+  "category": "厨房",
+  "description": "调料罐色带标签：调料名大字一行，防水防油耐刮，环绕贴在调料罐或分装瓶（耗材：LW-1000P 12mm 色带）",
+  "recommended_printers": ["EPSON LW-1000P(Network)"],
+  "sample_variables": {
+    "name": "十三香"
+  },
+  "label": {
+    "version": 1,
+    "name": "调料罐色带标签 12×40",
+    "width_mm": 40,
+    "height_mm": 12,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 2,
+        "y_mm": 1,
+        "w_mm": 36,
+        "h_mm": 10,
+        "rotate": 0,
+        "text": "{{name}}",
+        "font_size_pt": 22,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

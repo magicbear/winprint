@@ -1,0 +1,127 @@
+{
+  "id": "file-spine-lw-24x150",
+  "category": "文件",
+  "description": "档案盒脊标（横贴）：年份、类别与档案名，24 mm 色带贴在档案盒侧面（耗材：LW-1000P 24 mm 色带）",
+  "recommended_printers": [
+    "EPSON LW-1000P(Network)"
+  ],
+  "sample_variables": {
+    "year": "2026",
+    "category": "房产",
+    "archive_name": "购房合同与贷款资料",
+    "location": "书房 A 柜"
+  },
+  "label": {
+    "version": 1,
+    "name": "档案盒脊标 24×150",
+    "width_mm": 150,
+    "height_mm": 24,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 146,
+        "h_mm": 20,
+        "stroke_mm": 0.35,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "year_bg",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 26,
+        "h_mm": 20,
+        "stroke_mm": 0,
+        "fill": "#000000",
+        "radius_mm": 1
+      },
+      {
+        "id": "year",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 23,
+        "h_mm": 18,
+        "text": "{{year}}",
+        "font_size_pt": 18,
+        "bold": true,
+        "color": "#ffffff",
+        "font": "mono",
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "category",
+        "type": "text",
+        "x_mm": 30,
+        "y_mm": 3,
+        "w_mm": 21,
+        "h_mm": 18,
+        "text": "{{category}}",
+        "font_size_pt": 16,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "rule_left",
+        "type": "line",
+        "x_mm": 52.5,
+        "y_mm": 4,
+        "x2_mm": 52.5,
+        "y2_mm": 20,
+        "stroke_mm": 0.3,
+        "stroke": "#000000"
+      },
+      {
+        "id": "archive_name",
+        "type": "text",
+        "x_mm": 55,
+        "y_mm": 3,
+        "w_mm": 66,
+        "h_mm": 18,
+        "text": "{{archive_name}}",
+        "font_size_pt": 17,
+        "bold": true,
+        "wrap": false,
+        "align": "center",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "rule_right",
+        "type": "line",
+        "x_mm": 123,
+        "y_mm": 4,
+        "x2_mm": 123,
+        "y2_mm": 20,
+        "stroke_mm": 0.3,
+        "stroke": "#000000"
+      },
+      {
+        "id": "location",
+        "type": "text",
+        "x_mm": 125,
+        "y_mm": 3,
+        "w_mm": 21,
+        "h_mm": 18,
+        "text": "{{location}}",
+        "font_size_pt": 12,
+        "bold": true,
+        "align": "center",
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

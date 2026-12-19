@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<psf:PrintTicket version="1" xmlns:psf="http://schemas.microsoft.com/windows/2003/08/printing/printschemaframework" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:psk="http://schemas.microsoft.com/windows/2003/08/printing/printschemakeywords" xmlns:seagull.driver.unique="http://schemas.seagullscientific.com/windows/printdrivers/generic/unique" xmlns:seagull.driver.base="http://schemas.seagullscientific.com/print/seagull/driver/base" xmlns:seagull.driver.common="http://schemas.seagullscientific.com/print/seagull/driver/common" xmlns:seagull.driver.printer.tsc="http://schemas.seagullscientific.com/print/seagull/driver/printer/tsc">
+  <psf:Feature name="psk:PageMediaSize">
+    <psf:Option name="seagull.driver.base:StockUSER">
+      <psf:ScoredProperty name="psk:MediaSizeWidth">
+        <psf:Value xsi:type="xsd:integer">101560</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="psk:MediaSizeHeight">
+        <psf:Value xsi:type="xsd:integer">101600</psf:Value>
+      </psf:ScoredProperty>
+      <psf:Property name="seagull.driver.base:StockName">
+        <psf:Value xsi:type="xsd:string">USER</psf:Value>
+      </psf:Property>
+      <psf:Property name="seagull.driver.base:XResolution">
+        <psf:Value xsi:type="xsd:integer">0</psf:Value>
+      </psf:Property>
+      <psf:Property name="seagull.driver.base:YResolution">
+        <psf:Value xsi:type="xsd:integer">0</psf:Value>
+      </psf:Property>
+      <psf:ScoredProperty name="seagull.driver.base:StockID">
+        <psf:Value xsi:type="xsd:integer">256</psf:Value>
+      </psf:ScoredProperty>
+    </psf:Option>
+  </psf:Feature>
+  <psf:Feature name="psk:PageOrientation">
+    <psf:Option name="psk:纵向" />
+  </psf:Feature>
+  <psf:Feature name="psk:PageResolution">
+    <psf:Option name="seagull.driver.base:203x203">
+      <psf:ScoredProperty name="psk:ResolutionX">
+        <psf:Value xsi:type="xsd:integer">203</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="psk:ResolutionY">
+        <psf:Value xsi:type="xsd:integer">203</psf:Value>
+      </psf:ScoredProperty>
+    </psf:Option>
+  </psf:Feature>
+  <psf:Feature name="psk:PageOutputColor">
+    <psf:Option name="psk:Monochrome">
+      <psf:ScoredProperty name="psk:DeviceBitsPerPixel">
+        <psf:Value xsi:type="xsd:integer">1</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="psk:DriverBitsPerPixel">
+        <psf:Value xsi:type="xsd:integer">24</psf:Value>
+      </psf:ScoredProperty>
+    </psf:Option>
+  </psf:Feature>
+  <psf:ParameterInit name="psk:JobCopiesAllDocuments">
+    <psf:Value xsi:type="xsd:integer">1</psf:Value>
+  </psf:ParameterInit>
+  <psf:Feature name="seagull.driver.common:JobMirrorEffect">
+    <psf:Option name="seagull.driver.common:OptNo" />
+  </psf:Feature>
+  <psf:Feature name="seagull.driver.common:JobNegativeEffect">
+    <psf:Option name="seagull.driver.common:OptNo" />
+  </psf:Feature>
+  <psf:Feature name="seagull.driver.common:JobDithering">
+    <psf:Option name="seagull.driver.common:opt2" />
+  </psf:Feature>
+  <psf:ParameterInit name="seagull.driver.common:JobAdjustableStockSupport">
+    <psf:Value xsi:type="xsd:string">None</psf:Value>
+  </psf:ParameterInit>
+  <psf:ParameterInit name="seagull.driver.common:JobHorizontalOffset">
+    <psf:Value xsi:type="xsd:string">0.00 </psf:Value>
+  </psf:ParameterInit>
+  <psf:ParameterInit name="seagull.driver.common:JobVerticalOffset">
+    <psf:Value xsi:type="xsd:string">0.00 </psf:Value>
+  </psf:ParameterInit>
+  <psf:Feature name="seagull.driver.base:JobTicketProperties">
+    <psf:Option name="seagull.driver.base:strSeagullDriver">
+      <psf:ScoredProperty name="seagull.driver.base:DrvVersion">
+        <psf:Value xsi:type="xsd:string">2022.1 M-0</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="seagull.driver.base:PtxLibVersion">
+        <psf:Value xsi:type="xsd:string">1.3</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="seagull.driver.base:PtxDrvVersion">
+        <psf:Value xsi:type="xsd:string">1.1</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="seagull.driver.base:TicketVersion">
+        <psf:Value xsi:type="xsd:string">1.1</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="seagull.driver.base:DrvFamily">
+        <psf:Value xsi:type="xsd:string">tsc</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="seagull.driver.base:DrvModel">
+        <psf:Value xsi:type="xsd:string">Deli DL-720C</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="seagull.driver.base:CreationTime">
+        <psf:Value xsi:type="xsd:string">02&amp;colon;12&amp;colon;26 AM Dec 19, 2026</psf:Value>
+      </psf:ScoredProperty>
+    </psf:Option>
+  </psf:Feature>
+  <psf:Feature name="seagull.driver.base:JobCommonValueDefinitions">
+    <psf:Option name="seagull.driver.base:strSeagullDriver">
+      <psf:ScoredProperty name="seagull.driver.base:Ptxcn_PrintDarkness">
+        <psf:Value xsi:type="xsd:string">46 pct</psf:Value>
+      </psf:ScoredProperty>
+      <psf:ScoredProperty name="seagull.driver.base:Ptxcn_PrintSpeed">
+        <psf:Value xsi:type="xsd:string">152 mms</psf:Value>
+      </psf:ScoredProperty>
+    </psf:Option>
+  </psf:Feature>
+  <psf:Feature name="seagull.driver.printer.tsc:JobUseCurrentPrinterSettings">
+    <psf:Option name="seagull.driver.printer.tsc:OptYes" />
+  </psf:Feature>
+  <psf:ParameterInit name="seagull.driver.printer.tsc:JobDarknessLevel">
+    <psf:Value xsi:type="xsd:integer">7</psf:Value>
+  </psf:ParameterInit>
+  <psf:Feature name="seagull.driver.printer.tsc:JobPrintSpeed">
+    <psf:Option name="seagull.driver.printer.tsc:opt152400" />
+  </psf:Feature>
+</psf:PrintTicket>

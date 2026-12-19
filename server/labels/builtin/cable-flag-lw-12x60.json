@@ -1,0 +1,67 @@
+{
+  "id": "cable-flag-lw-12x60",
+  "category": "线材",
+  "description": "线缆旗形标签：左右两端各印一份相同文字，中间折线绕线对折粘贴后双面皆正向可读，如“客厅HDMI”“书房路由器”（耗材：LW-1000P 12mm 色带）",
+  "recommended_printers": ["EPSON LW-1000P(Network)"],
+  "sample_variables": {
+    "cable_id": "客厅HDMI"
+  },
+  "label": {
+    "version": 1,
+    "name": "线缆旗形标签 12×60",
+    "width_mm": 60,
+    "height_mm": 12,
+    "dpi": 180,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "end_a",
+        "type": "text",
+        "x_mm": 2,
+        "y_mm": 1,
+        "w_mm": 23.5,
+        "h_mm": 10,
+        "rotate": 0,
+        "text": "{{cable_id}}",
+        "font_size_pt": 16,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "fold_mark",
+        "type": "line",
+        "x_mm": 30,
+        "y_mm": 1.5,
+        "x2_mm": 30,
+        "y2_mm": 10.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "end_b",
+        "type": "text",
+        "x_mm": 34.5,
+        "y_mm": 1,
+        "w_mm": 23.5,
+        "h_mm": 10,
+        "rotate": 0,
+        "text": "{{cable_id}}",
+        "font_size_pt": 16,
+        "bold": true,
+        "italic": false,
+        "align": "center",
+        "valign": "middle",
+        "color": "#000000",
+        "font": "sans",
+        "wrap": false,
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

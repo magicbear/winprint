@@ -1,0 +1,214 @@
+/* WinPrint Web — 设计令牌系统（零构建 · 亮暗双套 · 系统配色自动跟随） */
+
+:root {
+  color-scheme: light dark;
+
+  /* ==================== 色彩：中性与表面 ==================== */
+  --bg: #f1f4f8;
+  --bg-canvas: #e4eaf3;
+  --bg-canvas-dot: rgba(15, 23, 42, 0.08);
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --surface-3: #ecf0f6;
+  --surface-hover: #eaeff7;
+  --surface-elevated: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --backdrop: rgba(15, 23, 42, 0.46);
+  --backdrop-strong: rgba(10, 14, 22, 0.82);
+
+  --border: #dfe5ef;
+  --border-subtle: rgba(15, 23, 42, 0.06);
+  --border-strong: #c5d0e1;
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* ==================== 色彩：品牌主色 ==================== */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-active: #1e40af;
+  --primary-soft: rgba(37, 99, 235, 0.11);
+  --primary-border: rgba(37, 99, 235, 0.28);
+  --primary-gradient: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  --primary-text: #ffffff;
+
+  /* ==================== 色彩：语义状态 ==================== */
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.11);
+  --success-border: rgba(21, 128, 61, 0.28);
+
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.12);
+  --warn-border: rgba(180, 83, 9, 0.30);
+
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.11);
+  --danger-border: rgba(220, 38, 38, 0.28);
+
+  --info: #0284c7;
+  --info-soft: rgba(2, 132, 199, 0.11);
+  --info-border: rgba(2, 132, 199, 0.28);
+
+  --neutral-soft: rgba(100, 116, 139, 0.12);
+
+  /* ==================== 预览画布与骨架 ==================== */
+  --printable-stroke: rgba(37, 99, 235, 0.72);
+  --skeleton-base: #e6ebf3;
+  --skeleton-highlight: #f3f6fb;
+
+  /* ==================== 字体与字号 ==================== */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ==================== 间距刻度 ==================== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ==================== 圆角 ==================== */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* ==================== 阴影与层级 ==================== */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-xl: 0 24px 56px rgba(15, 23, 42, 0.22), 0 6px 16px rgba(15, 23, 42, 0.10);
+  --shadow-primary: 0 4px 14px rgba(37, 99, 235, 0.28), 0 1px 2px rgba(37, 99, 235, 0.18);
+
+  --card-shadow: var(--shadow-sm);
+  --sheet-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.08);
+  --sheet-shadow-hover: 0 16px 38px rgba(15, 23, 42, 0.18), 0 4px 10px rgba(15, 23, 42, 0.10);
+
+  /* ==================== 焦点环 ==================== */
+  --focus-ring-color: rgba(37, 99, 235, 0.34);
+  --focus-ring: 0 0 0 3px var(--focus-ring-color);
+  --focus-ring-offset: 2px;
+
+  /* ==================== 动效 ==================== */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ==================== Z-Index 层级 ==================== */
+  --z-sticky: 20;
+  --z-mobile-bar: 30;
+  --z-header: 40;
+  --z-drag: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+
+  /* ==================== 布局尺寸 ==================== */
+  --container-max: 1360px;
+  --sidebar-width: 408px;
+  --header-height: 60px;
+  --mobile-bar-height: 76px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1017;
+    --bg-canvas: #111722;
+    --bg-canvas-dot: rgba(148, 163, 184, 0.10);
+    --surface: #151c27;
+    --surface-2: #1c2432;
+    --surface-3: #242e40;
+    --surface-hover: #283347;
+    --surface-elevated: #1a2230;
+    --surface-glass: rgba(21, 28, 39, 0.84);
+    --backdrop: rgba(3, 6, 12, 0.68);
+    --backdrop-strong: rgba(4, 7, 13, 0.88);
+
+    --border: rgba(148, 163, 184, 0.16);
+    --border-subtle: rgba(148, 163, 184, 0.09);
+    --border-strong: rgba(148, 163, 184, 0.28);
+
+    --text: #eef2f8;
+    --text-secondary: #b4c0d4;
+    --text-muted: #8292ab;
+
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-active: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.20);
+    --primary-border: rgba(96, 165, 250, 0.36);
+    --primary-gradient: linear-gradient(180deg, #4b8ff7 0%, #3b82f6 100%);
+    --primary-text: #ffffff;
+
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --success-border: rgba(74, 222, 128, 0.32);
+
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --warn-border: rgba(251, 191, 36, 0.34);
+
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --danger-border: rgba(248, 113, 113, 0.34);
+
+    --info: #38bdf8;
+    --info-soft: rgba(56, 189, 248, 0.16);
+    --info-border: rgba(56, 189, 248, 0.34);
+
+    --neutral-soft: rgba(148, 163, 184, 0.14);
+
+    --printable-stroke: rgba(59, 130, 246, 0.80);
+    --skeleton-base: #1e2736;
+    --skeleton-highlight: #293548;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --shadow-xl: 0 26px 64px rgba(0, 0, 0, 0.68);
+    --shadow-primary: 0 4px 16px rgba(59, 130, 246, 0.32);
+
+    --card-shadow: var(--shadow-sm);
+    --sheet-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+    --sheet-shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.40);
+
+    --focus-ring-color: rgba(96, 165, 250, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* 保障原生 hidden 属性（如 #driverPresetPanel[hidden]）不被作者 display 规则覆盖 */
+[hidden] {
+  display: none !important;
+}

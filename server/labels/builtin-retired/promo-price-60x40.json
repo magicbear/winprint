@@ -1,0 +1,50 @@
+{
+  "id": "promo-price-60x40",
+  "category": "零售",
+  "description": "促销价签：红色特价色块、划线原价、现价大字与有效期，适合彩色标签机。",
+  "recommended_printers": ["EPSON TM-C3520 Ver2"],
+  "sample_variables": {
+    "name": "伊利纯牛奶 250ml",
+    "price": "5.90",
+    "original_price": "7.50",
+    "valid_until": "2026-12-31",
+    "sku": "690799250120"
+  },
+  "label": {
+    "version": 1,
+    "name": "促销价签 60×40",
+    "width_mm": 60,
+    "height_mm": 40,
+    "dpi": 360,
+    "background": "#ffffff",
+    "elements": [
+      { "id": "frame", "type": "rect", "x_mm": 2, "y_mm": 2, "w_mm": 56, "h_mm": 36,
+        "stroke_mm": 0.3, "stroke": "#000000", "fill": null, "radius_mm": 1.5 },
+      { "id": "badge", "type": "rect", "x_mm": 3.5, "y_mm": 3.5, "w_mm": 15, "h_mm": 8.5,
+        "stroke_mm": 0, "stroke": "#cc0000", "fill": "#cc0000", "radius_mm": 1.5 },
+      { "id": "badge_text", "type": "text", "x_mm": 3.5, "y_mm": 3.5, "w_mm": 15, "h_mm": 8.5,
+        "text": "特价", "font_size_pt": 15, "bold": true, "color": "#ffffff",
+        "align": "center", "valign": "middle" },
+      { "id": "name", "type": "text", "x_mm": 20, "y_mm": 3.5, "w_mm": 36.5, "h_mm": 8.5,
+        "text": "{{name}}", "font_size_pt": 10, "bold": true, "wrap": true, "valign": "middle",
+        "shrink_to_fit": true },
+      { "id": "divider", "type": "line", "x_mm": 3.5, "y_mm": 13.5, "x2_mm": 56.5, "y2_mm": 13.5,
+        "stroke_mm": 0.3, "stroke": "#000000" },
+      { "id": "orig_label", "type": "text", "x_mm": 4, "y_mm": 14.5, "w_mm": 12, "h_mm": 5,
+        "text": "原价", "font_size_pt": 7.5, "color": "#555555", "valign": "middle" },
+      { "id": "orig_value", "type": "text", "x_mm": 16, "y_mm": 14.5, "w_mm": 39, "h_mm": 5,
+        "text": "¥{{original_price}}", "font_size_pt": 9.5, "color": "#555555", "valign": "middle",
+        "shrink_to_fit": true },
+      { "id": "orig_strike", "type": "line", "x_mm": 15.8, "y_mm": 17, "x2_mm": 25.2, "y2_mm": 17,
+        "stroke_mm": 0.4, "stroke": "#cc0000" },
+      { "id": "price_label", "type": "text", "x_mm": 4, "y_mm": 21, "w_mm": 12, "h_mm": 10,
+        "text": "现价", "font_size_pt": 9, "font": "sans", "color": "#cc0000", "valign": "middle" },
+      { "id": "price", "type": "text", "x_mm": 16, "y_mm": 19.8, "w_mm": 40, "h_mm": 12,
+        "text": "¥{{price}}", "font_size_pt": 30, "bold": true, "color": "#cc0000",
+        "align": "left", "valign": "middle", "shrink_to_fit": true },
+      { "id": "valid", "type": "text", "x_mm": 3.5, "y_mm": 32.5, "w_mm": 53, "h_mm": 4.5,
+        "text": "有效期至 {{valid_until}}", "font_size_pt": 6.5, "color": "#333333", "align": "center",
+        "valign": "middle", "shrink_to_fit": true }
+    ]
+  }
+}

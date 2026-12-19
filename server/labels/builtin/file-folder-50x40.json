@@ -1,0 +1,120 @@
+{
+  "id": "file-folder-50x40",
+  "category": "文件",
+  "description": "文件袋 / 档案袋标签：类别、内容、年份与存放位置（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "category": "医疗单据",
+    "content": "体检报告、发票、保险材料",
+    "year": "2026",
+    "location": "书房 A 柜第 2 层"
+  },
+  "label": {
+    "version": 1,
+    "name": "文件袋 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "category",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 32,
+        "h_mm": 7,
+        "text": "{{category}}",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "year",
+        "type": "text",
+        "x_mm": 36,
+        "y_mm": 3,
+        "w_mm": 10.5,
+        "h_mm": 7,
+        "text": "{{year}}",
+        "font_size_pt": 10,
+        "bold": true,
+        "font": "mono",
+        "align": "right",
+        "valign": "middle"
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 10.5,
+        "x2_mm": 46.5,
+        "y2_mm": 10.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "content_label",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 11,
+        "w_mm": 43,
+        "h_mm": 4.5,
+        "text": "内容",
+        "font_size_pt": 7.5,
+        "color": "#333333",
+        "valign": "middle"
+      },
+      {
+        "id": "content",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 15.5,
+        "w_mm": 43,
+        "h_mm": 13,
+        "text": "{{content}}",
+        "font_size_pt": 8,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 29,
+        "x2_mm": 46.5,
+        "y2_mm": 29,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "location",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 30,
+        "w_mm": 43,
+        "h_mm": 5.5,
+        "text": "存放：{{location}}",
+        "font_size_pt": 7.5,
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

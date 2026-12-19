@@ -1,0 +1,1452 @@
+<psf:PrintCapabilities version="1" xmlns:psf="http://schemas.microsoft.com/windows/2003/08/printing/printschemaframework" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:psk="http://schemas.microsoft.com/windows/2003/08/printing/printschemakeywords" xmlns:seagull.driver.unique="http://schemas.seagullscientific.com/print/seagull/driver/unique" xmlns:seagull.driver.base="http://schemas.seagullscientific.com/print/seagull/driver/base" xmlns:seagull.driver.common="http://schemas.seagullscientific.com/print/seagull/driver/common" xmlns:seagull.driver.printer.tsc="http://schemas.seagullscientific.com/print/seagull/driver/printer/tsc">
+	<psf:Feature name="psk:PageMediaSize">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">纸张大小</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">要打印到的纸张大小。</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.base:StockUSER">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">101560</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">USER</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">256</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">USER (101.6 ë米 x 101.6 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock2x4_4">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">50800</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">2x4_4</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">257</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">2 x 4 (50.8 ë米 x 101.6 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock4x4_4">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">4x4_4</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">258</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">4 x 4 (101.6 ë米 x 101.6 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock4x6_6">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">152400</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">4x6_6</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">259</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">4 x 6 (101.6 ë米 x 152.4 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock5x4">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">50000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">40000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">5x4</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">282</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">5x4 (50.0 ë米 x 40.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:StockE___">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">100000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">E___</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">261</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">E®_í (100.0 ë米 x 100.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:StockE___">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">150000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">E___</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">260</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">E®__ (100.0 ë米 x 150.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">281</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">中__Æ (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">113000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">266</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">¬_面单 (100.0 ë米 x 113.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock______">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">150000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">______</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">272</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">__/急_ (100.0 ë米 x 150.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">273</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">___Æ (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">265</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">ý_ë_ (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">219000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">277</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">__扩展 (100.0 ë米 x 219.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">276</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">___Æ (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock________">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">________</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">271</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">天天/全ð/ë捷 (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock___">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">150000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">___</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">280</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">急_ (100.0 ë米 x 150.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">201000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">269</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">申_扩展 (100.0 ë米 x 201.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock_____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">201000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">_____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">267</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">申__Æ大 (100.0 ë米 x 201.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock_____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">150000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">_____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">268</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">申__Æ_ (100.0 ë米 x 150.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">263</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">百_扩展 (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">170000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">262</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">百_汇_ (100.0 ë米 x 170.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">190000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">264</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">Ü_中_ (100.0 ë米 x 190.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">150000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">275</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">®政__ (100.0 ë米 x 150.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">274</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">®政物流 (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">180000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">279</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">õ¾__ (100.0 ë米 x 180.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock____">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">203000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">____</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">278</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">õ¾_Æ (100.0 ë米 x 203.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.base:Stock__">
+			<psf:ScoredProperty name="psk:MediaSizeWidth">
+				<psf:Value xsi:type="xsd:integer">99960</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:MediaSizeHeight">
+				<psf:Value xsi:type="xsd:integer">150000</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="seagull.driver.base:StockName">
+				<psf:Value xsi:type="xsd:string">__</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:XResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:YResolution">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:StockID">
+				<psf:Value xsi:type="xsd:integer">270</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">顺丰 (100.0 ë米 x 150.0 ë米)</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:Feature name="psk:PageOrientation">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">页面方向</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">输出打印的方向。</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Option name="psk:纵向">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">纵向</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="psk:横向">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">横向</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="psk:纵向翻转">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">纵向翻转</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="psk:横向翻转">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">横向翻转</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:Feature name="psk:PageResolution">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">分辨率</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">图形</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">要使用的打印分辨率。</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.base:203x203">
+			<psf:ScoredProperty name="psk:ResolutionX">
+				<psf:Value xsi:type="xsd:integer">203</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:ResolutionY">
+				<psf:Value xsi:type="xsd:integer">203</psf:Value>
+			</psf:ScoredProperty>
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">203 x 203 dots per inch</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:Feature name="psk:PageOutputColor">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">输出颜色</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">图形</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">指定颜色和颜色类型的用法(如果可用的话)。</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Option name="psk:Monochrome">
+			<psf:ScoredProperty name="psk:DeviceBitsPerPixel">
+				<psf:Value xsi:type="xsd:integer">1</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="psk:DriverBitsPerPixel">
+				<psf:Value xsi:type="xsd:integer">24</psf:Value>
+			</psf:ScoredProperty>
+		</psf:Option>
+	</psf:Feature>
+	<psf:ParameterDef name="psk:JobCopiesAllDocuments">
+		<psf:Property name="psf:DataType">
+			<psf:Value xsi:type="xsd:QName">xsd:integer</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">份数</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">IntRange</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">UpDown</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">要打印的份数。</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DefaultValue">
+			<psf:Value xsi:type="xsd:integer">1</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MinValue">
+			<psf:Value xsi:type="xsd:integer">1</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MaxValue">
+			<psf:Value xsi:type="xsd:integer">32767</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Multiple">
+			<psf:Value xsi:type="xsd:integer">1</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:UnitType">
+			<psf:Value xsi:type="xsd:string">copies</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Mandatory">
+			<psf:Value xsi:type="xsd:QName">psk:Unconditional</psf:Value>
+		</psf:Property>
+	</psf:ParameterDef>
+	<psf:Property name="psk:PageImageableSize">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">ImageableSize</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">None</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">None</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:ImageableSizeWidth">
+			<psf:Value xsi:type="xsd:integer">104100</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:ImageableSizeHeight">
+			<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:ImageableArea">
+			<psf:Property name="psk:OriginWidth">
+				<psf:Value xsi:type="xsd:integer">1270</psf:Value>
+			</psf:Property>
+			<psf:Property name="psk:OriginHeight">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+			<psf:Property name="psk:ExtentWidth">
+				<psf:Value xsi:type="xsd:integer">101560</psf:Value>
+			</psf:Property>
+			<psf:Property name="psk:ExtentHeight">
+				<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+			</psf:Property>
+		</psf:Property>
+	</psf:Property>
+	<psf:Feature name="seagull.driver.common:JobMirrorEffect">
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">镜像</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">CheckBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">CheckBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">设置镜像效果</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.common:OptYes" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">已启用</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">1</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.common:OptNo" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">已禁用</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:Feature name="seagull.driver.common:JobNegativeEffect">
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">负片图像</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">CheckBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">CheckBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">设置负片效果</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.common:OptYes" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">已启用</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">1</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.common:OptNo" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">已禁用</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:Feature name="seagull.driver.common:JobDithering">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">混色</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">图形</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">设置抖动类型</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.common:opt0" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">à</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.common:opt1" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">¹阵_色Õ</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">1</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.common:opt2" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">半色_</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">2</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.common:opt3" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">ã数_色Õ</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">3</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.common:opt4" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">ïî扩散Õ</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.common:OptValue">
+				<psf:Value xsi:type="xsd:integer">4</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:ParameterDef name="seagull.driver.common:JobAdjustableStockSupport">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">可调式标签卷支持</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">TextBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">TextBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Hide</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DataType">
+			<psf:Value xsi:type="xsd:QName">xsd:string</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DefaultValue">
+			<psf:Value xsi:type="xsd:string">None</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MinLength">
+			<psf:Value xsi:type="xsd:integer">0</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MaxLength">
+			<psf:Value xsi:type="xsd:integer">255</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:UnitType">
+			<psf:Value xsi:type="xsd:string">characters</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Mandatory">
+			<psf:Value xsi:type="xsd:QName">psk:Optional</psf:Value>
+		</psf:Property>
+	</psf:ParameterDef>
+	<psf:ParameterDef name="seagull.driver.common:JobHorizontalOffset">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">水平偏移</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">MeasurementBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">MeasurementBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">位置调整</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">设置页面的水平/x 偏移</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DataType">
+			<psf:Value xsi:type="xsd:QName">xsd:string</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DefaultValue">
+			<psf:Value xsi:type="xsd:string">0.00 </psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MinLength">
+			<psf:Value xsi:type="xsd:integer">1</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MaxLength">
+			<psf:Value xsi:type="xsd:integer">255</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:UnitType">
+			<psf:Value xsi:type="xsd:string">characters</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Mandatory">
+			<psf:Value xsi:type="xsd:QName">psk:Optional</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:OverrideLocaleUnits">
+			<psf:Value xsi:type="xsd:string">No</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayUnits">
+			<psf:Value xsi:type="xsd:string">Millimeters</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:Precision">
+			<psf:Value xsi:type="xsd:integer">2</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Multiple">
+			<psf:Value xsi:type="xsd:string">1000</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MinValue">
+			<psf:Value xsi:type="xsd:string">-10410000</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MaxValue">
+			<psf:Value xsi:type="xsd:string">10410000</psf:Value>
+		</psf:Property>
+	</psf:ParameterDef>
+	<psf:ParameterDef name="seagull.driver.common:JobVerticalOffset">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">垂直偏移</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">MeasurementBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">MeasurementBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">位置调整</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayDescription">
+			<psf:Value xsi:type="xsd:string">设置页面的垂直/y 偏移</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DataType">
+			<psf:Value xsi:type="xsd:QName">xsd:string</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DefaultValue">
+			<psf:Value xsi:type="xsd:string">0.00 </psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MinLength">
+			<psf:Value xsi:type="xsd:integer">1</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MaxLength">
+			<psf:Value xsi:type="xsd:integer">255</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:UnitType">
+			<psf:Value xsi:type="xsd:string">characters</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Mandatory">
+			<psf:Value xsi:type="xsd:QName">psk:Optional</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:OverrideLocaleUnits">
+			<psf:Value xsi:type="xsd:string">No</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayUnits">
+			<psf:Value xsi:type="xsd:string">Millimeters</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:Precision">
+			<psf:Value xsi:type="xsd:integer">2</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Multiple">
+			<psf:Value xsi:type="xsd:string">1000</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MinValue">
+			<psf:Value xsi:type="xsd:string">-10160000</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MaxValue">
+			<psf:Value xsi:type="xsd:string">10160000</psf:Value>
+		</psf:Property>
+	</psf:ParameterDef>
+	<psf:Feature name="seagull.driver.base:JobTicketProperties">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">打印票证属性</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Hide</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.base:strSeagullDriver" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">Seagull Driver</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:OptValue">
+				<psf:Value xsi:type="xsd:string">SeagullDriver</psf:Value>
+			</psf:Property>
+			<psf:ScoredProperty name="seagull.driver.base:DrvVersion">
+				<psf:Value xsi:type="xsd:string">2022.1 M-0</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="seagull.driver.base:PtxLibVersion">
+				<psf:Value xsi:type="xsd:string">1.3</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="seagull.driver.base:PtxDrvVersion">
+				<psf:Value xsi:type="xsd:string">1.1</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="seagull.driver.base:TicketVersion">
+				<psf:Value xsi:type="xsd:string">1.1</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="seagull.driver.base:DrvFamily">
+				<psf:Value xsi:type="xsd:string">tsc</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="seagull.driver.base:DrvModel">
+				<psf:Value xsi:type="xsd:string">Deli DL-720C</psf:Value>
+			</psf:ScoredProperty>
+			<psf:ScoredProperty name="seagull.driver.base:CreationTime">
+				<psf:Value xsi:type="xsd:string">02&amp;colon;11&amp;colon;26 AM Dec 19, 2026</psf:Value>
+			</psf:ScoredProperty>
+		</psf:Option>
+	</psf:Feature>
+	<psf:Feature name="seagull.driver.base:JobCommonValueDefinitions">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">通用值定义</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Hide</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">页面设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PageSetup</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.base:strSeagullDriver" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">Seagull Driver</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.base:OptValue">
+				<psf:Value xsi:type="xsd:string">SeagullDriver</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:Feature name="seagull.driver.printer.tsc:JobUseCurrentPrinterSettings">
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">使用当前打印机设置</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">CheckBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">CheckBox</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Enabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">选项</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PrintPreferences</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.printer.tsc:OptYes" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">已启用</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">1</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.printer.tsc:OptNo" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">已禁用</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">0</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+	<psf:ParameterDef name="seagull.driver.printer.tsc:JobDarknessLevel">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">暗度等级</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">IntRange</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">Slider</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Disabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">选项</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PrintPreferences</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:CommonName">
+			<psf:Value xsi:type="xsd:string">Ptxcn_PrintDarkness</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DataType">
+			<psf:Value xsi:type="xsd:QName">xsd:integer</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:DefaultValue">
+			<psf:Value xsi:type="xsd:integer">7</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MinValue">
+			<psf:Value xsi:type="xsd:integer">0</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:MaxValue">
+			<psf:Value xsi:type="xsd:integer">15</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Multiple">
+			<psf:Value xsi:type="xsd:integer">1</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:UnitType">
+			<psf:Value xsi:type="xsd:string">microns</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:Mandatory">
+			<psf:Value xsi:type="xsd:QName">psk:Optional</psf:Value>
+		</psf:Property>
+	</psf:ParameterDef>
+	<psf:Feature name="seagull.driver.printer.tsc:JobPrintSpeed">
+		<psf:Property name="psk:DisplayName">
+			<psf:Value xsi:type="xsd:string">打印速度</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlType">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:ControlDisplayHint">
+			<psf:Value xsi:type="xsd:string">DropList</psf:Value>
+		</psf:Property>
+		<psf:Property name="psk:DisplayUI">
+			<psf:Value xsi:type="xsd:string">Show</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayHint">
+			<psf:Value xsi:type="xsd:string">Disabled</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:DisplayGroup">
+			<psf:Value xsi:type="xsd:string">选项</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:PropertyGroup">
+			<psf:Value xsi:type="xsd:string">PrintPreferences</psf:Value>
+		</psf:Property>
+		<psf:Property name="seagull.driver.unique:CommonName">
+			<psf:Value xsi:type="xsd:string">Ptxcn_PrintSpeed</psf:Value>
+		</psf:Property>
+		<psf:Property name="psf:SelectionType">
+			<psf:Value xsi:type="xsd:QName">psk:PickOne</psf:Value>
+		</psf:Property>
+		<psf:Option name="seagull.driver.printer.tsc:opt50800" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">50.80 mm/Ò</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">50800</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.printer.tsc:opt76200" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">76.20 mm/Ò</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">76200</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.printer.tsc:opt101600" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">101.60 mm/Ò</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">101600</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.printer.tsc:opt127000" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">127.00 mm/Ò</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">127000</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.printer.tsc:opt152400" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">152.40 mm/Ò</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">152400</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.printer.tsc:opt177800" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">177.80 mm/Ò</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">177800</psf:Value>
+			</psf:Property>
+		</psf:Option>
+		<psf:Option name="seagull.driver.printer.tsc:opt203200" constrained="psk:None">
+			<psf:Property name="psk:DisplayName">
+				<psf:Value xsi:type="xsd:string">203.20 mm/Ò</psf:Value>
+			</psf:Property>
+			<psf:Property name="seagull.driver.printer.tsc:OptValue">
+				<psf:Value xsi:type="xsd:integer">203200</psf:Value>
+			</psf:Property>
+		</psf:Option>
+	</psf:Feature>
+</psf:PrintCapabilities>

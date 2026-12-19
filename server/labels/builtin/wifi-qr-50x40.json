@@ -1,0 +1,118 @@
+{
+  "id": "wifi-qr-50x40",
+  "category": "通用",
+  "description": "访客 Wi-Fi 标签：网络名、密码与扫码直连二维码，贴玄关或冰箱（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "ssid": "MyHome_5G",
+    "password": "Home2026!",
+    "wifi_url": "WIFI:T:WPA;S:MyHome_5G;P:Home2026!;;"
+  },
+  "label": {
+    "version": 1,
+    "name": "访客 Wi-Fi 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 43,
+        "h_mm": 5,
+        "text": "访客 Wi-Fi",
+        "font_size_pt": 8,
+        "color": "#333333",
+        "valign": "middle"
+      },
+      {
+        "id": "qr",
+        "type": "qrcode",
+        "x_mm": 3.5,
+        "y_mm": 9,
+        "w_mm": 16,
+        "h_mm": 16,
+        "data": "{{wifi_url}}",
+        "ecc": "M"
+      },
+      {
+        "id": "ssid",
+        "type": "text",
+        "x_mm": 21,
+        "y_mm": 9,
+        "w_mm": 25.5,
+        "h_mm": 6,
+        "text": "{{ssid}}",
+        "font_size_pt": 9,
+        "bold": true,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "password",
+        "type": "text",
+        "x_mm": 21,
+        "y_mm": 15.5,
+        "w_mm": 25.5,
+        "h_mm": 5.5,
+        "text": "密码 {{password}}",
+        "font_size_pt": 8.5,
+        "font": "mono",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "hint",
+        "type": "text",
+        "x_mm": 21,
+        "y_mm": 21.5,
+        "w_mm": 25.5,
+        "h_mm": 4,
+        "text": "扫码即可自动连接",
+        "font_size_pt": 7.5,
+        "color": "#333333",
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 27,
+        "x2_mm": 46.5,
+        "y2_mm": 27,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "footer",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 28,
+        "w_mm": 43,
+        "h_mm": 8,
+        "text": "家里网络：{{ssid}}（5GHz）",
+        "font_size_pt": 7.5,
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="WinPrint" />
+  <meta name="theme-color" content="#f1f4f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)" />
+  <title>WinPrint — 局域网打印</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./preview.css" />
+  <link rel="stylesheet" href="./jobs.css" />
+  <link rel="stylesheet" href="./driver-ui.css" />
+  <link rel="stylesheet" href="./nav.css" />
+</head>
+<body>
+  <!-- 全屏拖拽上传遮罩 -->
+  <div id="dragOverlay" class="drag-overlay hidden" aria-hidden="true">
+    <div class="drag-overlay-box">
+      <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" y1="3" x2="12" y2="15" />
+      </svg>
+      <p class="drag-overlay-title">松开鼠标即可上传文件</p>
+      <p class="drag-overlay-sub">支持 PDF、JPG、PNG、WEBP、HEIC、TIFF 等格式</p>
+    </div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>WinPrint</h1>
+          <span class="brand-sub">局域网打印服务</span>
+        </div>
+        <span id="mockBadge" class="badge badge-warn hidden">Mock 模式</span>
+      </div>
+
+      <nav class="segmented segmented-sm" aria-label="功能模式">
+        <a href="./" class="seg-btn active" aria-current="page" style="text-decoration:none">文档</a>
+        <a href="./labels.html" class="seg-btn" style="text-decoration:none">标签</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="refreshPrintersBtn" class="btn btn-ghost btn-sm" title="刷新打印机与作业列表">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+          </svg>
+          <span class="hide-xs">刷新</span>
+        </button>
+        <button type="button" id="jumpJobsBtn" class="btn btn-secondary btn-sm">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span>作业</span>
+          <span id="activeJobsCount" class="pill-count hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主布局 -->
+  <main class="app-layout">
+    <!-- 左栏：文件上传 + 打印设置 -->
+    <aside class="sidebar">
+      <!-- 1. 文件上传与文件列表 -->
+      <section class="card" aria-labelledby="uploadSectionTitle">
+        <div class="card-header">
+          <h2 id="uploadSectionTitle" class="card-title"><span class="flow-step" aria-hidden="true">1</span>文档与照片</h2>
+          <span id="fileCountHint" class="text-muted text-xs">未选择文件</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="点击或拖拽上传文件">
+          <svg class="icon-lg dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 12 15 15" />
+          </svg>
+          <p class="dropzone-title">拖拽文件到此处，或点击下方选择</p>
+          <p class="dropzone-hint">支持 PDF、JPG、PNG、HEIC、WEBP、TIFF 等（单文件 ≤ 100 MB）</p>
+          <div class="upload-actions">
+            <button type="button" id="pickFileBtn" class="btn btn-primary btn-sm">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              选择文件 / 相册
+            </button>
+            <button type="button" id="cameraBtn" class="btn btn-secondary btn-sm">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              拍照上传
+            </button>
+          </div>
+          <input
+            id="fileInput"
+            type="file"
+            multiple
+            accept="application/pdf,.pdf,image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,.bmp,.gif"
+            class="sr-only"
+          />
+          <input
+            id="cameraInput"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            class="sr-only"
+          />
+        </div>
+
+        <!-- 上传进度列表 -->
+        <div id="uploadQueue" class="upload-queue hidden" aria-live="polite"></div>
+
+        <!-- 已上传文件列表 -->
+        <ul id="fileList" class="file-list hidden" aria-label="已上传文件列表"></ul>
+      </section>
+
+      <!-- 2. 打印机与参数设置（手机端可折叠） -->
+      <section class="card settings-card" aria-labelledby="settingsSectionTitle">
+        <button
+          type="button"
+          id="settingsToggleBtn"
+          class="settings-collapse-header"
+          aria-expanded="true"
+          aria-controls="settingsBody"
+        >
+          <div class="settings-collapse-title-wrap">
+            <h2 id="settingsSectionTitle" class="card-title"><span class="flow-step" aria-hidden="true">2</span>打印设置</h2>
+            <span id="settingsCompactSummary" class="settings-compact-summary">选择打印机与参数</span>
+          </div>
+          <svg class="icon-sm collapse-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        <div id="settingsBody" class="settings-body">
+          <!-- 打印机选择 -->
+          <div class="form-group">
+            <label for="printerSelect" class="form-label">打印机</label>
+            <select id="printerSelect" class="form-control">
+              <option value="">正在加载打印机...</option>
+            </select>
+            <div id="printerMeta" class="printer-meta hidden">
+              <span id="printerStatusBadge" class="status-badge"></span>
+              <span id="printerExtraInfo" class="text-xs text-muted"></span>
+            </div>
+          </div>
+
+          <div id="driverPresetPanel" hidden>
+            <div class="driver-presets">
+              <label for="driverPresetSelect" class="form-label">驱动预设</label>
+              <select id="driverPresetSelect" class="form-control"></select>
+              <div class="driver-actions" id="driverPresetActions">
+                <button type="button" data-action="open">在驱动对话框中设置…</button>
+                <button type="button" data-action="rename">改名</button>
+                <button type="button" data-action="default">设为默认</button>
+                <button type="button" data-action="remove">删除</button>
+              </div>
+              <div id="driverPresetStatus" role="status"></div>
+            </div>
+          </div>
+
+          <div id="capsLoadingBanner" class="inline-notice hidden">正在读取打印机能力...</div>
+
+          <fieldset id="settingsFieldset" class="settings-fieldset">
+            <!-- 纸张 -->
+            <div class="form-group">
+              <label for="paperSelect" class="form-label">纸张尺寸</label>
+              <select id="paperSelect" class="form-control"></select>
+            </div>
+
+            <!-- 方向 -->
+            <div class="form-group">
+              <span class="form-label">页面方向</span>
+              <div class="segmented" role="radiogroup" aria-label="页面方向" data-setting="orientation">
+                <button type="button" class="seg-btn active" data-value="auto" aria-pressed="true">自动</button>
+                <button type="button" class="seg-btn" data-value="portrait" aria-pressed="false">纵向</button>
+                <button type="button" class="seg-btn" data-value="landscape" aria-pressed="false">横向</button>
+              </div>
+            </div>
+
+            <!-- 色彩 & 双面 -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <div class="label-row">
+                  <span class="form-label">色彩</span>
+                  <span id="colorLockHint" class="field-hint hidden">仅黑白</span>
+                </div>
+                <div id="colorGroup" class="segmented" role="radiogroup" aria-label="色彩" data-setting="color">
+                  <button type="button" class="seg-btn active" data-value="color" aria-pressed="true">彩色</button>
+                  <button type="button" class="seg-btn" data-value="mono" aria-pressed="false">黑白</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="duplexSelect" class="form-label">双面打印</label>
+                  <span id="duplexLockHint" class="field-hint hidden">不支持</span>
+                </div>
+                <select id="duplexSelect" class="form-control">
+                  <option value="none">单面</option>
+                  <option value="long">双面（长边翻页）</option>
+                  <option value="short">双面（短边翻页）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 份数 & 逐份 -->
+            <div class="form-row-copies">
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="copiesInput" class="form-label">份数</label>
+                  <span id="maxCopiesHint" class="field-hint"></span>
+                </div>
+                <div class="stepper">
+                  <button type="button" id="copiesDecBtn" class="stepper-btn" aria-label="减少份数">−</button>
+                  <input id="copiesInput" type="number" inputmode="numeric" min="1" max="10" value="1" class="stepper-input" />
+                  <button type="button" id="copiesIncBtn" class="stepper-btn" aria-label="增加份数">+</button>
+                </div>
+              </div>
+
+              <div class="form-group collate-group">
+                <span class="form-label">排序</span>
+                <label class="switch-row" for="collateCheckbox">
+                  <input id="collateCheckbox" type="checkbox" checked />
+                  <span>逐份打印</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 页码范围 -->
+            <div class="form-group">
+              <div class="label-row">
+                <label for="pageRangesInput" class="form-label">页码范围</label>
+                <span id="pageRangesHint" class="field-hint">留空打印全部</span>
+              </div>
+              <input
+                id="pageRangesInput"
+                type="text"
+                class="form-control"
+                placeholder="全部，例如 1-3, 5"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <p id="pageRangesError" class="field-error hidden" role="alert"></p>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- 缩放方式 -->
+            <div class="form-group">
+              <span class="form-label">缩放模式</span>
+              <div class="segmented" role="radiogroup" aria-label="缩放模式" data-setting="fit">
+                <button type="button" class="seg-btn active" data-value="fit" aria-pressed="true">适应页面</button>
+                <button type="button" class="seg-btn" data-value="fill" aria-pressed="false">铺满裁切</button>
+                <button type="button" class="seg-btn" data-value="actual" aria-pressed="false">原始尺寸</button>
+              </div>
+            </div>
+
+            <!-- 对齐 & 附加边距 -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <span class="form-label">对齐方式</span>
+                <div class="segmented" role="radiogroup" aria-label="对齐方式" data-setting="align">
+                  <button type="button" class="seg-btn active" data-value="center" aria-pressed="true">居中</button>
+                  <button type="button" class="seg-btn" data-value="top-left" aria-pressed="false">左上角</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="marginInput" class="form-label">附加边距 (mm)</label>
+                <input id="marginInput" type="number" inputmode="decimal" min="0" max="100" step="1" value="0" class="form-control" />
+              </div>
+            </div>
+
+            <!-- 高级选项：纸盒 / 介质 / 分辨率 -->
+            <details class="advanced-details" id="advancedDetails">
+              <summary class="advanced-summary">进纸盒、介质与分辨率</summary>
+              <div class="advanced-content">
+                <div class="form-group">
+                  <label for="binSelect" class="form-label">纸盒 / 进纸源</label>
+                  <select id="binSelect" class="form-control"></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="mediaTypeSelect" class="form-label">介质类型</label>
+                  <select id="mediaTypeSelect" class="form-control"></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="dpiSelect" class="form-label">打印分辨率</label>
+                  <select id="dpiSelect" class="form-control"></select>
+                </div>
+              </div>
+            </details>
+
+            <!-- 动态高级驱动设置（PrintTicket / IPP） -->
+            <details class="advanced-details" id="driverAdvancedDetails">
+              <summary class="advanced-summary">
+                <span class="adv-summary-label">
+                  <span>高级驱动设置</span>
+                  <span id="driverAdvancedCountBadge" class="badge badge-primary hidden"></span>
+                  <span id="driverAdvancedWarnBadge" class="badge badge-warn hidden"></span>
+                </span>
+              </summary>
+              <div class="advanced-content">
+                <div class="adv-header-bar">
+                  <span id="driverAdvancedStatus" class="text-xs text-muted">选择打印机后加载</span>
+                  <button type="button" id="driverAdvancedResetBtn" class="btn btn-ghost btn-xs hidden">重置高级设置</button>
+                </div>
+                <div id="driverAdvancedAdjustBanner" class="adv-adjust-banner hidden" role="status"></div>
+                <div id="driverAdvancedBody" class="adv-body"></div>
+              </div>
+            </details>
+          </fieldset>
+
+          <!-- 桌面端打印提交区 -->
+          <div class="desktop-print-footer">
+            <div class="print-summary-text" id="desktopSummaryText">请先上传文件</div>
+            <button type="button" id="desktopPrintBtn" class="btn btn-primary btn-lg btn-block" disabled>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>开始打印</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 右栏：预览 + 打印作业 -->
+    <section class="main-stage">
+      <!-- 预览卡片 -->
+      <div class="card preview-card" aria-labelledby="previewTitle">
+        <div class="preview-header">
+          <div class="preview-title-group">
+            <h2 id="previewTitle" class="card-title"><span class="flow-step" aria-hidden="true">3</span>打印预览</h2>
+            <span id="previewSheetInfo" class="badge badge-neutral hidden"></span>
+            <span id="previewCountBadge" class="badge badge-primary hidden"></span>
+          </div>
+
+          <div class="preview-toolbar">
+            <label class="checkbox-chip" title="显示打印机可打印区域边界">
+              <input type="checkbox" id="showPrintableCheckbox" checked />
+              <span>可打印框</span>
+            </label>
+
+            <div id="previewViewModeGroup" class="segmented segmented-sm hidden" role="radiogroup" aria-label="预览模式">
+              <button type="button" class="seg-btn active" data-view-mode="all" aria-pressed="true">全部页</button>
+              <button type="button" class="seg-btn" data-view-mode="single" aria-pressed="false">逐页</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 逐页翻页条 -->
+        <div id="previewPager" class="preview-pager hidden">
+          <button type="button" id="prevPageBtn" class="btn btn-secondary btn-sm">上一页</button>
+          <span id="pagerIndicator" class="pager-indicator">第 1 / 1 页</span>
+          <button type="button" id="nextPageBtn" class="btn btn-secondary btn-sm">下一页</button>
+        </div>
+
+        <!-- 预览画布 -->
+        <div class="preview-viewport" id="previewViewport">
+          <!-- 空态 -->
+          <div id="previewEmpty" class="preview-state">
+            <svg class="icon-xl text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <p class="preview-state-title">上传 PDF 或照片以生成打印预览</p>
+            <p class="preview-state-sub">预览按打印机真实纸张尺寸和可打印区域渲染，虚线框为可打印范围</p>
+          </div>
+
+          <!-- 错误态 -->
+          <div id="previewError" class="preview-state hidden">
+            <p id="previewErrorText" class="preview-error-msg">预览生成失败</p>
+            <button type="button" id="retryPreviewBtn" class="btn btn-secondary btn-sm">重试预览</button>
+          </div>
+
+          <!-- 页面容器 -->
+          <div id="previewPages" class="preview-pages hidden"></div>
+
+          <!-- 加载蒙层 -->
+          <div id="previewLoading" class="preview-loading hidden" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>正在渲染预览...</span>
+          </div>
+        </div>
+
+        <div id="previewLegend" class="preview-legend hidden">
+          <span>点击任意页面可放大查看</span>
+          <span>·</span>
+          <span>虚线框为打印机可打印区域</span>
+        </div>
+      </div>
+
+      <!-- 打印作业队列 -->
+      <section id="jobsSection" class="card jobs-card" aria-labelledby="jobsSectionTitle">
+        <div class="card-header">
+          <div class="jobs-title-wrap">
+            <h2 id="jobsSectionTitle" class="card-title">打印作业</h2>
+            <span id="jobsPollingIndicator" class="polling-dot hidden" title="每 2 秒自动刷新状态"></span>
+          </div>
+          <button type="button" id="refreshJobsBtn" class="btn btn-ghost btn-xs">刷新队列</button>
+        </div>
+
+        <div id="jobsEmpty" class="jobs-empty text-muted text-sm">暂无打印作业</div>
+        <ul id="jobsList" class="jobs-list hidden" aria-live="polite"></ul>
+      </section>
+    </section>
+
+    <section id="moreSection" class="more-view" aria-label="更多" hidden>
+      <a class="card more-link" href="#jobs">
+        <span>打印任务</span>
+        <span id="moreJobsCount" class="pill-count hidden"></span>
+      </a>
+      <section class="card" aria-labelledby="morePrintersTitle">
+        <div class="card-header">
+          <h2 id="morePrintersTitle" class="card-title">打印机状态</h2>
+          <button type="button" id="moreRefreshPrinters" class="btn btn-ghost btn-sm">刷新</button>
+        </div>
+        <p id="morePrintersStatus" class="text-sm" role="status">正在读取打印机状态…</p>
+        <ul id="morePrinters" class="more-printers"></ul>
+      </section>
+      <section class="card" aria-labelledby="moreAirPrintTitle">
+        <div class="card-header"><h2 id="moreAirPrintTitle" class="card-title">AirPrint</h2></div>
+        <p>支持 AirPrint 的设备可通过局域网发现共享打印机。若未显示，请检查网络和打印机共享设置。</p>
+      </section>
+      <a class="card more-link" href="./api.html" data-app-api-link>API 文档</a>
+      <section class="card" aria-labelledby="moreAboutTitle">
+        <div class="card-header"><h2 id="moreAboutTitle" class="card-title">关于 WinPrint</h2></div>
+        <p>WinPrint 是面向局域网的 Web 打印服务。</p>
+      </section>
+    </section>
+  </main>
+
+  <!-- 手机端底部固定打印栏 -->
+  <div class="mobile-print-bar" id="mobilePrintBar">
+    <div class="mobile-bar-info">
+      <div id="mobileBarSummary" class="mobile-bar-summary">请先上传文件</div>
+      <div id="mobileBarPrinter" class="mobile-bar-printer">未选择打印机</div>
+    </div>
+    <button type="button" id="mobilePrintBtn" class="btn btn-primary mobile-print-btn" disabled>
+      开始打印
+    </button>
+  </div>
+
+  <!-- 预览放大 Lightbox -->
+  <div id="lightboxModal" class="modal lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="页面放大预览">
+    <div class="lightbox-topbar">
+      <div id="lightboxTitle" class="lightbox-title">第 1 页</div>
+      <div class="lightbox-controls">
+        <button type="button" id="lightboxZoomOutBtn" class="btn btn-dark btn-sm" aria-label="缩小">−</button>
+        <button type="button" id="lightboxZoomResetBtn" class="btn btn-dark btn-sm">100%</button>
+        <button type="button" id="lightboxZoomInBtn" class="btn btn-dark btn-sm" aria-label="放大">+</button>
+        <button type="button" id="lightboxCloseBtn" class="btn btn-dark btn-sm" aria-label="关闭">关闭</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" id="lightboxPrevBtn" class="lightbox-nav lightbox-prev" aria-label="上一页">‹</button>
+      <div class="lightbox-sheet-wrap" id="lightboxSheetWrap"></div>
+      <button type="button" id="lightboxNextBtn" class="lightbox-nav lightbox-next" aria-label="下一页">›</button>
+    </div>
+  </div>
+
+  <!-- 口令登录弹窗 -->
+  <div id="loginModal" class="modal login-modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <h2 id="loginTitle" class="modal-title">需要访问口令</h2>
+      <p class="modal-desc">此打印服务已开启访问保护，请输入口令继续使用。</p>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginPasswordInput" class="form-label">访问口令</label>
+          <input
+            id="loginPasswordInput"
+            type="password"
+            class="form-control"
+            placeholder="请输入口令"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <p id="loginError" class="field-error hidden" role="alert"></p>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">登录</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="appNav"></div>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./nav.js"></script>
+  <dialog id="driverDialog" class="driver-dialog" aria-label="Windows 驱动对话框">
+    <div id="driverStatus" role="status"></div>
+    <div id="driverWindows" class="driver-windows"></div>
+    <div class="driver-text-input">
+      <input id="driverText" type="text" aria-label="发往选中窗口的文字" maxlength="256">
+      <button id="driverSendText" type="button">发送文字</button>
+      <button id="driverClose" type="button">关闭远程会话</button>
+    </div>
+  </dialog>
+</body>
+</html>

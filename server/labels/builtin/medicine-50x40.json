@@ -1,0 +1,121 @@
+{
+  "id": "medicine-50x40",
+  "category": "药品",
+  "description": "药品标签：药名、主治、用法用量、开封日期，有效期加粗提示（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "name": "布洛芬缓释胶囊",
+    "indication": "退烧、缓解头痛",
+    "dosage": "每次 1 粒，每日 2 次，饭后",
+    "opened": "2026-12-19",
+    "expiry": "2028-06"
+  },
+  "label": {
+    "version": 1,
+    "name": "药品 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 43,
+        "h_mm": 7,
+        "text": "{{name}}",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 10.5,
+        "x2_mm": 46.5,
+        "y2_mm": 10.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "indication",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 11,
+        "w_mm": 43,
+        "h_mm": 5,
+        "text": "主治：{{indication}}",
+        "font_size_pt": 7.5,
+        "valign": "middle",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "dosage",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 16,
+        "w_mm": 43,
+        "h_mm": 9,
+        "text": "用法：{{dosage}}",
+        "font_size_pt": 7.5,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 26,
+        "x2_mm": 46.5,
+        "y2_mm": 26,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "opened",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 27,
+        "w_mm": 26,
+        "h_mm": 5,
+        "text": "开封：{{opened}}",
+        "font_size_pt": 7.5,
+        "font": "mono",
+        "valign": "middle"
+      },
+      {
+        "id": "expiry",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 32,
+        "w_mm": 43,
+        "h_mm": 5.5,
+        "text": "有效期至 {{expiry}}",
+        "font_size_pt": 9,
+        "bold": true,
+        "align": "right",
+        "valign": "middle"
+      }
+    ]
+  }
+}

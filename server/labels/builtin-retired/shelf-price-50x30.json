@@ -1,0 +1,41 @@
+{
+  "id": "shelf-price-50x30",
+  "category": "零售",
+  "description": "货架价签：品名、大字价格、规格、产地与 Code128 货号，适合热敏标签机黑白打印。",
+  "recommended_printers": ["Deli DL-720C"],
+  "sample_variables": {
+    "name": "光明纯牛奶 250ml",
+    "price": "6.80",
+    "spec": "250ml×12",
+    "origin": "上海",
+    "sku": "690123456789"
+  },
+  "label": {
+    "version": 1,
+    "name": "货架价签 50×30",
+    "width_mm": 50,
+    "height_mm": 30,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      { "id": "frame", "type": "rect", "x_mm": 2, "y_mm": 2, "w_mm": 46, "h_mm": 26,
+        "stroke_mm": 0.2, "stroke": "#000000", "fill": null, "radius_mm": 1 },
+      { "id": "name", "type": "text", "x_mm": 3.5, "y_mm": 3, "w_mm": 30, "h_mm": 5.5,
+        "text": "{{name}}", "font_size_pt": 8, "bold": true, "font": "sans",
+        "align": "left", "valign": "middle", "wrap": true, "shrink_to_fit": true },
+      { "id": "price_label", "type": "text", "x_mm": 32.5, "y_mm": 3, "w_mm": 14, "h_mm": 4,
+        "text": "零售价", "font_size_pt": 6, "color": "#333333", "align": "right", "valign": "middle" },
+      { "id": "price", "type": "text", "x_mm": 33, "y_mm": 5.8, "w_mm": 13.5, "h_mm": 8,
+        "text": "¥{{price}}", "font_size_pt": 17, "bold": true, "align": "right",
+        "valign": "middle", "shrink_to_fit": true },
+      { "id": "divider", "type": "line", "x_mm": 3.5, "y_mm": 14.2, "x2_mm": 46.5, "y2_mm": 14.2,
+        "stroke_mm": 0.2, "stroke": "#000000" },
+      { "id": "spec", "type": "text", "x_mm": 3.5, "y_mm": 14.6, "w_mm": 20, "h_mm": 4,
+        "text": "规格：{{spec}}", "font_size_pt": 6.5, "valign": "middle", "shrink_to_fit": true },
+      { "id": "origin", "type": "text", "x_mm": 24, "y_mm": 14.6, "w_mm": 22.5, "h_mm": 4,
+        "text": "产地：{{origin}}", "font_size_pt": 6.5, "valign": "middle", "shrink_to_fit": true },
+      { "id": "sku_bar", "type": "barcode", "x_mm": 7, "y_mm": 19.2, "w_mm": 36, "h_mm": 7.6,
+        "symbology": "code128", "data": "{{sku}}", "show_text": true }
+    ]
+  }
+}

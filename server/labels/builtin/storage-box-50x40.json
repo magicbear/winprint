@@ -1,0 +1,106 @@
+{
+  "id": "storage-box-50x40",
+  "category": "收纳",
+  "description": "收纳箱内容清单：箱名、清单与存放位置，换季找东西不用翻箱（耗材：DL-720C 50×40 标签纸）",
+  "recommended_printers": [
+    "Deli DL-720C"
+  ],
+  "sample_variables": {
+    "box_name": "阳台收纳箱 1",
+    "items": "加湿器、风扇网罩、备用滤网",
+    "location": "阳台储物柜下层"
+  },
+  "label": {
+    "version": 1,
+    "name": "收纳箱 50×40",
+    "width_mm": 50,
+    "height_mm": 40,
+    "dpi": 203,
+    "background": "#ffffff",
+    "elements": [
+      {
+        "id": "frame",
+        "type": "rect",
+        "x_mm": 2,
+        "y_mm": 2,
+        "w_mm": 46,
+        "h_mm": 36,
+        "stroke_mm": 0.25,
+        "stroke": "#000000",
+        "fill": null,
+        "radius_mm": 1
+      },
+      {
+        "id": "box_name",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 3,
+        "w_mm": 43,
+        "h_mm": 7,
+        "text": "{{box_name}}",
+        "font_size_pt": 11,
+        "bold": true,
+        "valign": "middle",
+        "wrap": true,
+        "shrink_to_fit": true
+      },
+      {
+        "id": "head_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 10.5,
+        "x2_mm": 46.5,
+        "y2_mm": 10.5,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "items_label",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 11,
+        "w_mm": 43,
+        "h_mm": 4.5,
+        "text": "内容清单",
+        "font_size_pt": 7.5,
+        "color": "#333333",
+        "valign": "middle"
+      },
+      {
+        "id": "items",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 15.5,
+        "w_mm": 43,
+        "h_mm": 14,
+        "text": "{{items}}",
+        "font_size_pt": 8,
+        "wrap": true,
+        "valign": "top",
+        "shrink_to_fit": true
+      },
+      {
+        "id": "mid_line",
+        "type": "line",
+        "x_mm": 3.5,
+        "y_mm": 30,
+        "x2_mm": 46.5,
+        "y2_mm": 30,
+        "stroke_mm": 0.25,
+        "stroke": "#000000"
+      },
+      {
+        "id": "location",
+        "type": "text",
+        "x_mm": 3.5,
+        "y_mm": 31,
+        "w_mm": 43,
+        "h_mm": 5,
+        "text": "存放：{{location}}",
+        "font_size_pt": 7.5,
+        "valign": "middle",
+        "shrink_to_fit": true
+      }
+    ]
+  }
+}
